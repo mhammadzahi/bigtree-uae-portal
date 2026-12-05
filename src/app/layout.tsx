@@ -5,7 +5,7 @@ import { robotsDirective } from "@/lib/seo";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { Analytics } from "@/components/analytics";
+import { Analytics, AnalyticsNoScript } from "@/components/analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <AnalyticsNoScript />
         <a
           href="#main"
           className="sr-only button-sm focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-primary focus:px-3 focus:py-2 focus:text-on-brand"
