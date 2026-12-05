@@ -70,6 +70,10 @@ describe("estimateSchema", () => {
     expect(fields).toEqual(expect.arrayContaining(["industry", "units", "style", "email"]));
   });
 
+  it("rejects an excluded country code", () => {
+    expect(estimateSchema.safeParse({ ...valid, phoneCountry: "IL" }).success).toBe(false);
+  });
+
   it("rejects fractional and oversized quantities", () => {
     expect(estimateSchema.safeParse({ ...valid, units: "2.5" }).success).toBe(false);
     expect(estimateSchema.safeParse({ ...valid, units: "5001" }).success).toBe(false);

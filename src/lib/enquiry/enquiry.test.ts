@@ -75,6 +75,7 @@ describe("countries", () => {
     expect(new Set(countries.map((c) => c.code)).size).toBe(countries.length);
     expect(gccCountries.map((c) => c.code)).toEqual(["AE", "SA", "QA", "KW", "BH", "OM"]);
     expect(countries.slice(0, 6)).toEqual(gccCountries);
+    expect(countries.find((c) => c.code === "IL")).toBeUndefined();
     expect(countries.find((c) => c.code === "GB")).toMatchObject({
       name: "United Kingdom",
       dialCode: "44",

@@ -15,12 +15,17 @@ function flag(code: string): string {
 const names = new Intl.DisplayNames(["en"], { type: "region" });
 const gccCodes: string[] = serviceArea.map((area) => area.code);
 
-const all: Country[] = getCountries().map((code) => ({
-  code,
-  name: names.of(code) ?? code,
-  dialCode: getCountryCallingCode(code),
-  flag: flag(code),
-}));
+/** Countries BigTree has chosen not to list (business decision). */
+const excludedCodes: string[] = ["IL"];
+
+const all: Country[] = getCountries()
+  .filter((code) => !excludedCodes.includes(code))
+  .map((code) => ({
+    code,
+    name: names.of(code) ?? code,
+    dialCode: getCountryCallingCode(code),
+    flag: flag(code),
+  }));
 
 /** GCC countries in service area order. */
 export const gccCountries: Country[] = gccCodes.map((code) => all.find((c) => c.code === code)!);
