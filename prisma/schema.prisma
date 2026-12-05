@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// A quotation request submitted through /request-a-quote/.
+model Enquiry {
+  id             Int      @id @default(autoincrement())
+  /// Public reference shown to the customer, e.g. BT-261205-K7Q2XM.
+  reference      String   @unique @db.VarChar(20)
+  fullName       String   @db.VarChar(160)
+  email          String   @db.VarChar(254)
+  /// E.164 format, e.g. +971527274926.
+  phone          String   @db.VarChar(20)
+  company        String   @db.VarChar(160)
+  role           String   @db.VarChar(40)
+  projectType    String   @db.VarChar(40)
+  /// ISO 3166-1 alpha-2 code.
+  projectCountry String   @db.VarChar(8)
+  details        String?  @db.Text
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -1,0 +1,85 @@
+import { serviceArea, site } from "@/config/site";
+
+/** Serializes JSON-LD safely for inline <script> use (prevents `</script>` injection). */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
+    />
+  );
+}
+
+const organizationId = `${site.url}/#organization`;
+const { contact } = site;
+
+/**
+ * Organization entity with consistent name, address and phone (NAP). Every
+ * value comes from site config; only confirmed fields are emitted.
+ */
+export const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": organizationId,
+  name: site.organizationName,
+  alternateName: site.name,
+  url: site.url,
+  logo: `${site.url}/images/bigtree-logo.png`,
+  description: site.description,
+  sameAs: [site.groupWebsite],
+  // Every GCC country, plus its named cities linked to their country.
+  areaServed: serviceArea.flatMap((area) => [
+    { "@type": "Country", name: area.country },
+    ...area.cities.map((city) => ({
+      "@type": "City",
+      name: city,
+      containedInPlace: { "@type": "Country", name: area.country },
+    })),
+  ]),
+  ...(contact.phone && { telephone: contact.phone }),
+  ...(contact.email && { email: contact.email }),
+  ...(contact.address && {
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: contact.address.street,
+      addressLocality: contact.address.locality,
+      addressCountry: contact.address.countryCode,
+    },
+  }),
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    areaServed: serviceArea.map((area) => area.code),
+    ...(contact.phone && { telephone: contact.phone }),
+    ...(contact.email && { email: contact.email }),
+  },
+};
+
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  inLanguage: "en-AE",
+  publisher: { "@id": organizationId },
+};
+
+export type FaqItem = { question: string; answer: string };
+
+/** FAQPage schema. Only use it with the same questions rendered visibly on the page. */
+export function faqPageJsonLd(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

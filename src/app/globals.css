@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/*
+ * BigTree design tokens. Brand colours are the official values supplied by
+ * BigTree; the supporting neutrals are tinted toward the same burgundy hue so
+ * the palette stays in one colour family. Light theme only.
+ *
+ * Tailwind exposes each token as a CSS variable (e.g. --color-brand-primary)
+ * and as utilities (bg-brand-primary, text-muted, border-border, ...).
+ */
+@theme {
+  /* Official brand colours */
+  --color-brand-primary: #562b45;
+  --color-brand-secondary: #552a44;
+  --color-brand-background: #f5edf1;
+
+  /* States of the brand colour */
+  --color-brand-hover: #43213a;
+  --color-brand-tint: #ebdde4;
+
+  /* Text */
+  --color-foreground: #1f161c; /* 15.3:1 on brand background */
+  --color-muted: #6b5864; /* 5.7:1 on brand background, 6.5:1 on white */
+  --color-on-brand: #ffffff; /* 11.5:1 on brand primary */
+  --color-on-brand-muted: #d9c5cf; /* 7.0:1 on brand primary */
+
+  /* Surfaces and lines */
+  --color-surface: #ffffff;
+  --color-border: #e3d5dc;
+  --color-border-strong: #cbb5c1;
+  --color-focus: #562b45;
+
+  /* Form errors: a distinct semantic red, never used as decoration */
+  --color-danger: #b42318; /* 6.5:1 on white */
+  --color-danger-tint: #fef3f2;
+
+  /* Disabled */
+  --color-disabled: #e6dce1;
+  --color-disabled-foreground: #6b5864;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows tinted toward the brand hue instead of pure black */
+  --shadow-soft: 0 1px 2px rgb(86 43 69 / 0.06), 0 8px 24px rgb(86 43 69 / 0.08);
+
+  /* Motion: weighted deceleration */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Named text styles. Every text element uses one of these instead of loose
+ * size and weight utilities. Sizes resolve to Tailwind's default type scale.
+ */
+@utility heading-1 {
+  font-size: var(--text-6xl);
+  line-height: var(--text-6xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+@utility heading-2 {
+  font-size: var(--text-5xl);
+  line-height: var(--text-5xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+@utility heading-3 {
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+@utility heading-4 {
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+@utility heading-5 {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  text-wrap: balance;
+}
+@utility heading-6 {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  text-wrap: balance;
+}
+@utility title-1 {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: var(--font-weight-medium);
+}
+@utility title-2 {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: var(--font-weight-medium);
+}
+@utility title-3 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-medium);
+}
+@utility title-4 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-medium);
+}
+@utility body-2 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-medium);
+  text-wrap: pretty;
+}
+@utility body-3 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-normal);
+  text-wrap: pretty;
+}
+@utility body-5 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-medium);
+  text-wrap: pretty;
+}
+@utility body-6 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-normal);
+  text-wrap: pretty;
+}
+/* Body 7: added per the skill's naming rule, for lead paragraphs such as the hero subheading. */
+@utility body-7 {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: var(--font-weight-normal);
+  text-wrap: pretty;
+}
+@utility button-md {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+@utility button-sm {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+@utility caption-1 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-medium);
+}
+@utility caption-2 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-normal);
+}
+@utility caption-4 {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--font-weight-medium);
+}
+@utility caption-5 {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--font-weight-normal);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+/* In the base layer so utilities such as outline-none can override it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand);
+}
+
+/* On burgundy surfaces the focus ring switches to white so it stays visible. */
+[data-surface="brand"] :focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+/* Lock page scroll while the full height mobile menu is open. */
+body:has([data-mobile-menu][open]) {
+  overflow: hidden;
+}
+
+/* Mobile menu links arrive in reading order: 24px rise, 60ms apart, under 400ms in total. */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+[data-mobile-menu][open] [data-menu-item] {
+  animation: menu-item-in 500ms var(--ease-brand) both;
+}
+[data-mobile-menu][open] [data-menu-item]:nth-child(2) {
+  animation-delay: 60ms;
+}
+[data-mobile-menu][open] [data-menu-item]:nth-child(3) {
+  animation-delay: 120ms;
+}
+[data-mobile-menu][open] [data-menu-item]:nth-child(4) {
+  animation-delay: 180ms;
+}
+[data-mobile-menu][open] [data-menu-item]:nth-child(5) {
+  animation-delay: 240ms;
+}
+[data-mobile-menu][open] [data-menu-item]:nth-child(n + 6) {
+  animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

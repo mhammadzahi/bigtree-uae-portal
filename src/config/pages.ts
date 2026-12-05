@@ -1,0 +1,41 @@
+/**
+ * Registry of indexable pages: the single source for each page's title and
+ * meta description, and for the generated sitemap.xml.
+ *
+ * Add a page here when it ships with real content. Never list unbuilt, thin,
+ * private or noindex pages. Full titles (including the " | BigTree UAE" suffix
+ * the layout adds to every page except the homepage) stay within 60 characters
+ * and descriptions within 70 to 160, enforced by tests.
+ */
+export type PageEntry = {
+  path: string;
+  title: string;
+  description: string;
+};
+
+export const pages = {
+  home: {
+    path: "/",
+    // The layout's title template does not apply to the root page, so the brand is written out.
+    title: "Commercial Furniture & Interior Products UAE | BigTree UAE",
+    description:
+      "Commercial furniture, fabrics, leathers, lighting and rugs for hotel, restaurant and office projects in the UAE and across the GCC. Request a quotation.",
+  },
+  contact: {
+    path: "/contact/",
+    title: "Contact Us for UAE & GCC Project Quotations",
+    description:
+      "Contact BigTree UAE in Business Bay, Dubai by WhatsApp, phone or email, or send your project details for a furniture, fabrics and lighting quotation.",
+  },
+} satisfies Record<string, PageEntry>;
+
+export const indexablePages: PageEntry[] = Object.values(pages);
+
+/**
+ * True when an internal path has a published page. Links to pages that are not
+ * built yet are hidden or rendered as plain text, so the live site has no 404 links.
+ * Adding a page to the registry above switches its links on everywhere.
+ */
+export function isLive(href: string): boolean {
+  return indexablePages.some((page) => page.path === href);
+}

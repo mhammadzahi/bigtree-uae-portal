@@ -1,0 +1,167 @@
+import { readFileSync } from "node:fs";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { absoluteUrl, pageMetadata, robotsDirective } from "@/lib/seo";
+import { faqPageJsonLd, organizationJsonLd, serializeJsonLd } from "@/lib/json-ld";
+import {
+  formattedAddress,
+  serviceArea,
+  serviceAreaText,
+  serviceCountriesText,
+  site,
+  whatsappHref,
+} from "@/config/site";
+import { indexablePages } from "@/config/pages";
+import sitemap from "@/app/sitemap";
+
+const robotsTxt = readFileSync(new URL("../app/robots.txt", import.meta.url), "utf8");
+const llmsTxt = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe("absoluteUrl", () => {
+  it("always uses the production origin", () => {
+    expect(absoluteUrl("/")).toBe("https://bigtree.ae/");
+    expect(absoluteUrl("/contact/")).toBe("https://bigtree.ae/contact/");
+  });
+
+  it("rejects paths without leading and trailing slashes", () => {
+    expect(() => absoluteUrl("contact/")).toThrow();
+    expect(() => absoluteUrl("/contact")).toThrow();
+  });
+});
+
+describe("indexing", () => {
+  it("is noindex unless SITE_ENV is production", () => {
+    vi.stubEnv("SITE_ENV", "staging");
+    expect(robotsDirective()).toEqual({ index: false, follow: false });
+  });
+
+  it("is indexable in production, except pages marked noindex", () => {
+    vi.stubEnv("SITE_ENV", "production");
+    expect(robotsDirective()).toEqual({ index: true, follow: true });
+    expect(robotsDirective(true)).toEqual({ index: false, follow: false });
+  });
+});
+
+describe("robots.txt", () => {
+  it("allows crawling, protects private paths and points to the production sitemap", () => {
+    expect(robotsTxt).toMatch(/^User-agent: \*$/m);
+    expect(robotsTxt).toMatch(/^Allow: \/$/m);
+    expect(robotsTxt).not.toMatch(/^Disallow: \/$/m);
+    expect(robotsTxt).toMatch(/^Disallow: \/admin\/$/m);
+    expect(robotsTxt).toMatch(/^Sitemap: https:\/\/bigtree\.ae\/sitemap\.xml$/m);
+    expect(robotsTxt).not.toContain("staging");
+  });
+});
+
+describe("page registry and sitemap", () => {
+  it("lists every registered page, on the production domain only", () => {
+    expect(sitemap().map((entry) => entry.url)).toEqual(
+      indexablePages.map((page) => `https://bigtree.ae${page.path}`),
+    );
+  });
+
+  it("gives every page a unique title and a description of search-friendly length", () => {
+    const titles = indexablePages.map((page) => page.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const page of indexablePages) {
+      // The layout appends " | BigTree UAE" to every page title except the homepage's.
+      const fullTitle = page.path === "/" ? page.title : `${page.title} | BigTree UAE`;
+      expect(fullTitle.length).toBeLessThanOrEqual(60);
+      expect(page.description.length).toBeGreaterThanOrEqual(70);
+      expect(page.description.length).toBeLessThanOrEqual(160);
+    }
+  });
+});
+
+describe("pageMetadata", () => {
+  it("sets canonical, Open Graph and Twitter card on the production domain", () => {
+    const meta = pageMetadata({ title: "T", description: "D", path: "/contact/" });
+    expect(meta.alternates?.canonical).toBe("https://bigtree.ae/contact/");
+    expect(meta.openGraph?.url).toBe("https://bigtree.ae/contact/");
+    expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: "T" });
+  });
+});
+
+describe("llms.txt", () => {
+  it("states the same contact details as the site config", () => {
+    for (const value of [
+      site.contact.phone,
+      site.contact.whatsapp,
+      site.contact.email,
+      formattedAddress(),
+    ]) {
+      expect(llmsTxt).toContain(value);
+    }
+  });
+
+  it("lists the same GCC countries and cities as the site config", () => {
+    for (const area of serviceArea) {
+      expect(llmsTxt).toContain(`- ${area.country}: ${area.cities.join(", ")}`);
+    }
+  });
+
+  it("links only to pages that exist", () => {
+    const internal = [...llmsTxt.matchAll(/\]\((https:\/\/bigtree\.ae[^)]*)\)/g)].map((m) => m[1]);
+    const known = indexablePages.map((page) => absoluteUrl(page.path));
+    expect(internal.length).toBeGreaterThan(0);
+    for (const url of internal) expect(known).toContain(url);
+  });
+});
+
+describe("structured data", () => {
+  it("builds FAQPage questions and answers", () => {
+    expect(faqPageJsonLd([{ question: "Q?", answer: "A." }])).toEqual({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        { "@type": "Question", name: "Q?", acceptedAnswer: { "@type": "Answer", text: "A." } },
+      ],
+    });
+  });
+
+  it("declares every GCC country and city as served", () => {
+    const served = organizationJsonLd.areaServed.map((place) => place.name);
+    for (const area of serviceArea) {
+      expect(served).toContain(area.country);
+      for (const city of area.cities) expect(served).toContain(city);
+    }
+    expect(organizationJsonLd.contactPoint.areaServed).toEqual([
+      "AE",
+      "SA",
+      "QA",
+      "KW",
+      "BH",
+      "OM",
+    ]);
+  });
+
+  it("writes the service area as a readable sentence", () => {
+    expect(serviceCountriesText()).toBe(
+      "United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman",
+    );
+    expect(serviceAreaText()).toBe(
+      "United Arab Emirates (Dubai, Abu Dhabi and Sharjah), Saudi Arabia (Riyadh, Jeddah and Dammam), Qatar (Doha), Kuwait (Kuwait City), Bahrain (Manama) and Oman (Muscat)",
+    );
+  });
+
+  it("describes the organization with a UAE postal address", () => {
+    expect(organizationJsonLd).toMatchObject({
+      "@type": "Organization",
+      telephone: site.contact.phone,
+      address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+    });
+  });
+
+  it("escapes < in JSON-LD to prevent script injection", () => {
+    const out = serializeJsonLd({ name: "</script><script>alert(1)</script>" });
+    expect(out).not.toContain("<");
+  });
+});
+
+describe("whatsappHref", () => {
+  it("builds a wa.me link from the displayed number, with an encoded message", () => {
+    expect(whatsappHref()).toBe("https://wa.me/971527274926");
+    expect(whatsappHref("Hello BigTree")).toBe("https://wa.me/971527274926?text=Hello+BigTree");
+  });
+});
