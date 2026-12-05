@@ -189,22 +189,22 @@ export function EnquiryForm({
       </div>
 
       <Honeypot id={id("website")} />
-      <Turnstile siteKey={turnstileSiteKey} resetSignal={state} />
-
-      <button
-        type="submit"
-        disabled={pending}
-        className={`${buttonClasses("primary")} mt-6 w-full`}
-      >
-        {pending ? "Sending…" : "Send enquiry"}
-      </button>
-      <p className="mt-3 caption-5 text-muted">
-        We use your details only to respond to this enquiry. See our{" "}
-        <a href={site.privacyPolicyUrl} className="underline underline-offset-2">
-          privacy policy
-        </a>
-        .
-      </p>
+      {/* 24px from the last field to the security check, 12px from the check to the button. */}
+      <div className="mt-6 space-y-3">
+        <Turnstile siteKey={turnstileSiteKey} resetSignal={state} />
+        <div>
+          <button type="submit" disabled={pending} className={`${buttonClasses("primary")} w-full`}>
+            {pending ? "Sending…" : "Send enquiry"}
+          </button>
+          <p className="mt-3 caption-5 text-muted">
+            We use your details only to respond to this enquiry. See our{" "}
+            <a href={site.privacyPolicyUrl} className="underline underline-offset-2">
+              privacy policy
+            </a>
+            .
+          </p>
+        </div>
+      </div>
     </form>
   );
 }

@@ -326,7 +326,7 @@ export function EstimatorForm({
 
       <Honeypot id={id("website")} />
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         <Turnstile siteKey={turnstileSiteKey} resetSignal={state} />
         <div>
           <button type="submit" disabled={pending} className={`${buttonClasses("primary")} w-full`}>

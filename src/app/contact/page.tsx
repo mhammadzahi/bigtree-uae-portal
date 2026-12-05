@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pages } from "@/config/pages";
-import { formattedAddress, site } from "@/config/site";
+import { formattedAddress, officeMapUrl, site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { gccCountries, otherCountries } from "@/lib/enquiry/countries";
@@ -57,8 +57,6 @@ function ContactCard({
 export default function ContactPage() {
   const { contact } = site;
   const address = formattedAddress();
-  const directions =
-    address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 pb-24 sm:px-6 lg:px-8">
@@ -113,7 +111,7 @@ export default function ContactPage() {
               )}
             </div>
 
-            {address && directions && (
+            {address && (
               <div className="flex gap-4 rounded-2xl border border-border p-4">
                 <span className={iconBadge}>
                   <PinIcon />
@@ -122,7 +120,7 @@ export default function ContactPage() {
                   <p className="caption-4 text-muted">Office</p>
                   <address className="mt-0.5 body-5 text-foreground not-italic">{address}</address>
                   <a
-                    href={directions}
+                    href={officeMapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group mt-2 inline-flex items-center gap-1 button-sm text-brand-primary underline-offset-4 hover:underline"

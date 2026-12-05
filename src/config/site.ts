@@ -111,3 +111,7 @@ export const contactHref = "/contact/";
 /** Quotation requests go straight to WhatsApp with a prefilled message; the contact form is the fallback. */
 export const quoteHref =
   whatsappHref("Hello BigTree, I would like to request a quotation for a project.") ?? contactHref;
+
+/** Google Maps listing for the UAE office (Bigtree Furniture LLC), used for "Get directions". */
+export const officeMapUrl =
+  "https://www.google.com/maps/place/Bigtree+Furniture+LLC/@25.1881629,55.2534995,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f69d9e66fe3e1:0xae04458d0924b30b!8m2!3d25.1881581!4d55.2583704!16s%2Fg%2F11ddwthw_s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
