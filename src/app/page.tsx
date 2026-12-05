@@ -17,7 +17,6 @@ import { buttonClasses } from "@/components/button";
 import { ContactLink, QuoteLink } from "@/components/cta-links";
 import { ArrowRight } from "@/components/icons";
 import { MaybeLink } from "@/components/maybe-link";
-import { Placeholder } from "@/components/placeholder";
 import { TaglineReveal } from "@/components/tagline-reveal";
 import heroImage from "@/assets/catalogue/outdoor-lighting-olive-tree-planter.webp";
 import fabricsImage from "@/assets/catalogue/upholstery-fabric-swatches.webp";
@@ -182,9 +181,6 @@ export default function HomePage() {
               <QuoteLink />
               <ContactLink />
             </div>
-            <p className="mt-8">
-              <Placeholder label="proof point, such as project references or client logos" />
-            </p>
           </div>
 
           <figure className="lg:col-span-5">
