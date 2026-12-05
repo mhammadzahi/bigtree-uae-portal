@@ -1,10 +1,10 @@
 "use server";
 
 import "server-only";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { site } from "@/config/site";
+import { clientIp } from "@/lib/client-ip";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { enquirySchema, type EnquiryField } from "@/lib/enquiry/schema";
 import { notifyNewEnquiry } from "@/lib/enquiry/notify";
@@ -18,16 +18,6 @@ export type EnquiryFormState = {
 const allow = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
 
 const confirmationPath = "/contact/thank-you/";
-
-/**
- * Client IP for rate limiting. In production Nginx sets X-Real-IP from the
- * Cloudflare-restored address, and the app only listens on 127.0.0.1, so the
- * header can't be supplied by clients directly.
- */
-async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-}
 
 export async function submitEnquiry(
   _prev: EnquiryFormState,

@@ -21,6 +21,12 @@ export const pages = {
     description:
       "Commercial furniture, fabrics, leathers, lighting and rugs for hotel, restaurant and office projects in the UAE and across the GCC. Request a quotation.",
   },
+  estimator: {
+    path: "/project-estimator/",
+    title: "Project Furniture Estimator for UAE & GCC",
+    description:
+      "Estimate the furniture budget for café, restaurant, hotel and office projects in the UAE and GCC. Choose the industry, quantity and style.",
+  },
   contact: {
     path: "/contact/",
     title: "Contact Us for UAE & GCC Project Quotations",

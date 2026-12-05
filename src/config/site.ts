@@ -86,6 +86,7 @@ export const mainNavigation = [
   { label: "Materials", href: "/materials/" },
   { label: "CAD & 3D", href: "/resources/cad-3d-models/" },
   { label: "Insights", href: "/insights/" },
+  { label: "Estimator", href: "/project-estimator/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
 
@@ -99,9 +100,10 @@ export const sectorLinks = [
 export function whatsappHref(message?: string): string | null {
   const number = site.contact.whatsapp?.replace(/\D/g, "");
   if (!number) return null;
-  const url = new URL(`https://wa.me/${number}`);
-  if (message) url.searchParams.set("text", message);
-  return url.toString();
+  // encodeURIComponent writes spaces as %20; WhatsApp can show a "+" (form encoding) literally.
+  return message
+    ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+    : `https://wa.me/${number}`;
 }
 
 export const contactHref = "/contact/";

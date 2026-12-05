@@ -162,6 +162,7 @@ describe("structured data", () => {
 describe("whatsappHref", () => {
   it("builds a wa.me link from the displayed number, with an encoded message", () => {
     expect(whatsappHref()).toBe("https://wa.me/971527274926");
-    expect(whatsappHref("Hello BigTree")).toBe("https://wa.me/971527274926?text=Hello+BigTree");
+    expect(whatsappHref("Hello BigTree")).toBe("https://wa.me/971527274926?text=Hello%20BigTree");
+    expect(whatsappHref("A & B\nC+D")).toBe("https://wa.me/971527274926?text=A%20%26%20B%0AC%2BD");
   });
 });

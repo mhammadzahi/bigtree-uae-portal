@@ -7,6 +7,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 ## Pages
 
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
+- [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
 - [Contact](https://bigtree.ae/contact/): contact details and a project enquiry form for hotel, restaurant and office projects in the UAE, the GCC and other countries; each enquiry receives a reference number
 
 ## Service area

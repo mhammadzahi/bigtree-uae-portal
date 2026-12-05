@@ -26,3 +26,24 @@ model Enquiry {
 
   @@index([createdAt])
 }
+
+/// Lead from the project estimator: the selection plus the client's contact details.
+model EstimateRequest {
+  id          Int      @id @default(autoincrement())
+  /// Public reference shown to the client, e.g. BT-261205-K7Q2XM.
+  reference   String   @unique @db.VarChar(20)
+  company     String   @db.VarChar(160)
+  email       String   @db.VarChar(254)
+  /// E.164 format, e.g. +971527274926.
+  whatsapp    String   @db.VarChar(20)
+  industry    String   @db.VarChar(40)
+  /// Seats, rooms or workstations, depending on the industry.
+  units       Int
+  style       String   @db.VarChar(40)
+  /// Indicative range shown to the client in AED; null when no approved price existed.
+  estimateMin Int?
+  estimateMax Int?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
