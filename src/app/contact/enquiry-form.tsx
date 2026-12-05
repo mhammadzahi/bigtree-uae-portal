@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useId } from "react";
 import { site } from "@/config/site";
 import { buttonClasses } from "@/components/button";
+import { Turnstile } from "@/components/turnstile";
 import {
   Chevron,
   CountryOptions,
@@ -21,9 +22,11 @@ import { submitEnquiry, type EnquiryFormState } from "./actions";
 export function EnquiryForm({
   gccCountries,
   otherCountries,
+  turnstileSiteKey,
 }: {
   gccCountries: Country[];
   otherCountries: Country[];
+  turnstileSiteKey: string | null;
 }) {
   const [state, formAction, pending] = useActionState<EnquiryFormState, FormData>(
     submitEnquiry,
@@ -186,6 +189,7 @@ export function EnquiryForm({
       </div>
 
       <Honeypot id={id("website")} />
+      <Turnstile siteKey={turnstileSiteKey} resetSignal={state} />
 
       <button
         type="submit"

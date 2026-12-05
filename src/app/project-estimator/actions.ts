@@ -6,6 +6,7 @@ import { pricePerUnitAED } from "@/config/estimator-prices";
 import { site, whatsappHref } from "@/config/site";
 import { clientIp } from "@/lib/client-ip";
 import { createRateLimiter } from "@/lib/rate-limit";
+import { TURNSTILE_FAILED_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { estimateRange, type EstimateRange } from "@/lib/estimate/estimate";
 import { estimateSchema, type EstimateField, type EstimateRequest } from "@/lib/estimate/schema";
 import { saveEstimateRequest } from "@/lib/estimate/store";
@@ -49,10 +50,15 @@ export async function submitEstimate(
   _prev: EstimateFormState,
   formData: FormData,
 ): Promise<EstimateFormState> {
-  if (!allow(await clientIp())) {
+  const ip = await clientIp();
+  if (!allow(ip)) {
     return {
       message: `Too many requests from your connection. Wait a few minutes, or message us on WhatsApp at ${site.contact.whatsapp}.`,
     };
+  }
+
+  if (!(await verifyTurnstile(formData.get("cf-turnstile-response"), ip))) {
+    return { message: TURNSTILE_FAILED_MESSAGE };
   }
 
   const parsed = estimateSchema.safeParse(Object.fromEntries(formData));

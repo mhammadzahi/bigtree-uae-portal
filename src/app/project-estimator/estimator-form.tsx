@@ -4,6 +4,7 @@ import { startTransition, useActionState, useId, useState, type ReactNode } from
 import { UNITS_MAX, UNITS_MIN, industries, styles } from "@/config/estimator";
 import { site } from "@/config/site";
 import { buttonClasses } from "@/components/button";
+import { Turnstile } from "@/components/turnstile";
 import { Field, Honeypot, PhoneField, control, errorProps } from "@/components/form-fields";
 import { ChatIcon } from "@/components/icons";
 import type { Country } from "@/lib/enquiry/countries";
@@ -134,9 +135,11 @@ function Result({ result, onRestart }: { result: EstimateResult; onRestart: () =
 export function EstimatorForm({
   gccCountries,
   otherCountries,
+  turnstileSiteKey,
 }: {
   gccCountries: Country[];
   otherCountries: Country[];
+  turnstileSiteKey: string | null;
 }) {
   const [state, formAction, pending] = useActionState<EstimateFormState, FormData>(
     submitEstimate,
@@ -323,17 +326,20 @@ export function EstimatorForm({
 
       <Honeypot id={id("website")} />
 
-      <div>
-        <button type="submit" disabled={pending} className={`${buttonClasses("primary")} w-full`}>
-          {pending ? "Preparing your estimate…" : "See my estimate"}
-        </button>
-        <p className="mt-3 caption-5 text-muted">
-          We use your details only to send your estimate and follow up on this project. See our{" "}
-          <a href={site.privacyPolicyUrl} className="underline underline-offset-2">
-            privacy policy
-          </a>
-          .
-        </p>
+      <div className="space-y-4">
+        <Turnstile siteKey={turnstileSiteKey} resetSignal={state} />
+        <div>
+          <button type="submit" disabled={pending} className={`${buttonClasses("primary")} w-full`}>
+            {pending ? "Preparing your estimate…" : "See my estimate"}
+          </button>
+          <p className="mt-3 caption-5 text-muted">
+            We use your details only to send your estimate and follow up on this project. See our{" "}
+            <a href={site.privacyPolicyUrl} className="underline underline-offset-2">
+              privacy policy
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </form>
   );

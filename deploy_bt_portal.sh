@@ -242,6 +242,11 @@ SITE_ENV=production
 NODE_ENV=production
 DATABASE_URL=mysql://$DB_USER:$password@127.0.0.1:3306/$DB_NAME
 
+# Cloudflare Turnstile bot check on all forms. Leave both empty to switch it off.
+# The site key is read at build time: after changing it run this script with --update.
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
 # Enquiry email notifications. Leave SMTP_HOST empty to disable.
 SMTP_HOST=
 SMTP_PORT=587

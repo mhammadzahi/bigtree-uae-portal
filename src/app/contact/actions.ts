@@ -6,6 +6,7 @@ import { after } from "next/server";
 import { site } from "@/config/site";
 import { clientIp } from "@/lib/client-ip";
 import { createRateLimiter } from "@/lib/rate-limit";
+import { TURNSTILE_FAILED_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { enquirySchema, type EnquiryField } from "@/lib/enquiry/schema";
 import { notifyNewEnquiry } from "@/lib/enquiry/notify";
 import { saveEnquiry } from "@/lib/enquiry/store";
@@ -26,10 +27,15 @@ export async function submitEnquiry(
   // Honeypot: real visitors never see or fill this field. Bots get a normal looking response.
   if (formData.get("website")) redirect(confirmationPath);
 
-  if (!allow(await clientIp())) {
+  const ip = await clientIp();
+  if (!allow(ip)) {
     return {
       message: `Too many requests from your connection. Wait a few minutes, or message us on WhatsApp at ${site.contact.whatsapp}.`,
     };
+  }
+
+  if (!(await verifyTurnstile(formData.get("cf-turnstile-response"), ip))) {
+    return { message: TURNSTILE_FAILED_MESSAGE };
   }
 
   const parsed = enquirySchema.safeParse(Object.fromEntries(formData));

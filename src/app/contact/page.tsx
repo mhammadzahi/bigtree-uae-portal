@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pages } from "@/config/pages";
 import { formattedAddress, site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
+import { turnstileSiteKey } from "@/lib/turnstile";
 import { gccCountries, otherCountries } from "@/lib/enquiry/countries";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { QuoteLink } from "@/components/cta-links";
@@ -136,7 +137,11 @@ export default function ContactPage() {
         </div>
 
         <div className="lg:col-span-7 lg:row-span-2">
-          <EnquiryForm gccCountries={gccCountries} otherCountries={otherCountries} />
+          <EnquiryForm
+            gccCountries={gccCountries}
+            otherCountries={otherCountries}
+            turnstileSiteKey={turnstileSiteKey()}
+          />
         </div>
 
         <section
