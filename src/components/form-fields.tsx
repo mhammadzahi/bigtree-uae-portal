@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
 import type { Country } from "@/lib/enquiry/countries";
 
 /** Shared building blocks for the site's forms (contact enquiry, project estimator). */
@@ -166,8 +167,19 @@ export function PhoneField({
 export function Honeypot({ id }: { id: string }) {
   return (
     <div aria-hidden="true" className="sr-only">
-      <label htmlFor={id}>Website</label>
-      <input id={id} name="website" tabIndex={-1} autoComplete="off" />
+      <label htmlFor={id}>Leave this field empty</label>
+      {/* The data attributes tell password managers (1Password, LastPass, Bitwarden, Dashlane) to skip it. */}
+      <input
+        id={id}
+        name={HONEYPOT_FIELD}
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        data-1p-ignore=""
+        data-lpignore="true"
+        data-bwignore=""
+        data-form-type="other"
+      />
     </div>
   );
 }

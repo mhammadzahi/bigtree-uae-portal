@@ -188,7 +188,7 @@ export function EnquiryForm({
         </Field>
       </div>
 
-      <Honeypot id={id("website")} />
+      <Honeypot id={id("hp")} />
       {/* 24px from the last field to the security check, 12px from the check to the button. */}
       <div className="mt-6 space-y-3">
         <Turnstile siteKey={turnstileSiteKey} resetSignal={state} />

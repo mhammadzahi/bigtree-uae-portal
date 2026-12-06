@@ -10,6 +10,7 @@ import { estimateEmail } from "@/lib/estimate/email";
 import { estimateRange, estimateSummary, type EstimateRange } from "@/lib/estimate/estimate";
 import { estimateSchema, type EstimateField, type EstimateRequest } from "@/lib/estimate/schema";
 import { generateReference } from "@/lib/enquiry/reference";
+import { isHoneypotFilled } from "@/lib/honeypot";
 import { sendLeadEmail } from "@/lib/mail";
 
 export type EstimateResult = {
@@ -47,12 +48,14 @@ export async function submitEstimate(
 ): Promise<EstimateFormState> {
   const ip = await clientIp();
   if (!allow(ip)) {
+    console.warn("Estimate blocked: rate limit");
     return {
       message: `Too many requests from your connection. Wait a few minutes, or message us on WhatsApp at ${site.contact.whatsapp}.`,
     };
   }
 
   if (!(await verifyTurnstile(formData.get("cf-turnstile-response"), ip))) {
+    console.warn("Estimate blocked: Turnstile check failed");
     return { message: TURNSTILE_FAILED_MESSAGE };
   }
 
@@ -71,7 +74,9 @@ export async function submitEstimate(
 
   // Honeypot: bots get a normal looking result, but no email is sent.
   let reference: string | null = generateReference();
-  if (!formData.get("website")) {
+  if (isHoneypotFilled(formData)) {
+    console.warn("Estimate dropped: hidden anti-spam field was filled");
+  } else {
     try {
       await sendLeadEmail(estimateEmail(request, range, reference));
       console.info(`Estimate ${reference} emailed`);

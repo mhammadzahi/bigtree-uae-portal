@@ -9,6 +9,7 @@ import { TURNSTILE_FAILED_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { enquirySchema, type EnquiryField } from "@/lib/enquiry/schema";
 import { enquiryEmail } from "@/lib/enquiry/email";
 import { generateReference } from "@/lib/enquiry/reference";
+import { isHoneypotFilled } from "@/lib/honeypot";
 import { sendLeadEmail } from "@/lib/mail";
 
 export type EnquiryFormState = {
@@ -25,16 +26,21 @@ export async function submitEnquiry(
   formData: FormData,
 ): Promise<EnquiryFormState> {
   // Honeypot: real visitors never see or fill this field. Bots get a normal looking response.
-  if (formData.get("website")) redirect(confirmationPath);
+  if (isHoneypotFilled(formData)) {
+    console.warn("Enquiry dropped: hidden anti-spam field was filled");
+    redirect(confirmationPath);
+  }
 
   const ip = await clientIp();
   if (!allow(ip)) {
+    console.warn("Enquiry blocked: rate limit");
     return {
       message: `Too many requests from your connection. Wait a few minutes, or message us on WhatsApp at ${site.contact.whatsapp}.`,
     };
   }
 
   if (!(await verifyTurnstile(formData.get("cf-turnstile-response"), ip))) {
+    console.warn("Enquiry blocked: Turnstile check failed");
     return { message: TURNSTILE_FAILED_MESSAGE };
   }
 
