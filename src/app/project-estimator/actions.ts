@@ -1,18 +1,19 @@
 "use server";
 
 import "server-only";
-import { industries, styles } from "@/config/estimator";
 import { pricePerUnitAED } from "@/config/estimator-prices";
 import { site, whatsappHref } from "@/config/site";
 import { clientIp } from "@/lib/client-ip";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { TURNSTILE_FAILED_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
-import { estimateRange, type EstimateRange } from "@/lib/estimate/estimate";
+import { estimateEmail } from "@/lib/estimate/email";
+import { estimateRange, estimateSummary, type EstimateRange } from "@/lib/estimate/estimate";
 import { estimateSchema, type EstimateField, type EstimateRequest } from "@/lib/estimate/schema";
-import { saveEstimateRequest } from "@/lib/estimate/store";
+import { generateReference } from "@/lib/enquiry/reference";
+import { sendLeadEmail } from "@/lib/mail";
 
 export type EstimateResult = {
-  /** Null when the request could not be stored; the client then sends it on WhatsApp. */
+  /** Null when the lead email could not be sent; the client then sends it on WhatsApp. */
   reference: string | null;
   range: EstimateRange | null;
   summary: string;
@@ -27,18 +28,12 @@ export type EstimateFormState = {
 
 const allow = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
 
-function summaryOf(request: Pick<EstimateRequest, "industry" | "units" | "style">): string {
-  const industry = industries.find((i) => i.value === request.industry)!;
-  const style = styles.find((s) => s.value === request.style)!;
-  return `${industry.label}, ${request.units.toLocaleString("en-US")} ${industry.unit}, ${style.label.toLowerCase()} style`;
-}
-
 /** Prefilled WhatsApp message carrying the whole brief, so the lead reaches BigTree either way. */
 function whatsappMessage(request: EstimateRequest, reference: string | null): string {
   return [
     "Hello BigTree, I would like a project estimate.",
     reference && `Reference: ${reference}`,
-    `Project: ${summaryOf(request)}`,
+    `Project: ${estimateSummary(request)}`,
     `Company: ${request.company}`,
     `Email: ${request.email}`,
   ]
@@ -74,14 +69,15 @@ export async function submitEstimate(
   const request = parsed.data;
   const range = estimateRange(pricePerUnitAED, request.industry, request.style, request.units);
 
-  // Honeypot: bots get a normal looking result, but nothing is stored.
-  let reference: string | null = null;
+  // Honeypot: bots get a normal looking result, but no email is sent.
+  let reference: string | null = generateReference();
   if (!formData.get("website")) {
     try {
-      reference = await saveEstimateRequest(request, range);
+      await sendLeadEmail(estimateEmail(request, range, reference));
     } catch (error) {
-      // Storage unavailable: the result page asks the client to send the brief on WhatsApp.
-      console.error("Estimate request could not be saved", error);
+      // Not delivered: the result asks the client to send the brief on WhatsApp instead.
+      console.error(`Estimate ${reference} could not be emailed`, error);
+      reference = null;
     }
   }
 
@@ -89,7 +85,7 @@ export async function submitEstimate(
     result: {
       reference,
       range,
-      summary: summaryOf(request),
+      summary: estimateSummary(request),
       whatsappHref: whatsappHref(whatsappMessage(request, reference)) ?? "/contact/",
     },
   };

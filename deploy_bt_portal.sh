@@ -3,19 +3,18 @@
 # BigTree UAE portal: install or update on Ubuntu 24.04.
 #
 #   sudo bash deploy_bt_portal.sh            First install. Safe to re-run: every step is idempotent.
-#   sudo bash deploy_bt_portal.sh --update   Pull, build, migrate and restart, with automatic rollback.
+#   sudo bash deploy_bt_portal.sh --update   Pull, build and restart, with automatic rollback.
 #
 # Install sets up: Node.js 24 (private copy, does not touch any system Node), a
-# dedicated system user, a GitHub deploy key, the MariaDB database and user, the
-# production environment file, a systemd service, an Nginx site and a Let's
+# dedicated system user, a GitHub deploy key, the production environment file, a systemd service, an Nginx site and a Let's
 # Encrypt certificate with automatic renewal.
 #
 # Every deploy builds a new release next to the running one and only switches
-# when the build and migrations succeed, so a failed update never takes the
+# when the build succeeds, so a failed update never takes the
 # site down. The last releases are kept for manual rollback.
 #
 # The script only creates its own files. It never edits other Nginx sites,
-# other databases or users, the firewall or DNS.
+# the firewall or DNS.
 
 set -Eeuo pipefail
 
@@ -29,8 +28,6 @@ REPO_URL=git@github.com:mhammadzahi/bigtree-uae-portal.git
 BRANCH=main
 PORT=3000                              # The app listens on 127.0.0.1 only; Nginx is the public entry.
 CERTBOT_EMAIL=info@bigtree-group.com   # Let's Encrypt expiry notices.
-DB_NAME=bigtree_portal
-DB_USER=bigtree
 KEEP_RELEASES=5
 
 BASE=/opt/$APP
@@ -86,8 +83,6 @@ port_owner() {
   ss -Htlnp "sport = :$1" 2>/dev/null | grep -o 'users:(("[^"]*' | head -n1 | cut -d'"' -f2 || true
 }
 
-sql() { mysql --protocol=socket -u root -N "$@"; }
-
 # ---------------------------------------------------------------- Preflight ---
 
 preflight() {
@@ -133,17 +128,9 @@ install_packages() {
   log "Installing system packages"
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -q
-  apt-get install -yq git curl ca-certificates xz-utils openssl nginx certbot
+  apt-get install -yq git curl ca-certificates xz-utils nginx certbot
 
-  # DATABASE DISABLED for now: re-enable these lines when the database is set up.
-  # # Use an existing MySQL or MariaDB server if there is one; install MariaDB otherwise.
-  # if command -v mariadbd >/dev/null || command -v mysqld >/dev/null; then
-  #   log "Using the existing database server"
-  # else
-  #   apt-get install -yq mariadb-server
-  # fi
   systemctl enable --now nginx >/dev/null
-  # systemctl enable --now mariadb >/dev/null 2>&1 || systemctl enable --now mysql >/dev/null
 }
 
 install_node() {
@@ -224,15 +211,12 @@ pull_code() {
   fi
 }
 
-# Creates the production env file once. The database password is generated here
-# and never printed; SMTP settings are added later by hand.
+# Creates the production env file once. Turnstile keys and the SMTP password
+# are added later by hand; this script never prints them.
 write_env() {
-  ENV_CREATED=0
   [[ -f $ENV_FILE ]] && return
   log "Creating $ENV_FILE"
   install -d -m 750 -o root -g "$APP_USER" "$(dirname "$ENV_FILE")"
-  local password
-  password=$(openssl rand -hex 24)
   (
     umask 027
     cat >"$ENV_FILE" <<EOF
@@ -240,56 +224,28 @@ write_env() {
 # One KEY=value per line, no quotes. After editing: sudo systemctl restart $APP
 SITE_ENV=production
 NODE_ENV=production
-DATABASE_URL=mysql://$DB_USER:$password@127.0.0.1:3306/$DB_NAME
 
 # Cloudflare Turnstile bot check on all forms. Leave both empty to switch it off.
 # The site key is read at build time: after changing it run this script with --update.
 TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 
-# Enquiry email notifications. Leave SMTP_HOST empty to disable.
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USER=
-SMTP_PASSWORD=
-SMTP_FROM=
-ENQUIRY_NOTIFY_TO=
+# Lead capture by email: every form submission is emailed here, nothing is stored.
+# WP_SMTP_SECURE: tls (STARTTLS, port 587), ssl (port 465) or none.
+WP_SMTP_HOST=
+WP_SMTP_PORT=587
+WP_SMTP_USER=
+WP_SMTP_PASS=
+WP_SMTP_SECURE=tls
+WP_SMTP_FROM=
+WP_SMTP_FROM_NAME=BigTree Group
+To_ADDRESS=
+CC_ADDRESS=
+CC_ENABLED=OFF
 EOF
   )
   chown root:"$APP_USER" "$ENV_FILE"
   chmod 640 "$ENV_FILE"
-  ENV_CREATED=1
-}
-
-setup_database() {
-  log "Setting up database $DB_NAME"
-  sql -e "SELECT 1" >/dev/null 2>&1 ||
-    die "Can't connect to the database server as root over the local socket."
-
-  local password user_exists db_exists
-  password=$(sed -nE "s#^DATABASE_URL=mysql://[^:]+:([^@]+)@.*#\1#p" "$ENV_FILE")
-  [[ -n $password ]] || die "DATABASE_URL in $ENV_FILE is missing or malformed"
-  user_exists=$(sql -e "SELECT COUNT(*) FROM mysql.user WHERE User='$DB_USER'")
-  db_exists=$(sql -e "SELECT COUNT(*) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME='$DB_NAME'")
-
-  # A fresh env file next to an existing user or database means they belong to
-  # something else: never take them over or change their password.
-  if [[ $ENV_CREATED == 1 ]] && ((user_exists > 0 || db_exists > 0)); then
-    rm -f "$ENV_FILE"
-    die "Database user '$DB_USER' or database '$DB_NAME' already exists. Change DB_USER/DB_NAME in this script."
-  fi
-
-  # Password goes through stdin, never the command line.
-  sql <<EOF
-CREATE DATABASE IF NOT EXISTS \`$DB_NAME\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED BY '$password';
-CREATE USER IF NOT EXISTS '$DB_USER'@'127.0.0.1' IDENTIFIED BY '$password';
-ALTER USER '$DB_USER'@'localhost' IDENTIFIED BY '$password';
-ALTER USER '$DB_USER'@'127.0.0.1' IDENTIFIED BY '$password';
-GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'localhost';
-GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'127.0.0.1';
-FLUSH PRIVILEGES;
-EOF
 }
 
 write_service() {
@@ -298,7 +254,7 @@ write_service() {
 # Generated by deploy_bt_portal.sh
 [Unit]
 Description=BigTree UAE portal (Next.js)
-After=network-online.target mariadb.service mysql.service
+After=network-online.target
 Wants=network-online.target
 
 [Service]
@@ -325,7 +281,7 @@ EOF
 
 # ------------------------------------------------------------ Build/release ---
 
-# Builds HEAD into a new release directory and applies migrations.
+# Builds HEAD into a new release directory.
 # Sets RELEASE. Leaves the running site untouched if anything fails.
 build_release() {
   local sha
@@ -335,16 +291,11 @@ build_release() {
   run_app mkdir -p "$RELEASE"
   run_app bash -c "git -C '$REPO' archive HEAD | tar -x -C '$RELEASE'"
 
-  # --include=dev: the build needs Prisma, TypeScript and Tailwind even though NODE_ENV=production.
+  # --include=dev: the build needs TypeScript and Tailwind even though NODE_ENV=production.
   if ! run_app bash -c "cd '$RELEASE' && npm ci --include=dev --no-audit --no-fund && npm run build"; then
     rm -rf "$RELEASE"
     die "Build failed. The running site was not changed."
   fi
-
-  # DATABASE DISABLED for now: re-enable when the database is set up.
-  # log "Applying database migrations"
-  # run_app bash -c "cd '$RELEASE' && npx prisma migrate deploy" ||
-  #   die "Migrations failed. The running site was not changed; check the output above."
 }
 
 wait_healthy() {
@@ -587,7 +538,6 @@ create_user
 setup_git_access
 pull_code
 write_env
-# setup_database   # DATABASE DISABLED for now: re-enable when the database is set up.
 write_service
 build_release
 activate_release
@@ -598,7 +548,7 @@ cat <<EOF
 
 $(log "Install complete: https://$DOMAIN/")
   Service:      sudo systemctl status $APP     Logs: sudo journalctl -u $APP -f
-  Settings:     $ENV_FILE (add SMTP settings, then: sudo systemctl restart $APP)
+  Settings:     $ENV_FILE (add Turnstile and SMTP settings, then: sudo bash $SCRIPT --update)
   Update:       sudo bash $REPO/deploy_bt_portal.sh --update   (or this copy: $SCRIPT)
   Releases:     $RELEASES (active: $(basename "$(readlink -f "$CURRENT")"))
 EOF

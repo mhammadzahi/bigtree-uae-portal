@@ -2,14 +2,14 @@
 
 import "server-only";
 import { redirect } from "next/navigation";
-import { after } from "next/server";
 import { site } from "@/config/site";
 import { clientIp } from "@/lib/client-ip";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { TURNSTILE_FAILED_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { enquirySchema, type EnquiryField } from "@/lib/enquiry/schema";
-import { notifyNewEnquiry } from "@/lib/enquiry/notify";
-import { saveEnquiry } from "@/lib/enquiry/store";
+import { enquiryEmail } from "@/lib/enquiry/email";
+import { generateReference } from "@/lib/enquiry/reference";
+import { sendLeadEmail } from "@/lib/mail";
 
 export type EnquiryFormState = {
   message?: string;
@@ -48,16 +48,16 @@ export async function submitEnquiry(
     return { message: "Check the highlighted fields and try again.", fieldErrors };
   }
 
-  let reference: string;
+  // The email is the only record of the lead, so it must be sent before confirming.
+  const reference = generateReference();
   try {
-    reference = await saveEnquiry(parsed.data);
+    await sendLeadEmail(enquiryEmail(parsed.data, reference));
   } catch (error) {
-    console.error("Enquiry could not be saved", error);
+    console.error(`Enquiry ${reference} could not be emailed`, error);
     return {
-      message: `We couldn't save your request. Please try again, or message us on WhatsApp at ${site.contact.whatsapp}.`,
+      message: `We couldn't send your request. Please try again, or message us on WhatsApp at ${site.contact.whatsapp}.`,
     };
   }
 
-  after(() => notifyNewEnquiry(parsed.data, reference));
   redirect(`${confirmationPath}?ref=${reference}`);
 }

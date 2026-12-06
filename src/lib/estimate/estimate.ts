@@ -1,4 +1,10 @@
-import type { IndustryValue, PriceTable, StyleValue } from "@/config/estimator";
+import {
+  industries,
+  styles,
+  type IndustryValue,
+  type PriceTable,
+  type StyleValue,
+} from "@/config/estimator";
 
 export type EstimateRange = { min: number; max: number };
 
@@ -24,4 +30,15 @@ export function estimateRange(
 
 export function formatAED(value: number): string {
   return `AED ${value.toLocaleString("en-US")}`;
+}
+
+/** "Café, 40 seats, modern industrial style": the selection in one line. */
+export function estimateSummary(request: {
+  industry: IndustryValue;
+  units: number;
+  style: StyleValue;
+}): string {
+  const industry = industries.find((i) => i.value === request.industry)!;
+  const style = styles.find((s) => s.value === request.style)!;
+  return `${industry.label}, ${request.units.toLocaleString("en-US")} ${industry.unit}, ${style.label.toLowerCase()} style`;
 }
