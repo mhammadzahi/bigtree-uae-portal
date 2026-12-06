@@ -248,6 +248,58 @@ EOF
   chmod 640 "$ENV_FILE"
 }
 
+# Settings the app reads, with their defaults. An env file from an older version
+# of this script gets the missing ones appended; existing values never change.
+ENV_DEFAULTS=(
+  TURNSTILE_SITE_KEY= TURNSTILE_SECRET_KEY=
+  WP_SMTP_HOST= WP_SMTP_PORT=587 WP_SMTP_USER= WP_SMTP_PASS= WP_SMTP_SECURE=tls
+  WP_SMTP_FROM= "WP_SMTP_FROM_NAME=BigTree Group" To_ADDRESS= CC_ADDRESS= CC_ENABLED=OFF
+)
+# Settings from older versions (MariaDB, old SMTP names) that nothing reads any more.
+OBSOLETE_ENV_KEYS=(DATABASE_URL SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD SMTP_FROM ENQUIRY_NOTIFY_TO)
+
+# Brings an existing env file up to date, after a timestamped backup. Never
+# prints values.
+upgrade_env() {
+  local entry key missing=() obsolete=()
+  for entry in "${ENV_DEFAULTS[@]}"; do
+    key=${entry%%=*}
+    grep -q "^$key=" "$ENV_FILE" || missing+=("$entry")
+  done
+  for key in "${OBSOLETE_ENV_KEYS[@]}"; do
+    if grep -q "^$key=" "$ENV_FILE"; then obsolete+=("$key"); fi
+  done
+
+  if ((${#missing[@]} + ${#obsolete[@]})); then
+    local backup
+    backup="$ENV_FILE.bak-$(date +%Y%m%d-%H%M%S)"
+    cp -p "$ENV_FILE" "$backup"
+    log "Updating $ENV_FILE (backup: $backup)"
+    if ((${#obsolete[@]})); then
+      echo "Removing unused settings: ${obsolete[*]}"
+      sed -i -E \
+        -e "/^($(IFS='|' && echo "${obsolete[*]}"))=/d" \
+        -e '/^# (MariaDB connection|Enquiry email notifications|Quotation request email)/d' \
+        "$ENV_FILE"
+    fi
+    if ((${#missing[@]})); then
+      echo "Adding settings: ${missing[*]%%=*}"
+      {
+        printf '\n# Lead capture by email: every form submission is emailed here, nothing is stored.\n'
+        printf '# WP_SMTP_SECURE: tls (STARTTLS, port 587), ssl (port 465) or none.\n'
+        printf '%s\n' "${missing[@]}"
+      } >>"$ENV_FILE"
+    fi
+    chown root:"$APP_USER" "$ENV_FILE"
+    chmod 640 "$ENV_FILE"
+  fi
+
+  for key in WP_SMTP_HOST WP_SMTP_USER WP_SMTP_PASS WP_SMTP_FROM To_ADDRESS; do
+    grep -qE "^$key=.+" "$ENV_FILE" ||
+      warn "$key is empty in $ENV_FILE: forms can't email leads until it is set."
+  done
+}
+
 write_service() {
   log "Writing systemd service $APP"
   cat >"$UNIT" <<EOF
@@ -523,6 +575,7 @@ if [[ $MODE == update ]]; then
   [[ $EUID -eq 0 ]] || die "Run as root: sudo bash $0 --update"
   [[ -d $REPO/.git && -f $ENV_FILE && -f $UNIT ]] ||
     die "Not installed yet. Run without --update first."
+  upgrade_env
   install_node
   pull_code
   build_release
@@ -538,6 +591,7 @@ create_user
 setup_git_access
 pull_code
 write_env
+upgrade_env
 write_service
 build_release
 activate_release
