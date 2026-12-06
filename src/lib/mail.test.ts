@@ -6,7 +6,7 @@ import { dubaiTimestamp } from "@/lib/lead-time";
 vi.mock("server-only", () => ({}));
 
 const sendMail = vi.fn();
-const createTransport = vi.fn((_options: unknown) => ({ sendMail }));
+const createTransport = vi.fn((options: unknown) => (void options, { sendMail }));
 vi.mock("nodemailer", () => ({ default: { createTransport } }));
 
 const { readMailSettings, sendLeadEmail } = await import("@/lib/mail");

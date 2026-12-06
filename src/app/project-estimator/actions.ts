@@ -74,6 +74,7 @@ export async function submitEstimate(
   if (!formData.get("website")) {
     try {
       await sendLeadEmail(estimateEmail(request, range, reference));
+      console.info(`Estimate ${reference} emailed`);
     } catch (error) {
       // Not delivered: the result asks the client to send the brief on WhatsApp instead.
       console.error(`Estimate ${reference} could not be emailed`, error);

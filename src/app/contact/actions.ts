@@ -52,6 +52,7 @@ export async function submitEnquiry(
   const reference = generateReference();
   try {
     await sendLeadEmail(enquiryEmail(parsed.data, reference));
+    console.info(`Enquiry ${reference} emailed`);
   } catch (error) {
     console.error(`Enquiry ${reference} could not be emailed`, error);
     return {
