@@ -344,7 +344,8 @@ build_release() {
   run_app bash -c "git -C '$REPO' archive HEAD | tar -x -C '$RELEASE'"
 
   # --include=dev: the build needs TypeScript and Tailwind even though NODE_ENV=production.
-  if ! run_app bash -c "cd '$RELEASE' && npm ci --include=dev --no-audit --no-fund && npm run build"; then
+  # GIT_DIR gives the build the repo history (the archive has none), for the sitemap's lastmod.
+  if ! run_app bash -c "cd '$RELEASE' && npm ci --include=dev --no-audit --no-fund && GIT_DIR='$REPO/.git' npm run build"; then
     rm -rf "$RELEASE"
     die "Build failed. The running site was not changed."
   fi

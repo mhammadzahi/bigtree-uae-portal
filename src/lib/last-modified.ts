@@ -1,0 +1,34 @@
+import { execFileSync } from "node:child_process";
+
+/**
+ * Content outside a page's own route folder that changes what the page shows.
+ * The route folder (or src/app/page.tsx for the homepage) is always included.
+ */
+const extraSources: Record<string, string[]> = {
+  "/commercial-furniture/": ["src/config/furniture.ts"],
+};
+
+/** Source files whose last commit dates a page's content. */
+export function pageSources(path: string): string[] {
+  const own = path === "/" ? ["src/app/page.tsx"] : [`src/app${path}`];
+  return [...own, ...(extraSources[path] ?? [])];
+}
+
+/**
+ * Date of the last commit that changed a page's sources, for the sitemap's
+ * lastmod. Undefined when git history isn't available, so the sitemap omits
+ * lastmod rather than guess. Production builds run from a git archive and get
+ * the history through GIT_DIR, set by the deploy script.
+ */
+export function lastModified(path: string): string | undefined {
+  try {
+    const date = execFileSync("git", ["log", "-1", "--format=%cI", "--", ...pageSources(path)], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: 5000,
+    }).trim();
+    return date || undefined;
+  } catch {
+    return undefined;
+  }
+}
