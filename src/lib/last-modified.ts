@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process";
  * The route folder (or src/app/page.tsx for the homepage) is always included.
  */
 const extraSources: Record<string, string[]> = {
-  "/commercial-furniture/": ["src/config/furniture.ts"],
+  "/commercial-furniture/": ["src/config/furniture.ts", "src/config/catalogue.ts"],
+  "/materials/": ["src/config/materials.ts", "src/config/catalogue.ts"],
 };
 
 /** Source files whose last commit dates a page's content. */

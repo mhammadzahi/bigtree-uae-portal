@@ -16,7 +16,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { buttonClasses, textLinkClasses } from "@/components/button";
 import { ContactLink, QuoteLink } from "@/components/cta-links";
 import { FaqSection } from "@/components/faq-section";
-import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
+import { RangeSection } from "@/components/range-grid";
 import { MaybeLink } from "@/components/maybe-link";
 import heroImage from "@/assets/catalogue/modular-sofa-seating.webp";
 import sofaImage from "@/assets/catalogue/furniture/curved-chaise-sofa.webp";
@@ -149,61 +150,14 @@ export default function CommercialFurniturePage() {
         </div>
       </section>
 
-      {/* Ranges */}
-      <section aria-labelledby="ranges-heading" className={`${section} pt-16 pb-20`}>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2 id="ranges-heading" className="heading-4 text-foreground lg:heading-3">
-              Furniture ranges
-            </h2>
-            <p className="mt-4 max-w-xl body-3 text-muted">
-              Each range opens in the full BigTree catalogue, where you can browse every product and
-              note references for your enquiry.
-            </p>
-          </div>
-          <a
-            href={furnitureCatalogueUrl}
-            target="_blank"
-            rel="noopener"
-            className="group inline-flex items-center gap-1.5 button-md text-brand-primary underline-offset-4 hover:underline"
-          >
-            Browse all furniture
-            <ArrowUpRight />
-          </a>
-        </div>
-
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
-          {furnitureRanges.map((range) => (
-            <li key={range.key}>
-              <a
-                href={range.href}
-                target="_blank"
-                rel="noopener"
-                className="group block rounded-2xl"
-              >
-                {/* Hairline frame so white background product shots keep their shape on the white page. */}
-                <span className="block overflow-hidden rounded-2xl border border-border bg-surface">
-                  <Image
-                    src={rangeImages[range.key]}
-                    alt={range.alt}
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 400px, 50vw"
-                    className="aspect-square w-full object-cover transition-transform duration-500 ease-brand group-hover:scale-102 motion-reduce:group-hover:scale-100"
-                  />
-                </span>
-                <span className="mt-3 flex items-start justify-between gap-2 sm:mt-4 sm:gap-4">
-                  <span className="title-3 text-foreground transition-colors duration-300 ease-brand group-hover:text-brand-primary sm:title-2">
-                    {range.title}
-                  </span>
-                  <ArrowUpRight className="size-5 text-brand-primary" />
-                </span>
-                <span className="mt-1 block caption-4 text-muted sm:body-6">{range.items}</span>
-                <span className="sr-only"> (opens the BigTree catalogue in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <RangeSection
+        heading="Furniture ranges"
+        intro="Each range opens in the full BigTree catalogue, where you can browse every product and note references for your enquiry."
+        allHref={furnitureCatalogueUrl}
+        allLabel="Browse all furniture"
+        ranges={furnitureRanges}
+        images={rangeImages}
+      />
 
       {/* Project types */}
       <section aria-labelledby="sectors-heading" className={`${section} pt-16 pb-20`}>

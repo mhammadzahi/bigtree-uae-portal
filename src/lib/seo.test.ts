@@ -8,6 +8,9 @@ import {
   serializeJsonLd,
 } from "@/lib/json-ld";
 import { furnitureRanges } from "@/config/furniture";
+import { materialRanges } from "@/config/materials";
+
+const catalogueRanges = [...furnitureRanges, ...materialRanges];
 import {
   formattedAddress,
   serviceArea,
@@ -107,8 +110,8 @@ describe("llms.txt", () => {
     }
   });
 
-  it("lists every furniture range with its catalogue link", () => {
-    for (const range of furnitureRanges) {
+  it("lists every furniture and material range with its catalogue link", () => {
+    for (const range of catalogueRanges) {
       expect(llmsTxt).toContain(`- [${range.title}](${range.href}): ${range.items.toLowerCase()}`);
     }
   });
@@ -133,8 +136,8 @@ describe("structured data", () => {
     expect(data.mainEntity.itemListElement[0]).toMatchObject({ position: 1, name: "Sofas" });
   });
 
-  it("links every furniture range to the BigTree catalogue", () => {
-    for (const range of furnitureRanges) {
+  it("links every furniture and material range to the BigTree catalogue", () => {
+    for (const range of catalogueRanges) {
       expect(range.href.startsWith(`${site.groupWebsite}/product-category/`)).toBe(true);
       expect(range.alt.length).toBeGreaterThan(10);
     }

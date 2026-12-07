@@ -1,0 +1,77 @@
+import { catalogueUrl, type CatalogueRange } from "@/config/catalogue";
+
+/**
+ * Material ranges on /materials/, also listed in llms.txt and the page's
+ * structured data (kept in sync by tests). Product types and images come from
+ * the BigTree catalogue (bigtree-group.com), December 2026.
+ */
+export const materialRanges: CatalogueRange[] = [
+  {
+    key: "upholstery",
+    title: "Upholstery fabrics",
+    items:
+      "Velvet, bouclé, chenille, jacquard, mélange, woven, plain, dobby and leno weaves, wool effect, knitted, faux leather and suede",
+    href: `${catalogueUrl}/fabrics/`,
+    alt: "Fanned upholstery fabric swatches in neutral, red, purple and navy tones",
+  },
+  {
+    key: "drapery",
+    title: "Drapery fabrics and voiles",
+    items: "Blackout and dimout drapery fabrics, voiles and nets",
+    href: `${catalogueUrl}/fabrics/drapery-fabrics/`,
+    alt: "White sheer drapery fabric with fine vertical grey stripes",
+  },
+  {
+    key: "leathers",
+    title: "Leathers",
+    items:
+      "Pure aniline, semi aniline, pigmented, printed, laminated, embossed and velvet leathers",
+    href: `${catalogueUrl}/leathers/`,
+    alt: "Yellow upholstery leather hide draped over a stepladder",
+  },
+  {
+    key: "trimmings",
+    title: "Trimmings",
+    items: "Braids, ribbons and cords, decorative nails, buttons and threads",
+    href: `${catalogueUrl}/fabrics/trimmings/`,
+    alt: "Navy braided curtain tieback with a tassel",
+  },
+  {
+    key: "wallcoverings",
+    title: "Wallcoverings",
+    items: "Textile wallcoverings and wall cladding tiles",
+    href: `${catalogueUrl}/wallcoverings/`,
+    alt: "Grey concrete wall cladding board with a faceted diamond pattern",
+  },
+  {
+    key: "lighting",
+    title: "Lighting",
+    items:
+      "Pendants, wall lights, ceiling mounts, table and floor lamps, rechargeable lights, and outdoor bollard, flood, in ground and step lights",
+    href: `${catalogueUrl}/lighting/`,
+    alt: "Pendant light with a stacked ceramic and wood shade",
+  },
+  {
+    key: "rugs",
+    title: "Rugs",
+    items: "Area rugs for hotel, restaurant and office interiors",
+    href: `${catalogueUrl}/floor-coverings/`,
+    alt: "Abstract green and white rug beneath a cream sofa on a polished concrete floor",
+  },
+  {
+    key: "objects",
+    title: "Decorative objects",
+    items:
+      "Vases, planters, candle holders and lanterns, centrepieces, wall art, sculptures, cushions and throws",
+    href: `${catalogueUrl}/objects/`,
+    alt: "Black sculptural objects on a stone plinth against a timber wall",
+  },
+  {
+    key: "horeca",
+    title: "Hospitality accessories",
+    items:
+      "Guestroom, restaurant and bar accessories, bedding sets, bath accessories and tableware",
+    href: `${catalogueUrl}/objects/horeca-objects/`,
+    alt: "Set of brass nesting bowls",
+  },
+];

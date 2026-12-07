@@ -8,6 +8,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
 - [Commercial furniture](https://bigtree.ae/commercial-furniture/): furniture ranges for hotel, restaurant and office projects (sofas, chairs and stools, tables, outdoor furniture, storage, bedrooms, desks, games tables and bathroom fixtures), with links to the full BigTree catalogue
+- [Materials](https://bigtree.ae/materials/): upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs, decorative objects and hospitality accessories, with links to the full BigTree catalogue
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
 - [Contact](https://bigtree.ae/contact/): contact details and a project enquiry form for hotel, restaurant and office projects in the UAE, the GCC and other countries; each enquiry receives a reference number
 
@@ -26,6 +27,20 @@ BigTree's furniture ranges for hotel, restaurant and office projects, each linke
 - [Bathroom fixtures](https://bigtree-group.com/product-category/furniture/fixtures/): washbasins, countertops, mirrors, shower trays, bathtubs and bathroom accessories
 
 Upholstery finishes: many seating and bedroom pieces are listed in several upholstery fabrics and leathers; the catalogue also lists braid patterns for seating and table tops in lava stone and terrazzo. Designers and architects can request DWG, SKP, RFA and PDF specification files.
+
+## Material ranges
+
+BigTree's interior materials for hotel, restaurant and office projects, each linked to its category in the full BigTree catalogue on bigtree-group.com. Each material is listed under a product name or colour code, which can be quoted in an enquiry.
+
+- [Upholstery fabrics](https://bigtree-group.com/product-category/fabrics/): velvet, bouclé, chenille, jacquard, mélange, woven, plain, dobby and leno weaves, wool effect, knitted, faux leather and suede
+- [Drapery fabrics and voiles](https://bigtree-group.com/product-category/fabrics/drapery-fabrics/): blackout and dimout drapery fabrics, voiles and nets
+- [Leathers](https://bigtree-group.com/product-category/leathers/): pure aniline, semi aniline, pigmented, printed, laminated, embossed and velvet leathers
+- [Trimmings](https://bigtree-group.com/product-category/fabrics/trimmings/): braids, ribbons and cords, decorative nails, buttons and threads
+- [Wallcoverings](https://bigtree-group.com/product-category/wallcoverings/): textile wallcoverings and wall cladding tiles
+- [Lighting](https://bigtree-group.com/product-category/lighting/): pendants, wall lights, ceiling mounts, table and floor lamps, rechargeable lights, and outdoor bollard, flood, in ground and step lights
+- [Rugs](https://bigtree-group.com/product-category/floor-coverings/): area rugs for hotel, restaurant and office interiors
+- [Decorative objects](https://bigtree-group.com/product-category/objects/): vases, planters, candle holders and lanterns, centrepieces, wall art, sculptures, cushions and throws
+- [Hospitality accessories](https://bigtree-group.com/product-category/objects/horeca-objects/): guestroom, restaurant and bar accessories, bedding sets, bath accessories and tableware
 
 ## Service area
 

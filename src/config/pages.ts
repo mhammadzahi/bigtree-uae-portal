@@ -27,6 +27,12 @@ export const pages = {
     description:
       "Sofas, chairs, tables, storage, bedroom, outdoor and games furniture for hotel, restaurant and office projects in the UAE and GCC. Request a quotation.",
   },
+  materials: {
+    path: "/materials/",
+    title: "Fabrics, Leathers & Lighting in the UAE & GCC",
+    description:
+      "Upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs and objects for hotel, restaurant and office projects in the UAE and GCC.",
+  },
   estimator: {
     path: "/project-estimator/",
     title: "Project Furniture Estimator for UAE & GCC",

@@ -1,26 +1,13 @@
-import { site } from "@/config/site";
+import { catalogueUrl, type CatalogueRange } from "@/config/catalogue";
 
-/** Product category pages in the BigTree catalogue on bigtree-group.com. */
-export const catalogueUrl = `${site.groupWebsite}/product-category`;
 export const furnitureCatalogueUrl = `${catalogueUrl}/furniture/`;
-
-export type FurnitureRange = {
-  /** Stable key, also used to pick the range's image. */
-  key: string;
-  title: string;
-  /** Product types, as named in the catalogue's subcategories. */
-  items: string;
-  /** Category page in the BigTree catalogue. */
-  href: string;
-  alt: string;
-};
 
 /**
  * Furniture ranges on /commercial-furniture/, also listed in llms.txt and the
  * page's structured data (kept in sync by tests). Product types and images come
  * from the BigTree catalogue (bigtree-group.com), December 2026.
  */
-export const furnitureRanges: FurnitureRange[] = [
+export const furnitureRanges: CatalogueRange[] = [
   {
     key: "sofas",
     title: "Sofas",
