@@ -70,23 +70,6 @@ const cadRequestHref =
   whatsappHref("Hello BigTree, I would like to request CAD and 3D files for a project.") ??
   "/contact/";
 
-const sectors = [
-  {
-    ...sectorLinks[0],
-    summary:
-      "Guest rooms, lobbies, all day dining and public areas for hotel and serviced apartment projects.",
-  },
-  {
-    ...sectorLinks[1],
-    summary:
-      "Dining chairs, bar stools, banquettes and tables for restaurants, cafés and F&B outlets.",
-  },
-  {
-    ...sectorLinks[2],
-    summary: "Workstations, meeting and collaboration furniture for corporate fit outs.",
-  },
-];
-
 type Range = {
   title: string;
   items: string;
@@ -211,7 +194,7 @@ export default function HomePage() {
             </p>
           </div>
           <ul className="divide-y divide-border border-y border-border lg:col-span-8">
-            {sectors.map((sector) => (
+            {sectorLinks.map((sector) => (
               <li key={sector.href}>
                 <MaybeLink
                   href={sector.href}

@@ -66,3 +66,12 @@ export function ArrowRight({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/** Arrow pointing up and right, for links that open another website. */
+export function ArrowUpRight({ className = "size-4" }: { className?: string }) {
+  return (
+    <Outline className={className}>
+      <path d="M7 17 17 7M8.5 7H17v8.5" />
+    </Outline>
+  );
+}

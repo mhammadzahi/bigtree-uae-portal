@@ -7,8 +7,25 @@ BigTree works with architects, interior designers, procurement teams and interio
 ## Pages
 
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
+- [Commercial furniture](https://bigtree.ae/commercial-furniture/): furniture ranges for hotel, restaurant and office projects (sofas, chairs and stools, tables, outdoor furniture, storage, bedrooms, desks, games tables and bathroom fixtures), with links to the full BigTree catalogue
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
 - [Contact](https://bigtree.ae/contact/): contact details and a project enquiry form for hotel, restaurant and office projects in the UAE, the GCC and other countries; each enquiry receives a reference number
+
+## Commercial furniture ranges
+
+BigTree's furniture ranges for hotel, restaurant and office projects, each linked to its category in the full BigTree catalogue on bigtree-group.com. Prices are not published; product names from the catalogue can be quoted in an enquiry.
+
+- [Sofas](https://bigtree-group.com/product-category/furniture/seating/sofas/): linear and modular sofas, sectionals, chaise longues, daybeds and sofa beds
+- [Chairs, stools and benches](https://bigtree-group.com/product-category/furniture/seating/): dining armchairs and side chairs, lounge, accent and swivel chairs, bar stools, benches, ottomans and poufs
+- [Tables](https://bigtree-group.com/product-category/furniture/tables/): coffee, side and console tables, round, rectangular, café and bar tables, and table bases
+- [Outdoor furniture](https://bigtree-group.com/product-category/outdoor-2/): outdoor sofas, lounge and dining chairs, stools, dining and lounge tables, and parasols
+- [Storage](https://bigtree-group.com/product-category/furniture/storage/): shelving, sideboards and cabinets
+- [Bedrooms](https://bigtree-group.com/product-category/furniture/bedroom/): beds, headboards and nightstands
+- [Desks](https://bigtree-group.com/product-category/furniture/desks-furniture/): work desks and executive desks
+- [Games tables](https://bigtree-group.com/product-category/furniture/entertainment-furniture/): pool, table tennis, foosball, air hockey and multi-game tables
+- [Bathroom fixtures](https://bigtree-group.com/product-category/furniture/fixtures/): washbasins, countertops, mirrors, shower trays, bathtubs and bathroom accessories
+
+Upholstery finishes: many seating and bedroom pieces are listed in several upholstery fabrics and leathers; the catalogue also lists braid patterns for seating and table tops in lava stone and terrazzo. Designers and architects can request DWG, SKP, RFA and PDF specification files.
 
 ## Service area
 
@@ -31,5 +48,6 @@ BigTree serves commercial projects in all six GCC countries:
 ## Optional
 
 - [BigTree Group](https://bigtree-group.com/): group website and full product catalogue
+- [BigTree furniture catalogue](https://bigtree-group.com/product-category/furniture/): every furniture product, by category
 - [Privacy policy](https://bigtree-group.com/privacy-policy/)
 - [Terms of use](https://bigtree-group.com/terms-of-use/)

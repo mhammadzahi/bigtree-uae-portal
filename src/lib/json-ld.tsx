@@ -1,4 +1,5 @@
 import { serviceArea, site } from "@/config/site";
+import { absoluteUrl } from "@/lib/seo";
 
 /** Serializes JSON-LD safely for inline <script> use (prevents `</script>` injection). */
 export function serializeJsonLd(data: unknown): string {
@@ -81,5 +82,42 @@ export function faqPageJsonLd(items: FaqItem[]) {
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
+  };
+}
+
+type CollectionItem = { name: string; description: string; url: string };
+
+/**
+ * CollectionPage schema for a hub page: its title, description and the
+ * collections it links to, published by the BigTree organization.
+ */
+export function collectionPageJsonLd(page: {
+  path: string;
+  title: string;
+  description: string;
+  items: CollectionItem[];
+}) {
+  const url = absoluteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: "en-AE",
+    isPartOf: { "@id": `${site.url}/#website` },
+    publisher: { "@id": organizationId },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: page.items.length,
+      itemListElement: page.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        description: item.description,
+        url: item.url,
+      })),
+    },
   };
 }

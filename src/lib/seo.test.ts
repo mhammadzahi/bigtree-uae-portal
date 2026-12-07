@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { absoluteUrl, pageMetadata, robotsDirective } from "@/lib/seo";
-import { faqPageJsonLd, organizationJsonLd, serializeJsonLd } from "@/lib/json-ld";
+import {
+  collectionPageJsonLd,
+  faqPageJsonLd,
+  organizationJsonLd,
+  serializeJsonLd,
+} from "@/lib/json-ld";
+import { furnitureRanges } from "@/config/furniture";
 import {
   formattedAddress,
   serviceArea,
@@ -101,6 +107,12 @@ describe("llms.txt", () => {
     }
   });
 
+  it("lists every furniture range with its catalogue link", () => {
+    for (const range of furnitureRanges) {
+      expect(llmsTxt).toContain(`- [${range.title}](${range.href}): ${range.items.toLowerCase()}`);
+    }
+  });
+
   it("links only to pages that exist", () => {
     const internal = [...llmsTxt.matchAll(/\]\((https:\/\/bigtree\.ae[^)]*)\)/g)].map((m) => m[1]);
     const known = indexablePages.map((page) => absoluteUrl(page.path));
@@ -110,6 +122,24 @@ describe("llms.txt", () => {
 });
 
 describe("structured data", () => {
+  it("builds a CollectionPage that lists each range", () => {
+    const data = collectionPageJsonLd({
+      path: "/commercial-furniture/",
+      title: "T",
+      description: "D",
+      items: [{ name: "Sofas", description: "Sofas", url: "https://bigtree-group.com/x/" }],
+    });
+    expect(data.url).toBe("https://bigtree.ae/commercial-furniture/");
+    expect(data.mainEntity.itemListElement[0]).toMatchObject({ position: 1, name: "Sofas" });
+  });
+
+  it("links every furniture range to the BigTree catalogue", () => {
+    for (const range of furnitureRanges) {
+      expect(range.href.startsWith(`${site.groupWebsite}/product-category/`)).toBe(true);
+      expect(range.alt.length).toBeGreaterThan(10);
+    }
+  });
+
   it("builds FAQPage questions and answers", () => {
     expect(faqPageJsonLd([{ question: "Q?", answer: "A." }])).toEqual({
       "@context": "https://schema.org",

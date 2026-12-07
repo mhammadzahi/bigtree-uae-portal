@@ -91,9 +91,23 @@ export const mainNavigation = [
 ] as const;
 
 export const sectorLinks = [
-  { label: "Hotel furniture", href: "/commercial-furniture/hotel-furniture-uae/" },
-  { label: "Restaurant seating", href: "/commercial-furniture/restaurant-seating-uae/" },
-  { label: "Office workstations", href: "/commercial-furniture/office-workstations-uae/" },
+  {
+    label: "Hotel furniture",
+    href: "/commercial-furniture/hotel-furniture-uae/",
+    summary:
+      "Guest rooms, lobbies, all day dining and public areas for hotel and serviced apartment projects.",
+  },
+  {
+    label: "Restaurant seating",
+    href: "/commercial-furniture/restaurant-seating-uae/",
+    summary:
+      "Dining chairs, bar stools, banquettes and tables for restaurants, cafés and F&B outlets.",
+  },
+  {
+    label: "Office workstations",
+    href: "/commercial-furniture/office-workstations-uae/",
+    summary: "Workstations, meeting and collaboration furniture for corporate fit outs.",
+  },
 ] as const;
 
 /** Returns a wa.me link, or null while the WhatsApp number is unconfirmed. */
