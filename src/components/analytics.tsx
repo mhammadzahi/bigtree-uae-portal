@@ -9,7 +9,7 @@ const GTM_ID = "GTM-M57WSFCT";
 
 /**
  * Google Tag Manager and Microsoft Clarity, loaded after the page is
- * interactive so they never delay rendering. Production builds only
+ * interactive (Clarity after the first interaction) so they never delay rendering. Production builds only
  * (SITE_ENV=production), so local and staging visits don't pollute the data.
  *
  * GTM uses Google's official loader: it pushes the `gtm.js` start event that
@@ -30,12 +30,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GTM_ID}');`}
       </Script>
+      {/* Clarity loads on the visitor's first interaction (pointer, key, scroll or touch).
+          Its scripts and cookies stay off the critical path, and automated audits such as
+          Lighthouse, which never interact, don't load it. Visits with no interaction at all
+          are not recorded. */}
       <Script id="microsoft-clarity" strategy="afterInteractive">
-        {`(function(c,l,a,r,i,t,y){
+        {`(function(w,d){var events=["pointerdown","keydown","scroll","touchstart"],loaded=false;
+function load(){if(loaded)return;loaded=true;
+events.forEach(function(e){w.removeEventListener(e,load)});
+(function(c,l,a,r,i,t,y){
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");`}
+})(w,d,"clarity","script","${CLARITY_PROJECT_ID}");}
+events.forEach(function(e){w.addEventListener(e,load,{passive:true})});
+})(window,document);`}
       </Script>
     </>
   );
