@@ -8,6 +8,9 @@ BigTree works with architects, interior designers, procurement teams and interio
 
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
 - [Commercial furniture](https://bigtree.ae/commercial-furniture/): furniture ranges for hotel, restaurant and office projects (sofas, chairs and stools, tables, outdoor furniture, storage, bedrooms, desks, games tables and bathroom fixtures), with links to the full BigTree catalogue
+- [Hotel furniture](https://bigtree.ae/commercial-furniture/hotel-furniture-uae/): beds and headboards, lobby sofas, lounge and accent chairs, coffee and side tables, drapery fabrics and bathroom fixtures for hotels and serviced apartments, by area (guest rooms, lobbies, all day dining, pool decks, bathrooms)
+- [Restaurant seating](https://bigtree.ae/commercial-furniture/restaurant-seating-uae/): dining chairs, bar stools, benches, dining and café tables, outdoor furniture and restaurant and bar accessories for restaurants, cafés and bars
+- [Office furniture](https://bigtree.ae/commercial-furniture/office-furniture-uae/): work and executive desks, reception sofas, lounge and swivel chairs, coffee and side tables, storage and games tables for offices and fit outs
 - [Materials](https://bigtree.ae/materials/): upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs, decorative objects and hospitality accessories, with links to the full BigTree catalogue
 - [CAD and 3D files](https://bigtree.ae/resources/cad-3d-models/): request form for DWG drawings, SketchUp (SKP) models, Revit families (RFA) and PDF specification sheets for BigTree products; the sales team emails the files available for each product, and each request receives a reference number
 - [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors

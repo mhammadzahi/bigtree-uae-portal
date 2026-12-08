@@ -118,6 +118,10 @@ describe("llms.txt", () => {
     }
   });
 
+  it("lists every indexable page", () => {
+    for (const page of indexablePages) expect(llmsTxt).toContain(`](${absoluteUrl(page.path)})`);
+  });
+
   it("lists every Insights article", () => {
     for (const article of articles) {
       expect(llmsTxt).toContain(`- [${article.headline}](${absoluteUrl(article.path)}):`);

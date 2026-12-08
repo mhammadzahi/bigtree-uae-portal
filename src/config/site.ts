@@ -101,12 +101,12 @@ export const sectorLinks = [
     label: "Restaurant seating",
     href: "/commercial-furniture/restaurant-seating-uae/",
     summary:
-      "Dining chairs, bar stools, banquettes and tables for restaurants, cafés and F&B outlets.",
+      "Dining chairs, bar stools, benches and tables for restaurants, cafés and F&B outlets.",
   },
   {
-    label: "Office workstations",
-    href: "/commercial-furniture/office-workstations-uae/",
-    summary: "Workstations, meeting and collaboration furniture for corporate fit outs.",
+    label: "Office furniture",
+    href: "/commercial-furniture/office-furniture-uae/",
+    summary: "Desks, reception and breakout seating, tables and storage for offices and fit outs.",
   },
 ] as const;
 

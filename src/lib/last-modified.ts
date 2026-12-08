@@ -8,6 +8,18 @@ const extraSources: Record<string, string[]> = {
   "/commercial-furniture/": ["src/config/furniture.ts", "src/config/catalogue.ts"],
   "/materials/": ["src/config/materials.ts", "src/config/catalogue.ts"],
   "/resources/cad-3d-models/": ["src/lib/cad/"],
+  "/commercial-furniture/hotel-furniture-uae/": [
+    "src/config/sectors.ts",
+    "src/components/sector-page.tsx",
+  ],
+  "/commercial-furniture/restaurant-seating-uae/": [
+    "src/config/sectors.ts",
+    "src/components/sector-page.tsx",
+  ],
+  "/commercial-furniture/office-furniture-uae/": [
+    "src/config/sectors.ts",
+    "src/components/sector-page.tsx",
+  ],
 };
 
 /** Source files whose last commit dates a page's content. */

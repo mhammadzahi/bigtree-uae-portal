@@ -1,4 +1,5 @@
 import { articles } from "@/config/insights";
+import { sectors } from "@/config/sectors";
 
 /**
  * Registry of indexable pages: the single source for each page's title and
@@ -61,8 +62,12 @@ export const pages = {
   },
 } satisfies Record<string, PageEntry>;
 
-/** Every indexable page, Insights articles included. */
-export const indexablePages: PageEntry[] = [...Object.values(pages), ...articles];
+/** Every indexable page, project type pages and Insights articles included. */
+export const indexablePages: PageEntry[] = [
+  ...Object.values(pages),
+  ...sectors.map(({ path, title, description }) => ({ path, title, description })),
+  ...articles,
+];
 
 /**
  * True when an internal path has a published page. Links to pages that are not
