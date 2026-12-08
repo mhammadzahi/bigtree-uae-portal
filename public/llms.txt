@@ -9,6 +9,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
 - [Commercial furniture](https://bigtree.ae/commercial-furniture/): furniture ranges for hotel, restaurant and office projects (sofas, chairs and stools, tables, outdoor furniture, storage, bedrooms, desks, games tables and bathroom fixtures), with links to the full BigTree catalogue
 - [Materials](https://bigtree.ae/materials/): upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs, decorative objects and hospitality accessories, with links to the full BigTree catalogue
+- [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
 - [Contact](https://bigtree.ae/contact/): contact details and a project enquiry form for hotel, restaurant and office projects in the UAE, the GCC and other countries; each enquiry receives a reference number
 
@@ -41,6 +42,12 @@ BigTree's interior materials for hotel, restaurant and office projects, each lin
 - [Rugs](https://bigtree-group.com/product-category/floor-coverings/): area rugs for hotel, restaurant and office interiors
 - [Decorative objects](https://bigtree-group.com/product-category/objects/): vases, planters, candle holders and lanterns, centrepieces, wall art, sculptures, cushions and throws
 - [Hospitality accessories](https://bigtree-group.com/product-category/objects/horeca-objects/): guestroom, restaurant and bar accessories, bedding sets, bath accessories and tableware
+
+## Insights guides
+
+- [How to brief a furniture and materials quotation](https://bigtree.ae/insights/how-to-brief-a-project-quotation/): what to include in a quotation request (project type, product categories and references, quantities, location, requirements and delivery date), how to send it and what happens next
+- [A guide to upholstery fabric, drapery and leather types](https://bigtree.ae/insights/upholstery-fabric-and-leather-types/): plain definitions of velvet, bouclé, chenille, jacquard, mélange and other weaves, blackout and dimout drapery, voiles, and aniline, semi aniline, pigmented and embossed leathers
+- [Planning outdoor furniture and lighting for hospitality projects](https://bigtree.ae/insights/outdoor-furniture-and-lighting/): outdoor seating, tables, parasols and fabrics, bollard, flood, wall, in ground, step and rechargeable lights, and what to gather for terraces, pool decks and gardens
 
 ## Service area
 

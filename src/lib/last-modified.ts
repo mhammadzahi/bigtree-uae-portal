@@ -12,6 +12,8 @@ const extraSources: Record<string, string[]> = {
 /** Source files whose last commit dates a page's content. */
 export function pageSources(path: string): string[] {
   const own = path === "/" ? ["src/app/page.tsx"] : [`src/app${path}`];
+  // Insights titles, summaries and dates live in the shared config.
+  if (path.startsWith("/insights/")) own.push("src/config/insights.ts");
   return [...own, ...(extraSources[path] ?? [])];
 }
 

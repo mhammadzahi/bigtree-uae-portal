@@ -1,3 +1,5 @@
+import { articles } from "@/config/insights";
+
 /**
  * Registry of indexable pages: the single source for each page's title and
  * meta description, and for the generated sitemap.xml.
@@ -33,6 +35,12 @@ export const pages = {
     description:
       "Upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs and objects for hotel, restaurant and office projects in the UAE and GCC.",
   },
+  insights: {
+    path: "/insights/",
+    title: "Insights: Commercial Interiors Guides",
+    description:
+      "Practical guides for specifying furniture, fabrics, leathers and lighting for hotel, restaurant and office projects in the UAE and across the GCC.",
+  },
   estimator: {
     path: "/project-estimator/",
     title: "Project Furniture Estimator for UAE & GCC",
@@ -47,7 +55,8 @@ export const pages = {
   },
 } satisfies Record<string, PageEntry>;
 
-export const indexablePages: PageEntry[] = Object.values(pages);
+/** Every indexable page, Insights articles included. */
+export const indexablePages: PageEntry[] = [...Object.values(pages), ...articles];
 
 /**
  * True when an internal path has a published page. Links to pages that are not

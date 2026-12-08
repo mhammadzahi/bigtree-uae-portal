@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { absoluteUrl, pageMetadata, robotsDirective } from "@/lib/seo";
 import {
+  articleJsonLd,
   collectionPageJsonLd,
   faqPageJsonLd,
   organizationJsonLd,
@@ -9,6 +10,7 @@ import {
 } from "@/lib/json-ld";
 import { furnitureRanges } from "@/config/furniture";
 import { materialRanges } from "@/config/materials";
+import { articles } from "@/config/insights";
 
 const catalogueRanges = [...furnitureRanges, ...materialRanges];
 import {
@@ -116,6 +118,12 @@ describe("llms.txt", () => {
     }
   });
 
+  it("lists every Insights article", () => {
+    for (const article of articles) {
+      expect(llmsTxt).toContain(`- [${article.headline}](${absoluteUrl(article.path)}):`);
+    }
+  });
+
   it("links only to pages that exist", () => {
     const internal = [...llmsTxt.matchAll(/\]\((https:\/\/bigtree\.ae[^)]*)\)/g)].map((m) => m[1]);
     const known = indexablePages.map((page) => absoluteUrl(page.path));
@@ -134,6 +142,19 @@ describe("structured data", () => {
     });
     expect(data.url).toBe("https://bigtree.ae/commercial-furniture/");
     expect(data.mainEntity.itemListElement[0]).toMatchObject({ position: 1, name: "Sofas" });
+  });
+
+  it("builds Article schema published by the organization, with a modified date", () => {
+    const data = articleJsonLd({
+      path: "/insights/x/",
+      headline: "H",
+      description: "D",
+      published: "2026-12-08",
+      image: "https://bigtree.ae/i.webp",
+    });
+    expect(data.mainEntityOfPage).toBe("https://bigtree.ae/insights/x/");
+    expect(data.dateModified).toBe("2026-12-08");
+    expect(data.author).toEqual({ "@id": "https://bigtree.ae/#organization" });
   });
 
   it("links every furniture and material range to the BigTree catalogue", () => {

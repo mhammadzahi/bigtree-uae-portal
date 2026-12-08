@@ -121,3 +121,34 @@ export function collectionPageJsonLd(page: {
     },
   };
 }
+
+/**
+ * Article schema for an Insights guide, authored and published by the BigTree
+ * organization (no individual author is invented).
+ */
+export function articleJsonLd(article: {
+  path: string;
+  headline: string;
+  description: string;
+  published: string;
+  modified?: string;
+  /** Absolute image URL. */
+  image: string;
+}) {
+  const url = absoluteUrl(article.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    headline: article.headline,
+    description: article.description,
+    image: [article.image],
+    datePublished: article.published,
+    dateModified: article.modified ?? article.published,
+    inLanguage: "en-AE",
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    isPartOf: { "@id": `${site.url}/#website` },
+  };
+}
