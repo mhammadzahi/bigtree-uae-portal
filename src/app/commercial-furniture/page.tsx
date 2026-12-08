@@ -3,13 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { furnitureCatalogueUrl, furnitureRanges } from "@/config/furniture";
 import { isLive, pages } from "@/config/pages";
-import {
-  sectorLinks,
-  serviceAreaText,
-  serviceCountriesText,
-  site,
-  whatsappHref,
-} from "@/config/site";
+import { sectorLinks, serviceAreaText, serviceCountriesText, site } from "@/config/site";
 import { JsonLd, collectionPageJsonLd, type FaqItem } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -83,13 +77,9 @@ const faqItems: FaqItem[] = [
   {
     question: "Can I get CAD or 3D files for furniture?",
     answer:
-      "Yes. Designers and architects can request DWG, SKP, RFA and PDF specification files for design development.",
+      "Yes. Designers and architects can request DWG, SKP, RFA and PDF specification files at bigtree.ae/resources/cad-3d-models/. Our sales team emails the files.",
   },
 ];
-
-const cadRequestHref =
-  whatsappHref("Hello BigTree, I would like to request CAD and 3D files for furniture.") ??
-  "/contact/";
 
 const section = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
@@ -212,14 +202,9 @@ export default function CommercialFurniturePage() {
               Designers and architects can request DWG, SKP, RFA and PDF specification files for
               design development.
             </p>
-            <a
-              href={cadRequestHref}
-              target="_blank"
-              rel="noopener"
-              className={`${buttonClasses("secondary")} mt-6`}
-            >
-              Request files on WhatsApp
-            </a>
+            <Link href={pages.cad.path} className={`${buttonClasses("secondary")} mt-6`}>
+              Request CAD and 3D files
+            </Link>
           </div>
         </div>
       </section>

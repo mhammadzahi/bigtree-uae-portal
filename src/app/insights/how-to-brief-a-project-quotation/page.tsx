@@ -148,7 +148,8 @@ export default function HowToBriefPage() {
       <h2>CAD, 3D and specification files</h2>
       <p>
         Designers and architects can request DWG, SKP, RFA and PDF specification files for design
-        development. Mention the products you need files for in your brief.
+        development through the <Link href={pages.cad.path}>CAD and 3D request form</Link>. Our
+        sales team emails the files.
       </p>
     </ArticleLayout>
   );

@@ -9,6 +9,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
 - [Commercial furniture](https://bigtree.ae/commercial-furniture/): furniture ranges for hotel, restaurant and office projects (sofas, chairs and stools, tables, outdoor furniture, storage, bedrooms, desks, games tables and bathroom fixtures), with links to the full BigTree catalogue
 - [Materials](https://bigtree.ae/materials/): upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs, decorative objects and hospitality accessories, with links to the full BigTree catalogue
+- [CAD and 3D files](https://bigtree.ae/resources/cad-3d-models/): request form for DWG drawings, SketchUp (SKP) models, Revit families (RFA) and PDF specification sheets for BigTree products; the sales team emails the files available for each product, and each request receives a reference number
 - [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
 - [Contact](https://bigtree.ae/contact/): contact details and a project enquiry form for hotel, restaurant and office projects in the UAE, the GCC and other countries; each enquiry receives a reference number
@@ -27,7 +28,7 @@ BigTree's furniture ranges for hotel, restaurant and office projects, each linke
 - [Games tables](https://bigtree-group.com/product-category/furniture/entertainment-furniture/): pool, table tennis, foosball, air hockey and multi-game tables
 - [Bathroom fixtures](https://bigtree-group.com/product-category/furniture/fixtures/): washbasins, countertops, mirrors, shower trays, bathtubs and bathroom accessories
 
-Upholstery finishes: many seating and bedroom pieces are listed in several upholstery fabrics and leathers; the catalogue also lists braid patterns for seating and table tops in lava stone and terrazzo. Designers and architects can request DWG, SKP, RFA and PDF specification files.
+Upholstery finishes: many seating and bedroom pieces are listed in several upholstery fabrics and leathers; the catalogue also lists braid patterns for seating and table tops in lava stone and terrazzo. Designers and architects can request DWG, SKP, RFA and PDF specification files through the CAD and 3D request form at https://bigtree.ae/resources/cad-3d-models/.
 
 ## Material ranges
 

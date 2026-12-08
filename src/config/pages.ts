@@ -35,6 +35,12 @@ export const pages = {
     description:
       "Upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs and objects for hotel, restaurant and office projects in the UAE and GCC.",
   },
+  cad: {
+    path: "/resources/cad-3d-models/",
+    title: "CAD & 3D Files: DWG, SketchUp & Revit",
+    description:
+      "Request DWG drawings, SketchUp models, Revit families and PDF specification sheets for BigTree furniture and products. Our sales team emails the files.",
+  },
   insights: {
     path: "/insights/",
     title: "Insights: Commercial Interiors Guides",

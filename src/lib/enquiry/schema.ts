@@ -4,7 +4,7 @@ import { countries } from "@/lib/enquiry/countries";
 import { projectTypes, roles } from "@/lib/enquiry/options";
 
 /** Trimmed single line text: collapses whitespace so newlines can't reach email headers. */
-const line = (field: string, max: number) =>
+export const line = (field: string, max: number) =>
   z
     .string()
     .transform((value) => value.replace(/\s+/g, " ").trim())

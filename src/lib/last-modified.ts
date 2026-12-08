@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 const extraSources: Record<string, string[]> = {
   "/commercial-furniture/": ["src/config/furniture.ts", "src/config/catalogue.ts"],
   "/materials/": ["src/config/materials.ts", "src/config/catalogue.ts"],
+  "/resources/cad-3d-models/": ["src/lib/cad/"],
 };
 
 /** Source files whose last commit dates a page's content. */
