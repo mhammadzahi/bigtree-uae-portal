@@ -33,7 +33,22 @@ export function Turnstile({
 }) {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const [wanted, setWanted] = useState(false);
   const [ready, setReady] = useState(false);
+
+  // Cloudflare's script sets third-party cookies, so it loads only once the
+  // visitor starts using the form, not with the page. The check then runs while
+  // they fill in the fields.
+  useEffect(() => {
+    const form = container.current?.closest("form");
+    if (!siteKey || !form) return;
+    const start = () => setWanted(true);
+    const events = ["focusin", "pointerdown"] as const;
+    for (const e of events) form.addEventListener(e, start, { once: true });
+    return () => {
+      for (const e of events) form.removeEventListener(e, start);
+    };
+  }, [siteKey]);
 
   useEffect(() => {
     const api = window.turnstile;
@@ -56,11 +71,13 @@ export function Turnstile({
   if (!siteKey) return null;
   return (
     <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        strategy="afterInteractive"
-        onReady={() => setReady(true)}
-      />
+      {wanted && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onReady={() => setReady(true)}
+        />
+      )}
       {/* Reserves the widget's height so the form doesn't jump when it loads. */}
       <div ref={container} className="min-h-16.25" />
     </>
