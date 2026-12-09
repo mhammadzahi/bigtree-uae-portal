@@ -231,6 +231,71 @@ body:has([data-mobile-menu][open]) {
   animation-delay: 300ms;
 }
 
+/*
+ * Brand cursor (src/components/brand-cursor.tsx). The script moves each part
+ * with `translate`; size and colour changes use `scale` and transitions, so they
+ * never fight the movement. Hidden until the script sets data-cursor on <html>.
+ */
+[data-brand-cursor] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    scale 300ms var(--ease-brand),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+[data-brand-cursor="dot"] {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--color-brand-primary);
+}
+[data-brand-cursor="ring"] {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid color-mix(in srgb, var(--color-brand-primary) 45%, transparent);
+}
+html[data-cursor],
+html[data-cursor] * {
+  cursor: none;
+}
+html[data-cursor] :is(input, textarea, [contenteditable="true"]) {
+  cursor: auto;
+}
+html[data-cursor] [data-brand-cursor] {
+  opacity: 1;
+}
+html[data-cursor][data-cursor-hidden] [data-brand-cursor] {
+  opacity: 0;
+}
+/* Over links and buttons the ring grows and fills softly; the dot shrinks. */
+html[data-cursor-hover] [data-brand-cursor="ring"] {
+  scale: 1.5;
+  background: color-mix(in srgb, var(--color-brand-primary) 8%, transparent);
+}
+html[data-cursor-hover] [data-brand-cursor="dot"] {
+  scale: 0.5;
+}
+html[data-cursor-down] [data-brand-cursor="ring"] {
+  scale: 0.85;
+}
+html[data-cursor-dark] [data-brand-cursor="dot"] {
+  background: var(--color-on-brand);
+}
+html[data-cursor-dark] [data-brand-cursor="ring"] {
+  border-color: color-mix(in srgb, var(--color-on-brand) 60%, transparent);
+}
+html[data-cursor-dark][data-cursor-hover] [data-brand-cursor="ring"] {
+  background: color-mix(in srgb, var(--color-on-brand) 12%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

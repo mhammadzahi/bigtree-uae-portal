@@ -6,6 +6,7 @@ import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Analytics, AnalyticsNoScript } from "@/components/analytics";
+import { BrandCursor } from "@/components/brand-cursor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <BrandCursor />
         <Analytics />
       </body>
     </html>
