@@ -31,7 +31,7 @@ export const organizationJsonLd = {
   url: site.url,
   logo: `${site.url}/images/bigtree-logo.png`,
   description: site.description,
-  sameAs: [site.groupWebsite],
+  sameAs: [site.groupWebsite, ...site.social.map((s) => s.href)],
   // Every GCC country, plus its named cities linked to their country.
   areaServed: serviceArea.flatMap((area) => [
     { "@type": "Country", name: area.country },

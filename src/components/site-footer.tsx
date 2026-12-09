@@ -10,6 +10,7 @@ import {
 } from "@/config/site";
 import { QuoteLink } from "@/components/cta-links";
 import { Placeholder } from "@/components/placeholder";
+import { SocialIcon } from "@/components/icons";
 
 const footerLink =
   "body-6 text-on-brand-muted underline-offset-4 transition-colors duration-300 ease-brand hover:text-on-brand hover:underline";
@@ -69,6 +70,21 @@ export function SiteFooter() {
             Serving the {serviceCountriesText()}.
           </p>
           <QuoteLink variant="onBrand" className="mt-8" />
+          <ul aria-label="BigTree Group on social media" className="mt-8 flex gap-3">
+            {site.social.map((profile) => (
+              <li key={profile.network}>
+                <a
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${site.organizationName} on ${profile.label} (opens in a new tab)`}
+                  className="flex size-10 items-center justify-center rounded-full border border-on-brand/30 text-on-brand transition-[background-color,color,border-color,translate] duration-300 ease-brand hover:-translate-y-0.5 hover:border-on-brand hover:bg-on-brand hover:text-brand-primary"
+                >
+                  <SocialIcon network={profile.network} className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-4">
