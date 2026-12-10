@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Large tagline whose words move from a muted tone to full colour, one at a
+ * Large tagline whose words move from a muted colour to full colour, one at a
  * time in reading order, as they cross a trigger line in the viewport.
  *
  * Words render at full colour on the server and without JavaScript; they are
@@ -51,7 +51,9 @@ export function TaglineReveal({ lines }: { lines: string[] }) {
             <span
               key={`${word}-${i}`}
               data-word
-              className="transition-opacity duration-500 ease-brand group-data-armed/tagline:opacity-30 group-data-armed/tagline:data-active:opacity-100"
+              // Muted words use a solid colour that still passes WCAG contrast for
+              // large text (3:1), so they stay readable before they're revealed.
+              className="transition-colors duration-500 ease-brand group-data-armed/tagline:text-muted-large group-data-armed/tagline:data-active:text-foreground"
             >
               {word}{" "}
             </span>

@@ -21,6 +21,7 @@
   /* Text */
   --color-foreground: #1f161c; /* 15.3:1 on brand background */
   --color-muted: #6b5864; /* 5.7:1 on brand background, 6.5:1 on white */
+  --color-muted-large: #958390; /* 3.5:1 on white: large text (24px and up) only */
   --color-on-brand: #ffffff; /* 11.5:1 on brand primary */
   --color-on-brand-muted: #d9c5cf; /* 7.0:1 on brand primary */
 
