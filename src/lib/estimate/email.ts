@@ -1,6 +1,8 @@
 import { industries, styles } from "@/config/estimator";
 import { estimateSummary, formatAED, type EstimateRange } from "@/lib/estimate/estimate";
 import type { EstimateRequest } from "@/lib/estimate/schema";
+import type { Locale } from "@/i18n/config";
+import { languageLines } from "@/lib/lead-language";
 import { dubaiTimestamp } from "@/lib/lead-time";
 import type { LeadEmail } from "@/lib/mail";
 
@@ -10,6 +12,7 @@ export function estimateEmail(
   range: EstimateRange | null,
   reference: string,
   now = new Date(),
+  locale: Locale = "en",
 ): LeadEmail {
   const industry = industries.find((i) => i.value === request.industry)!;
   const style = styles.find((s) => s.value === request.style)!;
@@ -21,6 +24,7 @@ export function estimateEmail(
       "",
       `Reference: ${reference}`,
       `Submitted: ${dubaiTimestamp(now)}`,
+      ...languageLines(locale),
       "",
       `Company: ${request.company}`,
       `Work email: ${request.email}`,

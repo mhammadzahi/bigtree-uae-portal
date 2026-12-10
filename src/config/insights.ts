@@ -7,8 +7,10 @@ export type Article = PageEntry & {
   summary: string;
   /** ISO date the article was first published. */
   published: string;
-  /** Key of the article's image, see the images map on the hub. */
+  /** Key of the article's image, see src/components/insight-images.ts. */
   image: string;
+  /** Arabic versions of the text fields, for /ar/insights/. */
+  ar: { title: string; description: string; headline: string; summary: string };
 };
 
 export const insightsPath = "/insights/";
@@ -30,6 +32,14 @@ export const articles: Article[] = [
       "The details that make a quotation request quick to answer: products, references, quantities, location and timeline, and how BigTree follows up.",
     published: "2026-12-08",
     image: "brief",
+    ar: {
+      title: "كيف تُعدّ طلب عرض سعر للأثاث",
+      headline: "كيف تُعدّ طلب عرض سعر للأثاث والخامات",
+      description:
+        "ما يجب تضمينه عند طلب عرض سعر لأثاث وأقمشة وإضاءة الفنادق أو المطاعم أو المكاتب في الإمارات ودول الخليج، وما يحدث بعد ذلك.",
+      summary:
+        "التفاصيل التي تجعل الرد على طلب عرض السعر سريعاً: المنتجات والمراجع والكميات والموقع والجدول الزمني، وكيف تتابع BigTree طلبك.",
+    },
   },
   {
     path: "/insights/upholstery-fabric-and-leather-types/",
@@ -41,6 +51,14 @@ export const articles: Article[] = [
       "Plain definitions of the fabric, drapery and leather types in the BigTree catalogue, to help you shortlist materials before you ask for a quotation.",
     published: "2026-12-08",
     image: "fabrics",
+    ar: {
+      title: "دليل أنواع أقمشة التنجيد والجلود",
+      headline: "دليل أنواع أقمشة التنجيد والستائر والجلود",
+      description:
+        "المخمل والبوكليه والشنيل والجاكار وستائر التعتيم الكامل والجزئي وجلود الأنيلين والمصبوغة: معنى كل مصطلح عند إعداد مواصفات مشروع داخلي تجاري.",
+      summary:
+        "تعريفات مبسطة لأنواع الأقمشة والستائر والجلود في كتالوج BigTree، لتساعدك على اختيار الخامات قبل طلب عرض السعر.",
+    },
   },
   {
     path: "/insights/outdoor-furniture-and-lighting/",
@@ -52,5 +70,13 @@ export const articles: Article[] = [
       "The outdoor furniture and lighting types in the BigTree catalogue, and the information to gather for terraces, pool decks and gardens.",
     published: "2026-12-08",
     image: "outdoor",
+    ar: {
+      title: "الأثاث والإضاءة الخارجية للفنادق",
+      headline: "تخطيط الأثاث والإضاءة الخارجية لمشاريع الضيافة",
+      description:
+        "مقاعد وطاولات ومظلات وأقمشة خارجية، وأعمدة إنارة وكشافات وإضاءة مدفونة وإضاءة للدرج: تخطيط التراسات وأسطح المسابح والحدائق في الفنادق.",
+      summary:
+        "أنواع الأثاث والإضاءة الخارجية في كتالوج BigTree، والمعلومات التي يجب جمعها للتراسات وأسطح المسابح والحدائق.",
+    },
   },
 ];

@@ -13,4 +13,6 @@ export type CatalogueRange = {
   /** Category page in the BigTree catalogue. */
   href: string;
   alt: string;
+  /** Arabic title, product types and image alt text, for the Arabic pages. */
+  ar: { title: string; items: string; alt: string };
 };

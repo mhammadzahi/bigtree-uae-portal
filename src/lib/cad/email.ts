@@ -1,6 +1,8 @@
 import { labelFor, roles } from "@/lib/enquiry/options";
 import { fileFormats } from "@/lib/cad/options";
 import type { CadRequest } from "@/lib/cad/schema";
+import type { Locale } from "@/i18n/config";
+import { languageLines } from "@/lib/lead-language";
 import { dubaiTimestamp } from "@/lib/lead-time";
 import type { LeadEmail } from "@/lib/mail";
 
@@ -9,6 +11,7 @@ export function cadRequestEmail(
   request: CadRequest,
   reference: string,
   now = new Date(),
+  locale: Locale = "en",
 ): LeadEmail {
   const formats = request.formats.map((f) => labelFor(fileFormats, f)).join(", ");
   return {
@@ -19,6 +22,7 @@ export function cadRequestEmail(
       "",
       `Reference: ${reference}`,
       `Submitted: ${dubaiTimestamp(now)}`,
+      ...languageLines(locale),
       "",
       `Name: ${request.fullName}`,
       `Company: ${request.company}`,

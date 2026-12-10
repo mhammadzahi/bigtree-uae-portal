@@ -1,4 +1,5 @@
 import { serviceArea, site } from "@/config/site";
+import { localeInfo, localizePath, locales, type Locale } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
 
 /** Serializes JSON-LD safely for inline <script> use (prevents `</script>` injection). */
@@ -66,7 +67,7 @@ export const websiteJsonLd = {
   "@id": `${site.url}/#website`,
   name: site.name,
   url: site.url,
-  inLanguage: "en-AE",
+  inLanguage: locales.map((l) => localeInfo[l].hreflang),
   publisher: { "@id": organizationId },
 };
 
@@ -92,12 +93,15 @@ type CollectionItem = { name: string; description: string; url: string };
  * collections it links to, published by the BigTree organization.
  */
 export function collectionPageJsonLd(page: {
+  /** English path, localized here. */
   path: string;
   title: string;
   description: string;
   items: CollectionItem[];
+  locale?: Locale;
 }) {
-  const url = absoluteUrl(page.path);
+  const locale = page.locale ?? "en";
+  const url = absoluteUrl(localizePath(page.path, locale));
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -105,7 +109,7 @@ export function collectionPageJsonLd(page: {
     url,
     name: page.title,
     description: page.description,
-    inLanguage: "en-AE",
+    inLanguage: localeInfo[locale].hreflang,
     isPartOf: { "@id": `${site.url}/#website` },
     publisher: { "@id": organizationId },
     mainEntity: {
@@ -127,6 +131,7 @@ export function collectionPageJsonLd(page: {
  * organization (no individual author is invented).
  */
 export function articleJsonLd(article: {
+  /** English path, localized here. */
   path: string;
   headline: string;
   description: string;
@@ -134,8 +139,10 @@ export function articleJsonLd(article: {
   modified?: string;
   /** Absolute image URL. */
   image: string;
+  locale?: Locale;
 }) {
-  const url = absoluteUrl(article.path);
+  const locale = article.locale ?? "en";
+  const url = absoluteUrl(localizePath(article.path, locale));
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -146,7 +153,7 @@ export function articleJsonLd(article: {
     image: [article.image],
     datePublished: article.published,
     dateModified: article.modified ?? article.published,
-    inLanguage: "en-AE",
+    inLanguage: localeInfo[locale].hreflang,
     author: { "@id": organizationId },
     publisher: { "@id": organizationId },
     isPartOf: { "@id": `${site.url}/#website` },

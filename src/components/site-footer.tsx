@@ -8,6 +8,8 @@ import {
   site,
   whatsappHref,
 } from "@/config/site";
+import { localize, localizePath, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 import { QuoteLink } from "@/components/cta-links";
 import { Placeholder } from "@/components/placeholder";
 import { SocialIcon } from "@/components/icons";
@@ -35,19 +37,29 @@ function ContactLine({
   label,
   value,
   href,
+  pending,
+  ltr = false,
 }: {
   label: string;
   value: string | null;
   href?: string;
+  /** Placeholder text while the value is unconfirmed. */
+  pending: string;
+  /** Phone numbers and emails read left to right, also on Arabic pages. */
+  ltr?: boolean;
 }) {
   return (
     <div>
       <dt className="caption-4 text-on-brand-muted">{label}</dt>
       <dd className="mt-1 body-5 text-on-brand">
         {value === null ? (
-          <Placeholder label="to be confirmed" />
+          <Placeholder label={pending} />
         ) : href ? (
-          <a href={href} className="underline-offset-4 hover:underline">
+          <a
+            href={href}
+            dir={ltr ? "ltr" : undefined}
+            className="underline-offset-4 hover:underline"
+          >
             {value}
           </a>
         ) : (
@@ -58,26 +70,33 @@ function ContactLine({
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
   const { contact } = site;
+  const t = ui[locale];
+  const link = (item: { label: string; href: string; ar: { label: string } }) => ({
+    label: localize(item, locale).label,
+    href: localizePath(item.href, locale),
+  });
   return (
     <footer data-surface="brand" className="bg-brand-primary text-on-brand">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <p className="heading-6">{site.organizationName}</p>
-          <p className="mt-3 max-w-sm body-6 text-on-brand-muted">{site.description}</p>
-          <p className="mt-3 max-w-sm body-5 text-on-brand">
-            Serving the {serviceCountriesText()}.
+          <p className="mt-3 max-w-sm body-6 text-on-brand-muted">
+            {locale === "ar" ? site.descriptionAr : site.description}
           </p>
-          <QuoteLink variant="onBrand" className="mt-8" />
-          <ul aria-label="BigTree Group on social media" className="mt-8 flex gap-3">
+          <p className="mt-3 max-w-sm body-5 text-on-brand">
+            {t.serving(serviceCountriesText(locale))}
+          </p>
+          <QuoteLink variant="onBrand" className="mt-8" locale={locale} />
+          <ul aria-label={t.socialList} className="mt-8 flex gap-3">
             {site.social.map((profile) => (
               <li key={profile.network}>
                 <a
                   href={profile.href}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`${site.organizationName} on ${profile.label} (opens in a new tab)`}
+                  aria-label={t.socialLink(site.organizationName, profile.label)}
                   className="flex size-10 items-center justify-center rounded-full border border-on-brand/30 text-on-brand transition-[background-color,color,border-color,translate] duration-300 ease-brand hover:-translate-y-0.5 hover:border-on-brand hover:bg-on-brand hover:text-brand-primary"
                 >
                   {/* Medium's logo is wide, so it gets more width to match the others visually. */}
@@ -91,23 +110,23 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-4">
+        <nav aria-label={t.footerNav} className="grid grid-cols-2 gap-8 lg:col-span-4">
           <div>
-            <p className="title-4">Project types</p>
+            <p className="title-4">{t.projectTypes}</p>
             <ul className="mt-4 space-y-3">
               {sectorLinks.map((item) => (
                 <li key={item.href}>
-                  <FooterLink {...item} />
+                  <FooterLink {...link(item)} />
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="title-4">Explore</p>
+            <p className="title-4">{t.explore}</p>
             <ul className="mt-4 space-y-3">
               {mainNavigation.map((item) => (
                 <li key={item.href}>
-                  <FooterLink {...item} />
+                  <FooterLink {...link(item)} />
                 </li>
               ))}
             </ul>
@@ -115,24 +134,34 @@ export function SiteFooter() {
         </nav>
 
         <div className="lg:col-span-3">
-          <p className="title-4">Contact</p>
+          <p className="title-4">{t.contact}</p>
           <dl className="mt-4 space-y-4">
             <ContactLine
-              label="Phone"
+              label={t.phone}
               value={contact.phone}
               href={contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : undefined}
+              pending={t.toBeConfirmed}
+              ltr
             />
             <ContactLine
-              label="Email"
+              label={t.email}
               value={contact.email}
               href={contact.email ? `mailto:${contact.email}` : undefined}
+              pending={t.toBeConfirmed}
+              ltr
             />
             <ContactLine
-              label="WhatsApp"
+              label={t.whatsapp}
               value={contact.whatsapp}
               href={whatsappHref() ?? undefined}
+              pending={t.toBeConfirmed}
+              ltr
             />
-            <ContactLine label="Address" value={formattedAddress()} />
+            <ContactLine
+              label={t.address}
+              value={formattedAddress(locale)}
+              pending={t.toBeConfirmed}
+            />
           </dl>
         </div>
       </div>
@@ -144,10 +173,10 @@ export function SiteFooter() {
             bigtree-group.com
           </a>
           <a href={site.privacyPolicyUrl} className={`${footerLink} caption-5`}>
-            Privacy policy
+            {t.privacyPolicy}
           </a>
           <a href={site.termsUrl} className={`${footerLink} caption-5`}>
-            Terms of use
+            {t.termsOfUse}
           </a>
         </div>
       </div>

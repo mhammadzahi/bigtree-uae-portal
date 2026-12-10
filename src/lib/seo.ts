@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import { shareImages } from "@/config/share-images";
+import { localeInfo, localize, localizePath, locales, type Locale } from "@/i18n/config";
 
 /**
  * Only production builds may be indexed. Staging, preview and local builds
@@ -26,29 +28,52 @@ export function robotsDirective(noindex = false): Metadata["robots"] {
 type PageSeo = {
   title: string;
   description: string;
+  /** English path; the Arabic page is the same path under /ar/. */
   path: string;
   noindex?: boolean;
+  ar?: { title: string; description: string };
 };
 
 /**
- * Metadata for a single page: unique title/description, canonical, Open Graph
- * and Twitter card. The share image comes from the app/opengraph-image.png file convention.
+ * hreflang alternates for a page that exists in every language: English and
+ * Arabic for the UAE, with English as the default for other visitors.
  */
-export function pageMetadata({ title, description, path, noindex = false }: PageSeo): Metadata {
-  const url = absoluteUrl(path);
+export function languageAlternates(path: string): Record<string, string> {
+  return {
+    ...Object.fromEntries(
+      locales.map((l) => [localeInfo[l].hreflang, absoluteUrl(localizePath(path, l))]),
+    ),
+    "x-default": absoluteUrl(path),
+  };
+}
+
+/**
+ * Metadata for a single page in one language: unique title/description,
+ * canonical, hreflang alternates, Open Graph and Twitter card with the page's
+ * share image (see src/config/share-images.ts).
+ */
+export function pageMetadata(page: PageSeo, locale: Locale = "en"): Metadata {
+  const { path, noindex = false } = page;
+  if (locale === "ar" && !page.ar) throw new Error(`No Arabic title for ${path}`);
+  const { title, description } = locale === "ar" && page.ar ? page.ar : page;
+  const url = absoluteUrl(localizePath(path, locale));
+  const image = shareImages[path] ?? shareImages["/"];
+  const images = [{ url: image.file, alt: localize(image, locale).alt, width: 1200, height: 630 }];
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
       type: "website",
       url,
       title,
       description,
       siteName: site.name,
-      locale: site.locale,
+      locale: localeInfo[locale].ogLocale,
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => localeInfo[l].ogLocale),
+      images,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
     robots: robotsDirective(noindex),
   };
 }

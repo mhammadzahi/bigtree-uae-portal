@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   trailingSlash: true,
   poweredByHeader: false,
+  // English and Arabic each have their own root layout, so unknown URLs use
+  // app/global-not-found.tsx rather than a single root not-found page.
+  experimental: { globalNotFound: true },
   // Serve AVIF where supported (smaller than WebP), falling back to WebP.
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {

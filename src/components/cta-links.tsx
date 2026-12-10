@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { contactHref, quoteHref } from "@/config/site";
+import { contactHref, quoteHrefFor } from "@/config/site";
+import { localizePath, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 import { buttonClasses, textLinkClasses } from "@/components/button";
 import { ArrowRight } from "@/components/icons";
 
@@ -10,16 +12,18 @@ export function QuoteLink({
   variant = "primary",
   size,
   className = "",
-  children = "Request a quote on WhatsApp",
+  locale = "en",
+  children = ui[locale].quote,
 }: {
   variant?: ButtonArgs[0];
   size?: ButtonArgs[1];
   className?: string;
+  locale?: Locale;
   children?: React.ReactNode;
 }) {
   return (
     <a
-      href={quoteHref}
+      href={quoteHrefFor(locale)}
       target="_blank"
       rel="noopener noreferrer"
       className={`${buttonClasses(variant, size)} ${className}`}
@@ -30,9 +34,15 @@ export function QuoteLink({
 }
 
 /** Secondary CTA to the contact page and its enquiry form. */
-export function ContactLink({ children = "Send project details" }: { children?: string }) {
+export function ContactLink({
+  locale = "en",
+  children = ui[locale].sendDetails,
+}: {
+  locale?: Locale;
+  children?: string;
+}) {
   return (
-    <Link href={contactHref} className={textLinkClasses}>
+    <Link href={localizePath(contactHref, locale)} className={textLinkClasses}>
       {children}
       <ArrowRight />
     </Link>

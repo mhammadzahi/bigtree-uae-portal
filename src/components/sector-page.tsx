@@ -4,6 +4,7 @@ import { furnitureCatalogueUrl } from "@/config/furniture";
 import { pages } from "@/config/pages";
 import type { Sector } from "@/config/sectors";
 import { sectorLinks, serviceCountriesText } from "@/config/site";
+import { localize, localizePath, type Locale } from "@/i18n/config";
 import { JsonLd, collectionPageJsonLd } from "@/lib/json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { textLinkClasses } from "@/components/button";
@@ -14,23 +15,73 @@ import { RangeSection } from "@/components/range-grid";
 
 const section = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
-/** Shared layout for the hotel, restaurant and office furniture pages. */
+/** Fixed text of the sector pages. Sector content comes from src/config/sectors.ts. */
+const en = {
+  commercialFurniture: "Commercial furniture",
+  serves: (countries: string) => `BigTree serves projects in the ${countries}.`,
+  heroCaption: "From the BigTree catalogue",
+  rangesHeading: (label: string) => `${label} ranges`,
+  rangesIntro:
+    "Each range opens in the full BigTree catalogue, where you can browse every product and note references for your enquiry.",
+  browseAll: "Browse all furniture",
+  moreHeading: "Also in the catalogue",
+  relatedHeading: "Related",
+  materials: "Fabrics, leathers, lighting and materials",
+  cad: "CAD and 3D files",
+  faqHeading: (label: string) => `Questions about ${label.toLowerCase()}`,
+  finalHeading: (key: Sector["key"]) => `Planning a ${key} project?`,
+  finalBody:
+    "Send the products, quantities and project location, and BigTree's team will follow up with options and a quotation.",
+  estimate: "Estimate your budget",
+};
+
+const projectNames: Record<Sector["key"], string> = {
+  hotel: "فندق",
+  restaurant: "مطعم",
+  office: "مكتب",
+};
+
+const ar: typeof en = {
+  commercialFurniture: "الأثاث التجاري",
+  serves: (countries) => `تخدم BigTree المشاريع في ${countries}.`,
+  heroCaption: "من كتالوج BigTree",
+  rangesHeading: (label) => `تشكيلات ${label}`,
+  rangesIntro:
+    "تفتح كل تشكيلة في كتالوج BigTree الكامل، حيث يمكنك تصفّح جميع المنتجات وتدوين مراجعها لطلبك.",
+  browseAll: "تصفّح جميع الأثاث",
+  moreHeading: "المزيد في الكتالوج",
+  relatedHeading: "صفحات ذات صلة",
+  materials: "الأقمشة والجلود والإضاءة والخامات",
+  cad: "ملفات CAD و3D",
+  faqHeading: (label) => `أسئلة حول ${label}`,
+  finalHeading: (key) => `تخطط لمشروع ${projectNames[key]}؟`,
+  finalBody: "أرسل المنتجات والكميات وموقع المشروع، وسيتابع معك فريق BigTree بالخيارات وعرض سعر.",
+  estimate: "قدّر ميزانيتك",
+};
+
+const copy: Record<Locale, typeof en> = { en, ar };
+
+/** Shared layout for the hotel, restaurant and office furniture pages, in either language. */
 export function SectorPage({
-  sector,
+  sector: entry,
   hero,
   images,
+  locale,
 }: {
   sector: Sector;
   hero: StaticImageData;
   /** One image per range, keyed by the range's key. */
   images: Record<string, StaticImageData>;
+  locale: Locale;
 }) {
+  const t = copy[locale];
+  const sector = localize(entry, locale);
   const otherSectors = sectorLinks.filter((link) => link.href !== sector.path);
   const related = [
-    ...otherSectors.map((link) => ({ label: link.label, href: link.href })),
-    ...sector.related,
-    { label: "Fabrics, leathers, lighting and materials", href: pages.materials.path },
-    { label: "CAD and 3D files", href: pages.cad.path },
+    ...otherSectors.map((link) => localize(link, locale)),
+    ...sector.related.map((link) => localize(link, locale)),
+    { label: t.materials, href: pages.materials.path },
+    { label: t.cad, href: pages.cad.path },
   ];
 
   return (
@@ -38,19 +89,23 @@ export function SectorPage({
       <JsonLd
         data={collectionPageJsonLd({
           ...sector,
-          items: sector.ranges.map((range) => ({
-            name: range.title,
-            description: range.items,
-            url: range.href,
-          })),
+          locale,
+          items: sector.ranges
+            .map((range) => localize(range, locale))
+            .map((range) => ({
+              name: range.title,
+              description: range.items,
+              url: range.href,
+            })),
         })}
       />
 
       {/* Hero */}
       <section className={`${section} pt-8 pb-20 lg:pb-24`}>
         <Breadcrumbs
+          locale={locale}
           items={[
-            { name: "Commercial furniture", path: pages.commercialFurniture.path },
+            { name: t.commercialFurniture, path: pages.commercialFurniture.path },
             { name: sector.label, path: sector.path },
           ]}
         />
@@ -61,11 +116,11 @@ export function SectorPage({
               {sector.headline}
             </h1>
             <p className="mt-6 max-w-170 body-7 text-muted">
-              {sector.intro} BigTree serves projects in the {serviceCountriesText()}.
+              {sector.intro} {t.serves(serviceCountriesText(locale))}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <QuoteLink />
-              <ContactLink />
+              <QuoteLink locale={locale} />
+              <ContactLink locale={locale} />
             </div>
           </div>
           <figure className="lg:col-span-5">
@@ -77,9 +132,7 @@ export function SectorPage({
               sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw"
               className="aspect-4/3 w-full rounded-2xl border border-border object-cover"
             />
-            <figcaption className="mt-3 caption-5 text-muted">
-              From the BigTree catalogue
-            </figcaption>
+            <figcaption className="mt-3 caption-5 text-muted">{t.heroCaption}</figcaption>
           </figure>
         </div>
       </section>
@@ -105,36 +158,39 @@ export function SectorPage({
       </section>
 
       <RangeSection
-        heading={`${sector.label} ranges`}
-        intro="Each range opens in the full BigTree catalogue, where you can browse every product and note references for your enquiry."
+        heading={t.rangesHeading(sector.label)}
+        intro={t.rangesIntro}
         allHref={furnitureCatalogueUrl}
-        allLabel="Browse all furniture"
+        allLabel={t.browseAll}
         ranges={sector.ranges}
         images={images}
+        locale={locale}
       />
 
       {/* More in the catalogue, and related pages */}
       <section className={`${section} pt-4 pb-6`}>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl bg-brand-background p-6 sm:p-10">
-            <h2 className="heading-5 text-foreground">Also in the catalogue</h2>
+            <h2 className="heading-5 text-foreground">{t.moreHeading}</h2>
             <ul className="mt-5 space-y-3">
-              {sector.more.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} target="_blank" rel="noopener" className={textLinkClasses}>
-                    {link.label}
-                    <ArrowUpRight />
-                  </a>
-                </li>
-              ))}
+              {sector.more
+                .map((link) => localize(link, locale))
+                .map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} target="_blank" rel="noopener" className={textLinkClasses}>
+                      {link.label}
+                      <ArrowUpRight />
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
           <div className="rounded-3xl border border-border bg-surface p-6 sm:p-10">
-            <h2 className="heading-5 text-foreground">Related</h2>
+            <h2 className="heading-5 text-foreground">{t.relatedHeading}</h2>
             <ul className="mt-5 space-y-3">
               {related.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={textLinkClasses}>
+                  <Link href={localizePath(link.href, locale)} className={textLinkClasses}>
                     {link.label}
                     <ArrowRight />
                   </Link>
@@ -145,7 +201,7 @@ export function SectorPage({
         </div>
       </section>
 
-      <FaqSection heading={`Questions about ${sector.label.toLowerCase()}`} items={sector.faq} />
+      <FaqSection heading={t.faqHeading(sector.label)} items={sector.faq} />
 
       {/* Final call to action */}
       <section aria-labelledby="final-cta-heading" className={`${section} pt-4 pb-24`}>
@@ -154,17 +210,14 @@ export function SectorPage({
             id="final-cta-heading"
             className="max-w-170 heading-4 text-brand-primary sm:heading-3"
           >
-            Planning a {sector.key} project?
+            {t.finalHeading(sector.key)}
           </h2>
-          <p className="mt-4 max-w-xl body-3 text-foreground">
-            Send the products, quantities and project location, and BigTree&apos;s team will follow
-            up with options and a quotation.
-          </p>
+          <p className="mt-4 max-w-xl body-3 text-foreground">{t.finalBody}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <QuoteLink />
-            <ContactLink />
-            <Link href={pages.estimator.path} className={textLinkClasses}>
-              Estimate your budget
+            <QuoteLink locale={locale} />
+            <ContactLink locale={locale} />
+            <Link href={localizePath(pages.estimator.path, locale)} className={textLinkClasses}>
+              {t.estimate}
               <ArrowRight />
             </Link>
           </div>

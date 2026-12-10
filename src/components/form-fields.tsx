@@ -1,17 +1,44 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
 import { HONEYPOT_FIELD } from "@/lib/honeypot";
 import type { Country } from "@/lib/enquiry/countries";
+import { LOCALE_FIELD } from "@/lib/form-locale-field";
 
-/** Shared building blocks for the site's forms (contact enquiry, project estimator). */
+/** Shared building blocks for the site's forms (contact enquiry, project estimator, CAD request). */
+
+/** Fixed text inside the shared fields. */
+const fieldText = {
+  en: {
+    gcc: "GCC",
+    allCountries: "All countries",
+    countryCode: "Country code",
+    honeypot: "Leave this field empty",
+  },
+  ar: {
+    gcc: "دول مجلس التعاون الخليجي",
+    allCountries: "جميع الدول",
+    countryCode: "رمز الدولة",
+    honeypot: "اترك هذا الحقل فارغاً",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+
+/**
+ * Tells the server action which language to answer in. Only rendered on Arabic
+ * pages: without it, actions answer in English.
+ */
+export function LocaleInput({ locale }: { locale: Locale }) {
+  if (locale === "en") return null;
+  return <input type="hidden" name={LOCALE_FIELD} value={locale} />;
+}
 
 // The box carries the focus and error states, so the controls inside draw no outline of their own.
 export const box =
   "relative rounded-lg border border-border-strong bg-surface transition-[border-color,box-shadow] duration-300 ease-brand hover:border-muted focus-within:border-brand-primary focus-within:ring-1 focus-within:ring-brand-primary has-aria-invalid:border-danger has-aria-invalid:ring-1 has-aria-invalid:ring-danger";
 export const control =
   "block w-full rounded-b-lg bg-transparent px-3 pt-0.5 pb-2 body-3 text-foreground outline-none focus-visible:outline-none";
-export const selectControl = `${control} cursor-pointer appearance-none pr-10`;
+export const selectControl = `${control} cursor-pointer appearance-none pe-10`;
 
 export type A11yProps = { "aria-invalid"?: true; "aria-describedby"?: string };
 
@@ -20,7 +47,7 @@ export function errorProps(id: string, error?: string): A11yProps {
   return error ? { "aria-invalid": true, "aria-describedby": `${id}-error` } : {};
 }
 
-export function Chevron({ className = "absolute right-3 bottom-3" }: { className?: string }) {
+export function Chevron({ className = "absolute end-3 bottom-3" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 20 20"
@@ -79,21 +106,24 @@ export function CountryOptions({
   gcc,
   other,
   label,
+  locale = "en",
 }: {
   gcc: Country[];
   other: Country[];
   label: (c: Country) => string;
+  locale?: Locale;
 }) {
+  const t = fieldText[locale];
   return (
     <>
-      <optgroup label="GCC">
+      <optgroup label={t.gcc}>
         {gcc.map((c) => (
           <option key={c.code} value={c.code}>
             {label(c)}
           </option>
         ))}
       </optgroup>
-      <optgroup label="All countries">
+      <optgroup label={t.allCountries}>
         {other.map((c) => (
           <option key={c.code} value={c.code}>
             {label(c)}
@@ -114,20 +144,23 @@ export function PhoneField({
   error,
   gcc,
   other,
+  locale = "en",
 }: {
   id: string;
   label: string;
   error?: string;
   gcc: Country[];
   other: Country[];
+  locale?: Locale;
 }) {
   const [phoneCountry, setPhoneCountry] = useState("AE");
   const dial = [...gcc, ...other].find((c) => c.code === phoneCountry);
   return (
     <Field id={id} label={label} error={error}>
-      <div className="flex items-stretch">
+      {/* Phone numbers read left to right, so on Arabic pages the dial code stays before the number. */}
+      <div className="flex items-stretch" dir={locale === "ar" ? "ltr" : undefined}>
         {/* The native select sits invisibly over a compact flag and dial code display. */}
-        <div className="relative flex shrink-0 items-center gap-1 border-r border-border pr-2 pb-2 pl-3 body-3 text-foreground">
+        <div className="relative flex shrink-0 items-center gap-1 border-e border-border ps-3 pe-2 pb-2 body-3 text-foreground">
           <span aria-hidden="true">{dial?.flag}</span>
           <span aria-hidden="true" className="tabular-nums">
             +{dial?.dialCode}
@@ -135,7 +168,7 @@ export function PhoneField({
           <Chevron className="" />
           <select
             name="phoneCountry"
-            aria-label="Country code"
+            aria-label={fieldText[locale].countryCode}
             value={phoneCountry}
             onChange={(event) => setPhoneCountry(event.target.value)}
             className="absolute inset-0 cursor-pointer opacity-0"
@@ -144,6 +177,7 @@ export function PhoneField({
               gcc={gcc}
               other={other}
               label={(c) => `${c.flag} ${c.name} +${c.dialCode}`}
+              locale={locale}
             />
           </select>
         </div>
@@ -164,10 +198,10 @@ export function PhoneField({
 }
 
 /** Hidden field that only bots fill in. Hidden from people and assistive technology. */
-export function Honeypot({ id }: { id: string }) {
+export function Honeypot({ id, locale = "en" }: { id: string; locale?: Locale }) {
   return (
     <div aria-hidden="true" className="sr-only">
-      <label htmlFor={id}>Leave this field empty</label>
+      <label htmlFor={id}>{fieldText[locale].honeypot}</label>
       {/* The data attributes tell password managers (1Password, LastPass, Bitwarden, Dashlane) to skip it. */}
       <input
         id={id}

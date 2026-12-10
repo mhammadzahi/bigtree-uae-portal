@@ -1,0 +1,69 @@
+/**
+ * Social share images (Open Graph and Twitter cards), 1200x630, in
+ * public/images/og/. Keyed by the page's English path; the Arabic page uses the
+ * same image (the images carry no text) with the Arabic alt text. Pages without
+ * an entry use the site image under "/".
+ */
+export const shareImages: Record<string, { file: string; alt: string; ar: { alt: string } }> = {
+  "/": {
+    file: "/images/og/bigtree.png",
+    alt: "BigTree logo on the BigTree brand background",
+    ar: { alt: "شعار BigTree على خلفية بألوان العلامة التجارية" },
+  },
+  "/commercial-furniture/": {
+    file: "/images/og/commercial-furniture.jpg",
+    alt: "Modular sofa with ribbed cushions in yellow, green and grey from the BigTree commercial furniture collection",
+    ar: {
+      alt: "كنبة معيارية بوسائد مضلعة باللون الأصفر والأخضر والرمادي من مجموعة الأثاث التجاري لدى BigTree",
+    },
+  },
+  "/commercial-furniture/hotel-furniture-uae/": {
+    file: "/images/og/hotel-furniture.jpg",
+    alt: "Blue upholstered sofa in a dark panelled interior, from the BigTree catalogue",
+    ar: { alt: "كنبة منجدة زرقاء في مساحة داخلية بألواح خشبية داكنة، من كتالوج BigTree" },
+  },
+  "/commercial-furniture/restaurant-seating-uae/": {
+    file: "/images/og/restaurant-seating.jpg",
+    alt: "Dining armchair, café table and bar stool from the BigTree catalogue",
+    ar: { alt: "كرسي طعام بذراعين وطاولة مقهى وكرسي بار من كتالوج BigTree" },
+  },
+  "/commercial-furniture/office-furniture-uae/": {
+    file: "/images/og/office-furniture.jpg",
+    alt: "Desk with a dark top on slim black legs, from the BigTree catalogue",
+    ar: { alt: "مكتب بسطح داكن على أرجل سوداء رفيعة، من كتالوج BigTree" },
+  },
+  "/materials/": {
+    file: "/images/og/materials.jpg",
+    alt: "Blue upholstered sofa in a dark panelled interior, from the BigTree fabrics collection",
+    ar: {
+      alt: "كنبة منجدة زرقاء في مساحة داخلية بألواح خشبية داكنة، من مجموعة الأقمشة لدى BigTree",
+    },
+  },
+  "/resources/cad-3d-models/": {
+    file: "/images/og/cad-3d-models.jpg",
+    alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",
+    ar: { alt: "مكتب بسطح رمادي على أرجل من الفولاذ الأسود، من كتالوج الأثاث لدى BigTree" },
+  },
+  "/insights/": {
+    file: "/images/og/insights.jpg",
+    alt: "Fanned upholstery fabric swatches from the BigTree catalogue",
+    ar: { alt: "عينات أقمشة تنجيد مفرودة من كتالوج BigTree" },
+  },
+  "/insights/how-to-brief-a-project-quotation/": {
+    file: "/images/og/how-to-brief-a-project-quotation.jpg",
+    alt: "Modular sofa with ribbed cushions in yellow, green and grey, from the BigTree furniture collection",
+    ar: {
+      alt: "كنبة معيارية بوسائد مضلعة باللون الأصفر والأخضر والرمادي، من مجموعة الأثاث لدى BigTree",
+    },
+  },
+  "/insights/upholstery-fabric-and-leather-types/": {
+    file: "/images/og/upholstery-fabric-and-leather-types.jpg",
+    alt: "Fanned upholstery fabric swatches in neutral, red, purple and navy tones",
+    ar: { alt: "عينات أقمشة تنجيد مفرودة بدرجات محايدة وبالأحمر والبنفسجي والكحلي" },
+  },
+  "/insights/outdoor-furniture-and-lighting/": {
+    file: "/images/og/outdoor-furniture-and-lighting.jpg",
+    alt: "Olive tree in a concrete planter with an integrated light ring, from the BigTree lighting collection",
+    ar: { alt: "شجرة زيتون في حوض خرساني بحلقة إضاءة مدمجة، من مجموعة الإضاءة لدى BigTree" },
+  },
+};

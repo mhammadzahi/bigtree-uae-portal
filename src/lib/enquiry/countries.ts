@@ -1,5 +1,6 @@
 import { getCountries, getCountryCallingCode } from "libphonenumber-js";
 import { serviceArea } from "@/config/site";
+import type { Locale } from "@/i18n/config";
 
 /**
  * Countries for the phone prefix and project location. Built on the server and
@@ -36,3 +37,18 @@ export const otherCountries: Country[] = all
   .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export const countries: Country[] = [...gccCountries, ...otherCountries];
+
+const arabicNames = new Intl.DisplayNames(["ar"], { type: "region" });
+const inArabic = (c: Country): Country => ({ ...c, name: arabicNames.of(c.code) ?? c.name });
+
+/**
+ * The same lists with country names in the page's language. Codes, and so the
+ * submitted values, are identical in both languages.
+ */
+export const countryLists: Record<Locale, { gcc: Country[]; other: Country[] }> = {
+  en: { gcc: gccCountries, other: otherCountries },
+  ar: {
+    gcc: gccCountries.map(inArabic),
+    other: otherCountries.map(inArabic).sort((a, b) => a.name.localeCompare(b.name, "ar")),
+  },
+};

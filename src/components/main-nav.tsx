@@ -5,7 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { isLive } from "@/config/pages";
 import { mainNavigation } from "@/config/site";
+import { localize, localizePath, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import { LanguageSwitch } from "@/components/language-switch";
 import { QuoteLink } from "@/components/cta-links";
+
+/** Navigation entries with labels and links in the page's language. */
+function navItems(locale: Locale) {
+  return mainNavigation.map((item) => {
+    const { label, href } = localize(item, locale);
+    return { label, href: localizePath(href, locale) };
+  });
+}
 
 /** A section is active on its own page and on every page beneath it. */
 function isActive(pathname: string, href: string) {
@@ -13,12 +24,12 @@ function isActive(pathname: string, href: string) {
 }
 
 /** Desktop navigation with the current section indicated. */
-export function DesktopNav() {
+export function DesktopNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="hidden lg:block">
+    <nav aria-label={ui[locale].mainNav} className="hidden lg:block">
       <ul className="flex items-center gap-6">
-        {mainNavigation.map((item) => {
+        {navItems(locale).map((item) => {
           const active = isActive(pathname, item.href);
           return (
             <li key={item.href}>
@@ -50,7 +61,8 @@ export function DesktopNav() {
  * Full height mobile menu built on native <details>, so it opens even before
  * JavaScript loads. The script only closes it after navigation and on Escape.
  */
-export function MobileMenu() {
+export function MobileMenu({ locale }: { locale: Locale }) {
+  const t = ui[locale];
   const ref = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
 
@@ -73,8 +85,8 @@ export function MobileMenu() {
   return (
     <details ref={ref} data-mobile-menu className="group lg:hidden">
       <summary className="relative z-50 flex size-12 cursor-pointer list-none items-center justify-center rounded-lg text-brand-primary transition-colors duration-300 ease-brand hover:bg-brand-background [&::-webkit-details-marker]:hidden">
-        <span className="sr-only group-open:hidden">Open menu</span>
-        <span className="sr-only hidden group-open:inline">Close menu</span>
+        <span className="sr-only group-open:hidden">{t.openMenu}</span>
+        <span className="sr-only hidden group-open:inline">{t.closeMenu}</span>
         <span aria-hidden="true" className="relative block h-3 w-6">
           <span className="absolute inset-x-0 top-0 h-0.5 rounded-full bg-current transition-transform duration-500 ease-brand group-open:translate-y-1.25 group-open:rotate-45" />
           <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-current transition-transform duration-500 ease-brand group-open:-translate-y-1.25 group-open:-rotate-45" />
@@ -82,9 +94,9 @@ export function MobileMenu() {
       </summary>
 
       <div className="fixed inset-0 z-40 overflow-y-auto bg-surface/95 px-6 pt-32 pb-12 backdrop-blur-xl">
-        <nav aria-label="Main">
+        <nav aria-label={t.mainNav}>
           <ul className="space-y-2">
-            {mainNavigation.map((item) => (
+            {navItems(locale).map((item) => (
               <li key={item.href} data-menu-item>
                 {!isLive(item.href) ? (
                   <span
@@ -107,7 +119,10 @@ export function MobileMenu() {
               </li>
             ))}
             <li data-menu-item className="pt-6">
-              <QuoteLink className="w-full" />
+              <QuoteLink className="w-full" locale={locale} />
+            </li>
+            <li data-menu-item className="pt-4">
+              <LanguageSwitch className="block py-2 title-2 text-brand-primary" />
             </li>
           </ul>
         </nav>

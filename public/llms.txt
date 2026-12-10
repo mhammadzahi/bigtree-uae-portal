@@ -17,6 +17,24 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
 - [Contact](https://bigtree.ae/contact/): contact details and a project enquiry form for hotel, restaurant and office projects in the UAE, the GCC and other countries; each enquiry receives a reference number
 
+## Arabic pages
+
+Every page is also published in Arabic under https://bigtree.ae/ar/, with the same content. Each page links to its other language version with hreflang (en-AE, ar-AE).
+
+- [أثاث تجاري ومنتجات داخلية في الإمارات](https://bigtree.ae/ar/): Arabic homepage
+- [الأثاث التجاري في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/): Arabic version of Commercial furniture
+- [مورد أثاث الفنادق في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/hotel-furniture-uae/): Arabic version of Hotel furniture
+- [مقاعد المطاعم والمقاهي في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/restaurant-seating-uae/): Arabic version of Restaurant seating
+- [أثاث المكاتب في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/office-furniture-uae/): Arabic version of Office furniture
+- [الأقمشة والجلود والإضاءة في الإمارات والخليج](https://bigtree.ae/ar/materials/): Arabic version of Materials
+- [ملفات CAD و3D بصيغ DWG وSketchUp وRevit](https://bigtree.ae/ar/resources/cad-3d-models/): Arabic version of CAD and 3D files
+- [مقالات وأدلة للتصميم الداخلي التجاري](https://bigtree.ae/ar/insights/): Arabic version of Insights
+- [كيف تُعدّ طلب عرض سعر للأثاث](https://bigtree.ae/ar/insights/how-to-brief-a-project-quotation/): Arabic version of the quotation brief guide
+- [دليل أنواع أقمشة التنجيد والجلود](https://bigtree.ae/ar/insights/upholstery-fabric-and-leather-types/): Arabic version of the upholstery fabric and leather guide
+- [الأثاث والإضاءة الخارجية للفنادق](https://bigtree.ae/ar/insights/outdoor-furniture-and-lighting/): Arabic version of the outdoor furniture and lighting guide
+- [تقدير ميزانية الأثاث في الإمارات والخليج](https://bigtree.ae/ar/project-estimator/): Arabic version of the Project estimator
+- [اتصل بنا لطلب عروض أسعار المشاريع](https://bigtree.ae/ar/contact/): Arabic version of Contact
+
 ## Commercial furniture ranges
 
 BigTree's furniture ranges for hotel, restaurant and office projects, each linked to its category in the full BigTree catalogue on bigtree-group.com. Prices are not published; product names from the catalogue can be quoted in an enquiry.

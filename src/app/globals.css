@@ -201,6 +201,27 @@ body {
   outline-color: var(--color-on-brand);
 }
 
+/*
+ * Arabic text: the Arabic pages (app/ar/layout.tsx) and Arabic snippets on
+ * English pages, such as the language switch. Arabic uses IBM Plex Sans Arabic,
+ * and Latin text such as product names falls back to Geist. These rules are
+ * outside any layer, so they override the type utilities.
+ */
+[lang="ar"] {
+  /* English pages load no Arabic font: a short Arabic snippet there uses the system one. */
+  --font-sans: var(--font-arabic, system-ui), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-family: var(--font-sans);
+}
+/* Letter spacing breaks the joins between Arabic letters. */
+[lang="ar"],
+[lang="ar"] * {
+  letter-spacing: normal;
+}
+/* Arabic letters rise and fall further than Latin ones, so headings need taller lines. */
+[lang="ar"] [class*="heading-"] {
+  line-height: 1.4;
+}
+
 /* Lock page scroll while the full height mobile menu is open. */
 body:has([data-mobile-menu][open]) {
   overflow: hidden;

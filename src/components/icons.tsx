@@ -51,7 +51,10 @@ export function PinIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
-/** Arrow drawn with a single 1.5px stroke; nudges right when its parent `group` is hovered. */
+/**
+ * Arrow drawn with a single 1.5px stroke; nudges forward when its parent `group`
+ * is hovered. Mirrored on right to left pages so it points the reading direction.
+ */
 export function ArrowRight({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -62,17 +65,17 @@ export function ArrowRight({ className = "" }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={`size-5 shrink-0 transition-transform duration-500 ease-brand group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 ${className}`}
+      className={`size-5 shrink-0 transition-transform duration-500 ease-brand group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 rtl:-scale-x-100 rtl:group-hover:-translate-x-1 ${className}`}
     >
       <path d="M3.5 10h13M11.5 5l5 5-5 5" />
     </svg>
   );
 }
 
-/** Arrow pointing up and right, for links that open another website. */
+/** Arrow pointing up and forward, for links that open another website. Mirrored right to left. */
 export function ArrowUpRight({ className = "size-4" }: { className?: string }) {
   return (
-    <Outline className={className}>
+    <Outline className={`rtl:-scale-x-100 ${className}`}>
       <path d="M7 17 17 7M8.5 7H17v8.5" />
     </Outline>
   );

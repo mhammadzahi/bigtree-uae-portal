@@ -66,10 +66,37 @@ describe("robots.txt", () => {
 });
 
 describe("page registry and sitemap", () => {
-  it("lists every registered page, on the production domain only", () => {
+  it("lists every registered page in English and Arabic, on the production domain only", () => {
     expect(sitemap().map((entry) => entry.url)).toEqual(
-      indexablePages.map((page) => `https://bigtree.ae${page.path}`),
+      indexablePages.flatMap((page) => [
+        `https://bigtree.ae${page.path}`,
+        `https://bigtree.ae/ar${page.path}`,
+      ]),
     );
+  });
+
+  it("links each sitemap entry to both languages, with English as the default", () => {
+    for (const entry of sitemap()) {
+      const path = entry.url.replace("https://bigtree.ae", "").replace(/^\/ar\//, "/");
+      expect(entry.alternates?.languages).toEqual({
+        "en-AE": `https://bigtree.ae${path}`,
+        "ar-AE": `https://bigtree.ae/ar${path}`,
+        "x-default": `https://bigtree.ae${path}`,
+      });
+    }
+  });
+
+  it("gives every page an Arabic title and description within the same limits", () => {
+    const titles = indexablePages.map((page) => page.ar?.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const page of indexablePages) {
+      expect(page.ar, page.path).toBeDefined();
+      const { title = "", description = "" } = page.ar ?? {};
+      const fullTitle = page.path === "/" ? title : `${title} | BigTree UAE`;
+      expect(fullTitle.length, title).toBeLessThanOrEqual(60);
+      expect(description.length, description).toBeGreaterThanOrEqual(70);
+      expect(description.length, description).toBeLessThanOrEqual(160);
+    }
   });
 
   it("gives every page a unique title and a description of search-friendly length", () => {
@@ -120,6 +147,11 @@ describe("llms.txt", () => {
 
   it("lists every indexable page", () => {
     for (const page of indexablePages) expect(llmsTxt).toContain(`](${absoluteUrl(page.path)})`);
+    // Arabic versions, listed under their Arabic titles.
+    for (const page of indexablePages) {
+      const title = page.ar?.title.replace(" | BigTree UAE", "");
+      expect(llmsTxt).toContain(`- [${title}](${absoluteUrl(`/ar${page.path}`)}):`);
+    }
   });
 
   it("lists every Insights article", () => {
@@ -130,7 +162,10 @@ describe("llms.txt", () => {
 
   it("links only to pages that exist", () => {
     const internal = [...llmsTxt.matchAll(/\]\((https:\/\/bigtree\.ae[^)]*)\)/g)].map((m) => m[1]);
-    const known = indexablePages.map((page) => absoluteUrl(page.path));
+    const known = indexablePages.flatMap((page) => [
+      absoluteUrl(page.path),
+      absoluteUrl(`/ar${page.path}`),
+    ]);
     expect(internal.length).toBeGreaterThan(0);
     for (const url of internal) expect(known).toContain(url);
   });

@@ -5,6 +5,7 @@ import {
   type PriceTable,
   type StyleValue,
 } from "@/config/estimator";
+import type { Locale } from "@/i18n/config";
 
 export type EstimateRange = { min: number; max: number };
 
@@ -32,13 +33,23 @@ export function formatAED(value: number): string {
   return `AED ${value.toLocaleString("en-US")}`;
 }
 
-/** "Café, 40 seats, modern industrial style": the selection in one line. */
-export function estimateSummary(request: {
-  industry: IndustryValue;
-  units: number;
-  style: StyleValue;
-}): string {
+/**
+ * "Café, 40 seats, modern industrial style": the selection in one line. In
+ * Arabic, "مقهى، عدد المقاعد: 40، الطراز: عصري صناعي".
+ */
+export function estimateSummary(
+  request: {
+    industry: IndustryValue;
+    units: number;
+    style: StyleValue;
+  },
+  locale: Locale = "en",
+): string {
   const industry = industries.find((i) => i.value === request.industry)!;
   const style = styles.find((s) => s.value === request.style)!;
-  return `${industry.label}, ${request.units.toLocaleString("en-US")} ${industry.unit}, ${style.label.toLowerCase()} style`;
+  const units = request.units.toLocaleString("en-US");
+  if (locale === "ar") {
+    return `${industry.ar.label}، عدد ${industry.ar.unit}: ${units}، الطراز: ${style.ar.label}`;
+  }
+  return `${industry.label}, ${units} ${industry.unit}, ${style.label.toLowerCase()} style`;
 }
