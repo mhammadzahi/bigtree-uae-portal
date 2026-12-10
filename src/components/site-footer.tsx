@@ -80,7 +80,11 @@ export function SiteFooter() {
                   aria-label={`${site.organizationName} on ${profile.label} (opens in a new tab)`}
                   className="flex size-10 items-center justify-center rounded-full border border-on-brand/30 text-on-brand transition-[background-color,color,border-color,translate] duration-300 ease-brand hover:-translate-y-0.5 hover:border-on-brand hover:bg-on-brand hover:text-brand-primary"
                 >
-                  <SocialIcon network={profile.network} className="size-4" />
+                  {/* Medium's logo is wide, so it gets more width to match the others visually. */}
+                  <SocialIcon
+                    network={profile.network}
+                    className={profile.network === "medium" ? "size-5" : "size-4"}
+                  />
                 </a>
               </li>
             ))}

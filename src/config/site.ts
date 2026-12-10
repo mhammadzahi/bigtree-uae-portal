@@ -48,7 +48,7 @@ export const site = {
     "Commercial furniture, upholstery fabrics, leathers, lighting and interior products for hotel, restaurant and workplace projects in the UAE and across the GCC.",
   locale: "en_AE",
   contact,
-  /** BigTree Group's official profiles, as linked from bigtree-group.com. */
+  /** BigTree Group's official profiles (bigtree-group.com's footer, plus Medium). */
   social: [
     {
       network: "linkedin",
@@ -58,6 +58,7 @@ export const site = {
     { network: "instagram", label: "Instagram", href: "https://www.instagram.com/ilovebigtree" },
     { network: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/BigTreenews/" },
     { network: "facebook", label: "Facebook", href: "https://www.facebook.com/BigTreeGroup" },
+    { network: "medium", label: "Medium", href: "https://medium.com/@bigtree-group" },
   ] as const,
 };
 
