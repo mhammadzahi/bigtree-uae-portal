@@ -8,5 +8,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-
+# LLM Context
+# llms.txt: https://bigtree.ae/llms.txt
 Sitemap: https://bigtree.ae/sitemap.xml
