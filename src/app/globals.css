@@ -329,4 +329,8 @@ html[data-cursor-dark][data-cursor-hover] [data-brand-cursor="ring"] {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
+  /* The brand cursor keeps its hover and press transitions (see brand-cursor.tsx). */
+  [data-brand-cursor] {
+    transition-duration: 200ms, 300ms, 200ms, 200ms !important;
+  }
 }

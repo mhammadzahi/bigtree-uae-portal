@@ -19,10 +19,11 @@ const FOLLOW = 0.18;
  *
  * On whenever the device has a mouse or trackpad, including touchscreen
  * laptops that report touch as their main input. Touch screens and keyboards
- * keep the system cursor, as do text fields and embedded frames. Visitors who
- * prefer reduced motion (Windows turns this on when "Animation effects" is
- * off) get the same cursor without the trailing ring. Nothing renders until
- * the pointer first moves, so it never affects page load.
+ * keep the system cursor, as do text fields and embedded frames. The trailing
+ * ring stays on when the system asks for reduced motion (Windows does when
+ * "Animation effects" is off), by BigTree's choice, so every desktop visitor
+ * sees the same cursor. Nothing renders until the pointer first moves, so it
+ * never affects page load.
  */
 export function BrandCursor() {
   const dot = useRef<HTMLDivElement>(null);
@@ -31,7 +32,6 @@ export function BrandCursor() {
   useEffect(() => {
     // `any-` rather than the primary input, so a touchscreen laptop with a mouse qualifies.
     const media = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
     let frame = 0;
     let active = false;
@@ -39,10 +39,8 @@ export function BrandCursor() {
     const trail = { x: 0, y: 0 };
 
     const tick = () => {
-      // With reduced motion the ring stays on the pointer instead of trailing it.
-      const follow = reducedMotion.matches ? 1 : FOLLOW;
-      trail.x += (pointer.x - trail.x) * follow;
-      trail.y += (pointer.y - trail.y) * follow;
+      trail.x += (pointer.x - trail.x) * FOLLOW;
+      trail.y += (pointer.y - trail.y) * FOLLOW;
       ring.current?.style.setProperty("translate", `${trail.x}px ${trail.y}px`);
       // Stop once the ring has caught up; the next move starts it again.
       const settled = Math.abs(pointer.x - trail.x) < 0.1 && Math.abs(pointer.y - trail.y) < 0.1;
