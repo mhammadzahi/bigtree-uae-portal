@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { absoluteUrl, pageMetadata, robotsDirective } from "@/lib/seo";
+import { absoluteUrl, markdownUrl, pageMetadata, robotsDirective } from "@/lib/seo";
+import { agentFilePaths } from "@/lib/agent-files/http";
 import {
   articleJsonLd,
   collectionPageJsonLd,
@@ -162,10 +163,15 @@ describe("llms.txt", () => {
 
   it("links only to pages that exist", () => {
     const internal = [...llmsTxt.matchAll(/\]\((https:\/\/bigtree\.ae[^)]*)\)/g)].map((m) => m[1]);
-    const known = indexablePages.flatMap((page) => [
-      absoluteUrl(page.path),
-      absoluteUrl(`/ar${page.path}`),
-    ]);
+    const known = [
+      ...indexablePages.flatMap((page) => [
+        absoluteUrl(page.path),
+        absoluteUrl(`/ar${page.path}`),
+        markdownUrl(page.path, "en"),
+        markdownUrl(page.path, "ar"),
+      ]),
+      ...Object.values(agentFilePaths).map((path) => `https://bigtree.ae${path}`),
+    ];
     expect(internal.length).toBeGreaterThan(0);
     for (const url of internal) expect(known).toContain(url);
   });

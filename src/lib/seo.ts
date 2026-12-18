@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { indexablePages, type PageEntry } from "@/config/pages";
 import { site } from "@/config/site";
 import { shareImages } from "@/config/share-images";
 import { localeInfo, localize, localizePath, locales, type Locale } from "@/i18n/config";
@@ -25,6 +26,28 @@ export function robotsDirective(noindex = false): Metadata["robots"] {
     : { index: false, follow: false };
 }
 
+/** Markdown version of a page: "/materials/" → "/materials.md", "/" → "/index.md", Arabic under /ar/. */
+export function markdownPath(path: string, locale: Locale = "en"): string {
+  const localized = localizePath(path, locale).replace(/\/$/, "");
+  return `${localized === "" || localized === "/ar" ? `${localized}/index` : localized}.md`;
+}
+
+export function markdownUrl(path: string, locale: Locale = "en"): string {
+  return new URL(markdownPath(path, locale), site.url).toString();
+}
+
+/** The page and language a Markdown path ("/ar/materials.md") belongs to, or undefined. */
+export function pageForMarkdownPath(
+  mdPath: string,
+): { page: PageEntry; locale: Locale } | undefined {
+  for (const page of indexablePages) {
+    for (const locale of locales) {
+      if (markdownPath(page.path, locale) === mdPath) return { page, locale };
+    }
+  }
+  return undefined;
+}
+
 type PageSeo = {
   title: string;
   description: string;
@@ -49,8 +72,8 @@ export function languageAlternates(path: string): Record<string, string> {
 
 /**
  * Metadata for a single page in one language: unique title/description,
- * canonical, hreflang alternates, Open Graph and Twitter card with the page's
- * share image (see src/config/share-images.ts).
+ * canonical, hreflang alternates, the Markdown version for AI agents, Open
+ * Graph and Twitter card with the page's share image (see src/config/share-images.ts).
  */
 export function pageMetadata(page: PageSeo, locale: Locale = "en"): Metadata {
   const { path, noindex = false } = page;
@@ -62,7 +85,11 @@ export function pageMetadata(page: PageSeo, locale: Locale = "en"): Metadata {
   return {
     title,
     description,
-    alternates: { canonical: url, languages: languageAlternates(path) },
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(path),
+      ...(!noindex && { types: { "text/markdown": markdownUrl(path, locale) } }),
+    },
     openGraph: {
       type: "website",
       url,

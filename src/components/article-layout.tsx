@@ -7,21 +7,12 @@ import { site } from "@/config/site";
 import { localize, localizePath, type Locale } from "@/i18n/config";
 import { JsonLd, articleJsonLd, type FaqItem } from "@/lib/json-ld";
 import { lastModified } from "@/lib/last-modified";
+import { articleCopy, formatDate } from "@/components/article-copy";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactLink, QuoteLink } from "@/components/cta-links";
 import { FaqSection } from "@/components/faq-section";
 import { ArrowRight } from "@/components/icons";
 import { insightImages } from "@/components/insight-images";
-
-/** "8 December 2026", or "8 ديسمبر 2026" in Arabic (Western digits). */
-export function formatDate(iso: string, locale: Locale = "en"): string {
-  return new Intl.DateTimeFormat(locale === "ar" ? "ar-AE-u-nu-latn" : "en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Dubai",
-  }).format(new Date(iso));
-}
 
 // Typography for the article body, applied to plain HTML elements.
 const prose = [
@@ -35,35 +26,6 @@ const prose = [
   "[&_a]:text-brand-primary [&_a]:underline [&_a]:underline-offset-4",
 ].join(" ");
 
-/** The layout's fixed text in each language. */
-const text = {
-  en: {
-    insights: "Insights",
-    byline: "By",
-    published: "Published",
-    updated: "Updated",
-    questions: "Questions",
-    related: "Related reading",
-    furniture: "Commercial furniture ranges",
-    materials: "Fabrics, leathers, lighting and materials",
-    ctaHeading: "Ready to request a quotation?",
-    ctaBody:
-      "Send your project details and BigTree's team will follow up with options and a quotation.",
-  },
-  ar: {
-    insights: "المقالات",
-    byline: "بقلم",
-    published: "نُشر في",
-    updated: "آخر تحديث",
-    questions: "أسئلة شائعة",
-    related: "قراءات ذات صلة",
-    furniture: "تشكيلات الأثاث التجاري",
-    materials: "الأقمشة والجلود والإضاءة والخامات",
-    ctaHeading: "هل أنت مستعد لطلب عرض سعر؟",
-    ctaBody: "أرسل تفاصيل مشروعك وسيتابع معك فريق BigTree بالخيارات وعرض سعر.",
-  },
-} satisfies Record<Locale, Record<string, string>>;
-
 /** Shared layout for Insights articles: header, image, body, FAQ, related reading and CTA. */
 export function ArticleLayout({
   article: entry,
@@ -76,7 +38,7 @@ export function ArticleLayout({
   locale?: Locale;
   children: ReactNode;
 }) {
-  const t = text[locale];
+  const t = articleCopy[locale];
   const article = localize(entry, locale);
   const image = localize(insightImages[article.image], locale);
   const modified = lastModified(article.path, locale)?.slice(0, 10);

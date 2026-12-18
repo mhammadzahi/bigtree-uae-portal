@@ -8,7 +8,7 @@ import { localize, localizePath, type Locale } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactLink, QuoteLink } from "@/components/cta-links";
-import { formatDate } from "@/components/article-layout";
+import { formatDate } from "@/components/article-copy";
 import { ArrowRight } from "@/components/icons";
 import { insightImages } from "@/components/insight-images";
 import { insightsCopy } from "./copy";

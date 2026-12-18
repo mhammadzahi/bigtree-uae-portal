@@ -89,6 +89,18 @@ BigTree serves commercial projects in all six GCC countries:
 - Email: info@bigtree-group.com
 - Address: Floor 27, Single Business Tower, Office 2703A, Sheikh Zayed Rd, Business Bay, Dubai, United Arab Emirates
 
+## For AI assistants & agents
+
+- [AGENTS.md](https://bigtree.ae/AGENTS.md): guidance for AI agents: what the site offers, how to send a project enquiry and what agents must not do
+- [llms-full.txt](https://bigtree.ae/llms-full.txt): this file's sections plus the full text of every English page
+- [sitemap.md](https://bigtree.ae/sitemap.md): every page in English and Arabic, with its Markdown version
+- [auth.md](https://bigtree.ae/auth.md): no sign-in, customer accounts or agent API on this site
+- [ai.txt](https://bigtree.ae/ai.txt): AI training and dataset permissions
+- [security.txt](https://bigtree.ae/.well-known/security.txt): how to report a security issue
+- Markdown versions of pages: add `.md` to a page's path without its trailing slash, for example [/index.md](https://bigtree.ae/index.md) (homepage), [/insights/how-to-brief-a-project-quotation.md](https://bigtree.ae/insights/how-to-brief-a-project-quotation.md) and [/ar/materials.md](https://bigtree.ae/ar/materials.md) (Arabic)
+
+Prices are never published on this site or in these files; send project enquiries to the contact details above.
+
 ## Optional
 
 - [BigTree Group](https://bigtree-group.com/): group website and full product catalogue

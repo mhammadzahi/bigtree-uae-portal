@@ -26,6 +26,14 @@ const securityHeaders = [
   ...(isProduction ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
 ];
 
+// HTML pages point AI agents to llms.txt. Not on requests that ask for Markdown:
+// src/proxy.ts may answer those with the page's Markdown version, whose own Link
+// header (rel="canonical") a header set here would replace.
+const pageHeaders = [
+  { key: "Link", value: '<https://bigtree.ae/llms.txt>; rel="describedby"; type="text/plain"' },
+];
+const asksForMarkdown = [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -37,7 +45,22 @@ const nextConfig: NextConfig = {
   // Serve AVIF where supported (smaller than WebP), falling back to WebP.
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // HTML pages: every page URL ends in "/".
+      ...["/", "/:path+/"].map((source) => ({
+        source,
+        missing: asksForMarkdown,
+        headers: pageHeaders,
+      })),
+    ];
+  },
+  async rewrites() {
+    return [
+      // One agent guide, at both spellings (one route folder, so case-insensitive
+      // file systems never see two). Page .md URLs are routed in src/proxy.ts.
+      { source: "/agents.md", destination: "/AGENTS.md" },
+    ];
   },
   turbopack: {
     rules: {
