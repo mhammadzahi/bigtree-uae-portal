@@ -4,6 +4,7 @@
 #
 #   sudo bash deploy_bt_portal.sh            First install. Safe to re-run: every step is idempotent.
 #   sudo bash deploy_bt_portal.sh --update   Pull, build and restart, with automatic rollback.
+#   Add --no-indexnow to either to skip telling search engines (IndexNow) which pages changed.
 #
 # Install sets up: Node.js 24 (private copy, does not touch any system Node), a
 # dedicated system user, a GitHub deploy key, the production environment file, a systemd service, an Nginx site and a Let's
@@ -34,6 +35,8 @@ BASE=/opt/$APP
 REPO=$BASE/repo
 RELEASES=$BASE/releases
 CURRENT=$BASE/current
+SHARED=$BASE/shared                    # Kept across releases.
+INDEXNOW_STATE=$SHARED/indexnow-state.json
 NODE_DIR=$BASE/node
 ENV_FILE=/etc/$APP/env
 UNIT=/etc/systemd/system/$APP.service
@@ -63,7 +66,7 @@ warn() { printf '\033[1;33mWarning:\033[0m %s\n' "$*" >&2; }
 die() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
 usage() {
-  sed -n '3,6p' "$SCRIPT" | sed 's/^# \{0,1\}//'
+  sed -n '3,7p' "$SCRIPT" | sed 's/^# \{0,1\}//'
   exit 0
 }
 
@@ -554,6 +557,25 @@ check_firewall() {
     warn "UFW is active and may block ports 80/443. Allow them with: sudo ufw allow 'Nginx Full'"
 }
 
+# ---------------------------------------------------------------- IndexNow ---
+
+# Tells the IndexNow search engines (Bing, Yandex, ...) which pages changed in
+# the live release, as the app user with the production env. The state file in
+# $SHARED survives releases. Best effort: a failure only warns and never fails
+# or rolls back the deploy; the state is kept, so the next deploy retries.
+notify_indexnow() {
+  if ((INDEXNOW == 0)); then
+    log "Skipping IndexNow (--no-indexnow)"
+    return 0
+  fi
+  log "Telling IndexNow which pages changed"
+  if ! install -d -m 750 -o "$APP_USER" -g "$APP_USER" "$SHARED" ||
+    ! run_app node "$CURRENT/scripts/indexnow.mjs" --state "$INDEXNOW_STATE"; then
+    warn "IndexNow notification failed (see above). The deploy is not affected; the next deploy retries."
+  fi
+  return 0
+}
+
 # -------------------------------------------------------------------- Main ---
 
 SCRIPT=$(readlink -f "$0")
@@ -561,12 +583,15 @@ cd / # The app user must never start in an unreadable directory such as /root.
 
 MODE=install
 MODE_FLAG=
-case ${1:-} in
-  "") ;;
-  --update) MODE=update MODE_FLAG=--update ;;
-  -h | --help) usage ;;
-  *) die "Unknown option '$1'. Use --update or no option." ;;
-esac
+INDEXNOW=1
+for arg in "$@"; do
+  case $arg in
+    --update) MODE=update MODE_FLAG=--update ;;
+    --no-indexnow) INDEXNOW=0 ;;
+    -h | --help) usage ;;
+    *) die "Unknown option '$arg'. Use --update, --no-indexnow or no option." ;;
+  esac
+done
 
 # One deploy at a time.
 exec 9>"/run/$APP-deploy.lock"
@@ -581,6 +606,7 @@ if [[ $MODE == update ]]; then
   pull_code
   build_release
   activate_release
+  notify_indexnow
   log "Update complete: https://$DOMAIN/"
   exit 0
 fi
@@ -597,6 +623,7 @@ write_service
 build_release
 activate_release
 setup_nginx_and_tls
+notify_indexnow
 check_firewall
 
 cat <<EOF

@@ -2,7 +2,8 @@
 //
 // Starts `next start --hostname 127.0.0.1` (as deploy_bt_portal.sh does) on a
 // free port and sends nginx's proxy headers, then checks the Markdown versions
-// of the pages, Accept negotiation and the internal /md/ route. Needs a
+// of the pages, Accept negotiation, the internal /md/ route and the IndexNow
+// key file. Needs a
 // production build first: `npm run build && npm run smoke:prod`.
 //
 // It reads the page list from the server's own /sitemap.xml, which is built
@@ -10,6 +11,7 @@
 
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
+import { INDEXNOW_KEY } from "../src/lib/indexnow-key.mjs";
 
 const nginxHeaders = {
   Host: "bigtree.ae",
@@ -155,6 +157,18 @@ try {
   }
   const thankYou = await get("/contact/thank-you/", { Accept: browserAccept, ...spoof });
   check(isHtml(thankYou), `/contact/thank-you/ (spoofed header): got ${describe(thankYou)}`);
+
+  // IndexNow key file: exactly the key, with no trailing-slash redirect.
+  const keyPath = `/${INDEXNOW_KEY}.txt`;
+  for (const headers of [{}, spoof]) {
+    const res = await get(keyPath, headers);
+    check(
+      res.status === 200 &&
+        res.headers.get("content-type") === "text/plain; charset=utf-8" &&
+        res.body === INDEXNOW_KEY,
+      `${keyPath}${headers === spoof ? " (spoofed header)" : ""}: expected 200 text/plain with the key, got ${describe(res)}`,
+    );
+  }
 } catch (error) {
   failures.push(String(error));
 } finally {
