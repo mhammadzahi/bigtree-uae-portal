@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MARKDOWN_TARGET_HEADER } from "./src/lib/agent-files/markdown-target";
 
 const isProduction = process.env.SITE_ENV === "production";
 
@@ -56,11 +57,23 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      // One agent guide, at both spellings (one route folder, so case-insensitive
-      // file systems never see two). Page .md URLs are routed in src/proxy.ts.
-      { source: "/agents.md", destination: "/AGENTS.md" },
-    ];
+    return {
+      beforeFiles: [
+        // Markdown version of a page: src/proxy.ts picks the page (a .md URL, or a
+        // page request that prefers text/markdown) and sets this header.
+        {
+          source: "/:path*",
+          has: [{ type: "header", key: MARKDOWN_TARGET_HEADER, value: "(?<mdtarget>.+)" }],
+          destination: "/md/:mdtarget/",
+        },
+      ],
+      afterFiles: [
+        // One agent guide, at both spellings (one route folder, so case-insensitive
+        // file systems never see two).
+        { source: "/agents.md", destination: "/AGENTS.md" },
+      ],
+      fallback: [],
+    };
   },
   turbopack: {
     rules: {

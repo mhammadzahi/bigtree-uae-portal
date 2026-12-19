@@ -6,9 +6,10 @@ import { absoluteUrl, markdownPath, pageForMarkdownPath } from "@/lib/seo";
 
 /**
  * Markdown versions of the pages, prerendered for every page in the registry
- * in both languages. src/proxy.ts rewrites /materials.md to /md/materials,
- * /ar/index.md to /md/ar/index and so on, and answers other paths itself, so
- * unknown paths never reach (and are never cached by) this route.
+ * in both languages. src/proxy.ts sends /materials.md to /md/materials/,
+ * /ar/index.md to /md/ar/index/ and so on (through the beforeFiles rewrite in
+ * next.config.ts), and answers other paths itself, so unknown paths never
+ * reach (and are never cached by) this route.
  */
 export function generateStaticParams() {
   return indexablePages.flatMap((page) =>
