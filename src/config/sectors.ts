@@ -180,6 +180,11 @@ export const sectors: Sector[] = [
         ar: { label: "AP Selection: تجهيزات حمّامات من Corian" },
       },
       {
+        label: "AZ Selection: flame retardant curtain fabrics",
+        href: "/collections/az-selection/",
+        ar: { label: "AZ Selection: أقمشة ستائر مقاومة للهب" },
+      },
+      {
         label: "A guide to upholstery fabric, drapery and leather types",
         href: "/insights/upholstery-fabric-and-leather-types/",
         ar: { label: "دليل أنواع أقمشة التنجيد والستائر والجلود" },

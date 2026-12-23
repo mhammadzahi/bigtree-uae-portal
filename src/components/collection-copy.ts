@@ -10,7 +10,7 @@ const en = {
   typesHeading: (name: string) => `Product types in the ${name}`,
   samplesHeading: "Sample products",
   samplesIntro: (name: string) =>
-    `A sample from the ${name}. Each product opens in the BigTree catalogue with its sizes and finishes; note the product names for your enquiry.`,
+    `A sample from the ${name}. Each product opens in the BigTree catalogue with its full details; note the product names for your enquiry.`,
   viewAll: (name: string) => `View all ${name} products`,
   moreHeading: "In the catalogue",
   relatedHeading: "Related",
@@ -32,7 +32,7 @@ const ar: typeof en = {
   typesHeading: (name) => `أنواع المنتجات في ${name}`,
   samplesHeading: "نماذج من المنتجات",
   samplesIntro: (name) =>
-    `نماذج مختارة من ${name}. يفتح كل منتج في كتالوج BigTree بمقاساته وتشطيباته، فدوّن أسماء المنتجات لإرفاقها بطلبك.`,
+    `نماذج مختارة من ${name}. يفتح كل منتج في كتالوج BigTree بتفاصيله الكاملة، فدوّن أسماء المنتجات لإرفاقها بطلبك.`,
   viewAll: (name) => `عرض جميع منتجات ${name}`,
   moreHeading: "في الكتالوج",
   relatedHeading: "صفحات ذات صلة",

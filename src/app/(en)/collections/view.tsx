@@ -11,10 +11,14 @@ import { textLinkClasses } from "@/components/button";
 import { ContactLink, QuoteLink } from "@/components/cta-links";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { cardImage as apSelection } from "./ap-selection/view";
+import { cardImage as azSelection } from "./az-selection/view";
 import { collectionsCopy } from "./copy";
 
 /** One image per collection, keyed by the collection's key in src/config/collections/. */
-const cardImages: Record<string, StaticImageData> = { "ap-selection": apSelection };
+const cardImages: Record<string, StaticImageData> = {
+  "ap-selection": apSelection,
+  "az-selection": azSelection,
+};
 
 const section = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 

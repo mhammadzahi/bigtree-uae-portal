@@ -49,6 +49,11 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Warm grey bathroom with a built-in bathtub and a wall-hung countertop, from the AP Selection",
     ar: { alt: "حمّام بلون رمادي دافئ مع حوض استحمام مدمج وسطح معلّق، من AP Selection" },
   },
+  "/collections/az-selection/": {
+    file: "/images/og/az-selection.jpg",
+    alt: "Fitting room with floor-length deep red curtains and a lit mirror, from the AZ Selection",
+    ar: { alt: "غرفة قياس بستائر حمراء داكنة تصل إلى الأرض ومرآة مضاءة، من AZ Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",
