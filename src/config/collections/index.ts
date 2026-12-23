@@ -62,11 +62,14 @@ export type Collection = Omit<PageEntry, "ar"> & {
  * sample only. Add a collection here once its products are published there.
  */
 export const collections: Collection[] = [
-  apSelection,
-  azSelection,
+  // Ordered the way a project is specified: furniture first, then the
+  // upholstery fabrics and leathers that cover it, then curtains, rugs, wall
+  // finishes and bathroom fixtures.
   ddSelection,
   dkSelection,
-  bntSelection,
   stlzSelection,
+  azSelection,
   ldpSelection,
+  bntSelection,
+  apSelection,
 ];

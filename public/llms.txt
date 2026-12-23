@@ -13,13 +13,13 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [Office furniture](https://bigtree.ae/commercial-furniture/office-furniture-uae/): work and executive desks, reception sofas, lounge and swivel chairs, coffee and side tables, storage and games tables for offices and fit outs
 - [Materials](https://bigtree.ae/materials/): upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs, decorative objects and hospitality accessories, with links to the full BigTree catalogue
 - [Collections](https://bigtree.ae/collections/): collections from the BigTree catalogue, each with key facts, sample products and a link to every product
-- [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian bathroom fixtures (washbasins, countertops, bathtubs, shower trays, mirrors and accessories), with key facts, sample products and frequently asked questions
-- [AZ Selection](https://bigtree.ae/collections/az-selection/): flame retardant curtain fabrics (blackout, dimout, voile, printed and jacquard) and solution-dyed acrylic outdoor fabrics, with key facts, sample products and frequently asked questions
 - [DD Selection](https://bigtree.ae/collections/dd-selection/): furniture, lighting and decorative objects (modular sofas, armchairs, bar stools, tables, boxspring beds and headboards), with key facts, sample products and frequently asked questions
 - [DK Selection](https://bigtree.ae/collections/dk-selection/): upholstery and curtain fabrics (velvet, woven, bouclé, chenille, jacquard, faux leather, sheers, dimout and blackout) and outdoor fabrics, with key facts, sample products and frequently asked questions
-- [BNT Selection](https://bigtree.ae/collections/bnt-selection/): concrete wall tiles and decor (3D wall tiles, large wall panels with recycled or leftover content, planters, candle holders, tableware and accessories), with key facts, sample products and frequently asked questions
 - [STLZ Selection](https://bigtree.ae/collections/stlz-selection/): upholstery leathers (pure aniline, semi-aniline, nubuck, pigmented and printed) for upholstery and wall panels, plus embossed and laminated designs, with key facts, sample products and frequently asked questions
+- [AZ Selection](https://bigtree.ae/collections/az-selection/): flame retardant curtain fabrics (blackout, dimout, voile, printed and jacquard) and solution-dyed acrylic outdoor fabrics, with key facts, sample products and frequently asked questions
 - [LDP Selection](https://bigtree.ae/collections/ldp-selection/): jacquard flatweave area rugs (rectangular, runner and round; vintage, traditional, graphic, nature and city designs) listed for indoor and outdoor use, with key facts, sample products and frequently asked questions
+- [BNT Selection](https://bigtree.ae/collections/bnt-selection/): concrete wall tiles and decor (3D wall tiles, large wall panels with recycled or leftover content, planters, candle holders, tableware and accessories), with key facts, sample products and frequently asked questions
+- [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian bathroom fixtures (washbasins, countertops, bathtubs, shower trays, mirrors and accessories), with key facts, sample products and frequently asked questions
 - [CAD and 3D files](https://bigtree.ae/resources/cad-3d-models/): request form for DWG drawings, SketchUp (SKP) models, Revit families (RFA) and PDF specification sheets for BigTree products; the sales team emails the files available for each product, and each request receives a reference number
 - [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
@@ -36,13 +36,13 @@ Every page is also published in Arabic under https://bigtree.ae/ar/, with the sa
 - [أثاث المكاتب في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/office-furniture-uae/): Arabic version of Office furniture
 - [الأقمشة والجلود والإضاءة في الإمارات والخليج](https://bigtree.ae/ar/materials/): Arabic version of Materials
 - [مجموعات من كتالوج BigTree](https://bigtree.ae/ar/collections/): Arabic version of Collections
-- [AP Selection: تجهيزات حمّامات من Corian](https://bigtree.ae/ar/collections/ap-selection/): Arabic version of AP Selection
-- [AZ Selection: أقمشة ستائر مقاومة للهب](https://bigtree.ae/ar/collections/az-selection/): Arabic version of AZ Selection
 - [DD Selection: كنب وكراسٍ وأسرّة وديكور](https://bigtree.ae/ar/collections/dd-selection/): Arabic version of DD Selection
 - [DK Selection: أقمشة تنجيد وستائر](https://bigtree.ae/ar/collections/dk-selection/): Arabic version of DK Selection
-- [BNT Selection: بلاط جدران وديكور من الخرسانة](https://bigtree.ae/ar/collections/bnt-selection/): Arabic version of BNT Selection
 - [STLZ Selection: جلود للتنجيد](https://bigtree.ae/ar/collections/stlz-selection/): Arabic version of STLZ Selection
+- [AZ Selection: أقمشة ستائر مقاومة للهب](https://bigtree.ae/ar/collections/az-selection/): Arabic version of AZ Selection
 - [LDP Selection: سجاد للأماكن الداخلية والخارجية](https://bigtree.ae/ar/collections/ldp-selection/): Arabic version of LDP Selection
+- [BNT Selection: بلاط جدران وديكور من الخرسانة](https://bigtree.ae/ar/collections/bnt-selection/): Arabic version of BNT Selection
+- [AP Selection: تجهيزات حمّامات من Corian](https://bigtree.ae/ar/collections/ap-selection/): Arabic version of AP Selection
 - [ملفات CAD و3D بصيغ DWG وSketchUp وRevit](https://bigtree.ae/ar/resources/cad-3d-models/): Arabic version of CAD and 3D files
 - [مقالات وأدلة للتصميم الداخلي التجاري](https://bigtree.ae/ar/insights/): Arabic version of Insights
 - [كيف تُعدّ طلب عرض سعر للأثاث](https://bigtree.ae/ar/insights/how-to-brief-a-project-quotation/): Arabic version of the quotation brief guide
@@ -85,13 +85,13 @@ BigTree's interior materials for hotel, restaurant and office projects, each lin
 
 Collections from the BigTree catalogue with a page on this site. Each page shows key facts and a sample of products; every product is in the catalogue.
 
-- [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian washbasins, countertops, bathtubs, shower trays, mirrors and bathroom accessories. Every product: https://bigtree-group.com/selection/ap-selection/
-- [AZ Selection](https://bigtree.ae/collections/az-selection/): Flame retardant blackout, dimout, voile, printed and jacquard curtain fabrics, and solution-dyed acrylic outdoor fabrics. Every product: https://bigtree-group.com/collection/az-selection/
 - [DD Selection](https://bigtree.ae/collections/dd-selection/): Modular sofas, armchairs, bar stools, dining tables, boxspring beds, headboards, lighting and decorative objects. Every product: https://bigtree-group.com/selection/dd-selection/
 - [DK Selection](https://bigtree.ae/collections/dk-selection/): Velvet, woven, bouclé, chenille, jacquard and faux leather upholstery fabrics, sheers, dimout and blackout curtain fabrics, and outdoor fabrics. Every product: https://bigtree-group.com/selection/dk-selection/
-- [BNT Selection](https://bigtree.ae/collections/bnt-selection/): 3D concrete wall tiles, large concrete wall panels, many with recycled or leftover content, and concrete planters, candle holders, tableware and accessories. Every product: https://bigtree-group.com/selection/bnt-selection/
 - [STLZ Selection](https://bigtree.ae/collections/stlz-selection/): Pure aniline, semi-aniline, nubuck, and pigmented and printed leathers for upholstery and wall panels, listed as flame retardant, plus embossed and laminated designs. Every product: https://bigtree-group.com/selection/stlz-selection/
+- [AZ Selection](https://bigtree.ae/collections/az-selection/): Flame retardant blackout, dimout, voile, printed and jacquard curtain fabrics, and solution-dyed acrylic outdoor fabrics. Every product: https://bigtree-group.com/collection/az-selection/
 - [LDP Selection](https://bigtree.ae/collections/ldp-selection/): Jacquard flatweave area rugs in rectangular, runner and round formats, from distressed vintage and traditional designs to graphic, nature and city designs, listed for indoor and outdoor use. Every product: https://bigtree-group.com/selection/ldp-selection/
+- [BNT Selection](https://bigtree.ae/collections/bnt-selection/): 3D concrete wall tiles, large concrete wall panels, many with recycled or leftover content, and concrete planters, candle holders, tableware and accessories. Every product: https://bigtree-group.com/selection/bnt-selection/
+- [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian washbasins, countertops, bathtubs, shower trays, mirrors and bathroom accessories. Every product: https://bigtree-group.com/selection/ap-selection/
 
 ## Insights guides
 
