@@ -24,7 +24,7 @@ export const apSelection: Collection = {
   intro:
     "Washbasins, countertops, bathtubs, shower trays, mirrors and accessories made in Corian Solid Surface, from the BigTree catalogue, for hotel, contract and residential bathrooms.",
   heroAlt:
-    "Warm grey bathroom with a built-in bathtub, a curved bench, wall shelves and a wall-hung countertop with two basins",
+    "Warm grey bathroom with a built-in bathtub, a wall niche and a wall-hung countertop with two basins below lit mirrors",
   facts: [
     {
       title: "Product types",
@@ -214,7 +214,8 @@ export const apSelection: Collection = {
     headline: "AP Selection: تجهيزات حمّامات من Corian",
     intro:
       "مغاسل وأسطح وأحواض استحمام وقواعد دش ومرايا وإكسسوارات مصنوعة من Corian Solid Surface، من كتالوج BigTree، لحمّامات الفنادق والمشاريع التجارية والسكنية.",
-    heroAlt: "حمّام بلون رمادي دافئ مع حوض استحمام مدمج ومقعد منحنٍ ورفوف جدارية وسطح معلّق بمغسلتين",
+    heroAlt:
+      "حمّام بلون رمادي دافئ مع حوض استحمام مدمج وكوّة جدارية وسطح معلّق بمغسلتين أسفل مرايا مضاءة",
     facts: [
       {
         title: "أنواع المنتجات",
