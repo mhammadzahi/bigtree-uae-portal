@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { site } from "@/config/site";
 import { NotFoundView } from "@/components/not-found-view";
 import { SiteBody } from "@/components/site-body";
 import "./globals.css";
 
-// Not preloaded: the build adds this file's font preloads to every page on the
-// site, so English pages would download the Arabic font and vice versa. The
-// fonts still load from the stylesheet when this page is shown.
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], preload: false });
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "600"],
-  preload: false,
-});
+// No web fonts here: the build ships this file's stylesheet, font rules
+// included, with every page on the site, where they would clash with the
+// layouts' own fonts and download the same files twice. This page uses the
+// system font stack from globals.css instead.
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,7 +22,7 @@ export const metadata: Metadata = {
  */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${geistSans.variable} ${plexArabic.variable} h-full antialiased`}>
+    <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col font-sans">
         <SiteBody locale="en">
           <NotFoundView locale="en" />

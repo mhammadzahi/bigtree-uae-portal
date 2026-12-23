@@ -42,7 +42,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // English and Arabic each have their own root layout, so unknown URLs use
   // app/global-not-found.tsx rather than a single root not-found page.
-  experimental: { globalNotFound: true },
+  // inlineCss: the stylesheet (about 12 KB) goes into each page's <head> instead
+  // of a separate request, so the first paint doesn't wait for a CSS round trip.
+  experimental: { globalNotFound: true, inlineCss: true },
   // Serve AVIF where supported (smaller than WebP), falling back to WebP.
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {

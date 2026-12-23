@@ -87,6 +87,7 @@ export function ArticleLayout({
               alt={image.alt}
               placeholder="blur"
               preload
+              fetchPriority="high"
               sizes="(min-width: 1280px) 1216px, 100vw"
               className="aspect-21/9 w-full rounded-2xl object-cover"
             />

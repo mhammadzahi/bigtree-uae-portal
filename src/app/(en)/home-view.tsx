@@ -87,6 +87,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               alt={t.heroAlt}
               placeholder="blur"
               preload
+              fetchPriority="high"
               sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw"
               className="aspect-4/5 w-full rounded-2xl object-cover"
             />

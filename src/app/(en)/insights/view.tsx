@@ -61,6 +61,7 @@ export function InsightsView({ locale }: { locale: Locale }) {
                       alt={image.alt}
                       placeholder="blur"
                       preload={i === 0}
+                      fetchPriority={i === 0 ? "high" : undefined}
                       sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                       className="aspect-3/2 w-full object-cover transition-transform duration-500 ease-brand group-hover:scale-102 motion-reduce:group-hover:scale-100"
                     />

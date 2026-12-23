@@ -39,7 +39,7 @@
   --color-disabled: #e6dce1;
   --color-disabled-foreground: #6b5864;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
 
   /* Shadows tinted toward the brand hue instead of pure black */
   --shadow-soft: 0 1px 2px rgb(86 43 69 / 0.06), 0 8px 24px rgb(86 43 69 / 0.08);
@@ -203,13 +203,13 @@ body {
 
 /*
  * Arabic text: the Arabic pages (app/ar/layout.tsx) and Arabic snippets on
- * English pages, such as the language switch. Arabic uses IBM Plex Sans Arabic,
- * and Latin text such as product names falls back to Geist. These rules are
- * outside any layer, so they override the type utilities.
+ * English pages, such as the language switch. Arabic pages render all text,
+ * Latin included, in IBM Plex Sans Arabic. These rules are outside any layer,
+ * so they override the type utilities.
  */
 [lang="ar"] {
   /* English pages load no Arabic font: a short Arabic snippet there uses the system one. */
-  --font-sans: var(--font-arabic, system-ui), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-arabic, system-ui), var(--font-geist-sans, ui-sans-serif), sans-serif;
   font-family: var(--font-sans);
 }
 /* Letter spacing breaks the joins between Arabic letters. */
