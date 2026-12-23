@@ -54,6 +54,11 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Fitting room with floor-length deep red curtains and a lit mirror, from the AZ Selection",
     ar: { alt: "غرفة قياس بستائر حمراء داكنة تصل إلى الأرض ومرآة مضاءة، من AZ Selection" },
   },
+  "/collections/dd-selection/": {
+    file: "/images/og/dd-selection.jpg",
+    alt: "Lounge with a cream modular sofa and a round wooden coffee table, from the DD Selection",
+    ar: { alt: "صالة بكنبة معيارية كريمية وطاولة قهوة خشبية دائرية، من DD Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",

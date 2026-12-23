@@ -15,6 +15,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [Collections](https://bigtree.ae/collections/): collections from the BigTree catalogue, each with key facts, sample products and a link to every product
 - [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian bathroom fixtures (washbasins, countertops, bathtubs, shower trays, mirrors and accessories), with key facts, sample products and frequently asked questions
 - [AZ Selection](https://bigtree.ae/collections/az-selection/): flame retardant curtain fabrics (blackout, dimout, voile, printed and jacquard) and solution-dyed acrylic outdoor fabrics, with key facts, sample products and frequently asked questions
+- [DD Selection](https://bigtree.ae/collections/dd-selection/): furniture, lighting and decorative objects (modular sofas, armchairs, bar stools, tables, boxspring beds and headboards), with key facts, sample products and frequently asked questions
 - [CAD and 3D files](https://bigtree.ae/resources/cad-3d-models/): request form for DWG drawings, SketchUp (SKP) models, Revit families (RFA) and PDF specification sheets for BigTree products; the sales team emails the files available for each product, and each request receives a reference number
 - [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
@@ -33,6 +34,7 @@ Every page is also published in Arabic under https://bigtree.ae/ar/, with the sa
 - [مجموعات من كتالوج BigTree](https://bigtree.ae/ar/collections/): Arabic version of Collections
 - [AP Selection: تجهيزات حمّامات من Corian](https://bigtree.ae/ar/collections/ap-selection/): Arabic version of AP Selection
 - [AZ Selection: أقمشة ستائر مقاومة للهب](https://bigtree.ae/ar/collections/az-selection/): Arabic version of AZ Selection
+- [DD Selection: كنب وكراسٍ وأسرّة وديكور](https://bigtree.ae/ar/collections/dd-selection/): Arabic version of DD Selection
 - [ملفات CAD و3D بصيغ DWG وSketchUp وRevit](https://bigtree.ae/ar/resources/cad-3d-models/): Arabic version of CAD and 3D files
 - [مقالات وأدلة للتصميم الداخلي التجاري](https://bigtree.ae/ar/insights/): Arabic version of Insights
 - [كيف تُعدّ طلب عرض سعر للأثاث](https://bigtree.ae/ar/insights/how-to-brief-a-project-quotation/): Arabic version of the quotation brief guide
@@ -77,6 +79,7 @@ Collections from the BigTree catalogue with a page on this site. Each page shows
 
 - [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian washbasins, countertops, bathtubs, shower trays, mirrors and bathroom accessories. Every product: https://bigtree-group.com/selection/ap-selection/
 - [AZ Selection](https://bigtree.ae/collections/az-selection/): Flame retardant blackout, dimout, voile, printed and jacquard curtain fabrics, and solution-dyed acrylic outdoor fabrics. Every product: https://bigtree-group.com/collection/az-selection/
+- [DD Selection](https://bigtree.ae/collections/dd-selection/): Modular sofas, armchairs, bar stools, dining tables, boxspring beds, headboards, lighting and decorative objects. Every product: https://bigtree-group.com/selection/dd-selection/
 
 ## Insights guides
 

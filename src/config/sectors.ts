@@ -403,6 +403,11 @@ export const sectors: Sector[] = [
     ],
     related: [
       {
+        label: "DD Selection: sofas, chairs, beds and decor",
+        href: "/collections/dd-selection/",
+        ar: { label: "DD Selection: كنب وكراسٍ وأسرّة وديكور" },
+      },
+      {
         label: "How to brief a furniture and materials quotation",
         href: "/insights/how-to-brief-a-project-quotation/",
         ar: { label: "كيف تُعدّ طلب عرض سعر للأثاث والخامات" },
