@@ -1,3 +1,4 @@
+import { collections } from "@/config/collections";
 import { articles } from "@/config/insights";
 import { sectors } from "@/config/sectors";
 import { splitLocale } from "@/i18n/config";
@@ -55,6 +56,17 @@ export const pages = {
         "أقمشة تنجيد وستائر وجلود وإكسسوارات تنجيد وأغطية جدران وإضاءة وسجاد وقطع ديكور لمشاريع الفنادق والمطاعم والمكاتب في الإمارات والخليج.",
     },
   },
+  collections: {
+    path: "/collections/",
+    title: "Collections from the BigTree Catalogue",
+    description:
+      "Collections from the BigTree catalogue with sample products, for hotel, restaurant, office and residential projects in the UAE and GCC. Request a quotation.",
+    ar: {
+      title: "مجموعات من كتالوج BigTree",
+      description:
+        "مجموعات من كتالوج BigTree مع نماذج من منتجاتها، لمشاريع الفنادق والمطاعم والمكاتب والمنازل في الإمارات ودول الخليج. اطلب عرض سعر.",
+    },
+  },
   cad: {
     path: "/resources/cad-3d-models/",
     title: "CAD & 3D Files: DWG, SketchUp & Revit",
@@ -101,10 +113,10 @@ export const pages = {
   },
 } satisfies Record<string, PageEntry>;
 
-/** Every indexable page, project type pages and Insights articles included. */
+/** Every indexable page, project type, collection and Insights article pages included. */
 export const indexablePages: PageEntry[] = [
   ...Object.values(pages),
-  ...sectors.map(({ path, title, description, ar }) => ({
+  ...[...sectors, ...collections].map(({ path, title, description, ar }) => ({
     path,
     title,
     description,

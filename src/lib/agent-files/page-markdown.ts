@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { homeCopy } from "@/app/(en)/home-copy";
+import { collectionsCopy } from "@/app/(en)/collections/copy";
 import { commercialFurnitureCopy } from "@/app/(en)/commercial-furniture/copy";
 import { contactCopy } from "@/app/(en)/contact/copy";
 import { insightsCopy } from "@/app/(en)/insights/copy";
@@ -13,6 +14,7 @@ import * as fabricsAr from "@/app/(en)/insights/upholstery-fabric-and-leather-ty
 import * as outdoorEn from "@/app/(en)/insights/outdoor-furniture-and-lighting/body-en";
 import * as outdoorAr from "@/app/(en)/insights/outdoor-furniture-and-lighting/body-ar";
 import type { CatalogueRange } from "@/config/catalogue";
+import { collections, type Collection } from "@/config/collections";
 import { furnitureCatalogueUrl, furnitureRanges } from "@/config/furniture";
 import { articles, type Article } from "@/config/insights";
 import { materialRanges } from "@/config/materials";
@@ -44,6 +46,7 @@ import type { FaqItem } from "@/lib/json-ld";
 import { lastModified } from "@/lib/last-modified";
 import { absoluteUrl, markdownUrl } from "@/lib/seo";
 import { articleCopy, formatDate } from "@/components/article-copy";
+import { collectionPageCopy } from "@/components/collection-copy";
 import { sectorPageCopy } from "@/components/sector-copy";
 import {
   blocks,
@@ -252,6 +255,61 @@ function sectorPage(entry: Sector, locale: Locale): string {
   );
 }
 
+function collectionsHub(locale: Locale): string {
+  const t = collectionsCopy[locale];
+  const list = collections.map((collection) => localize(collection, locale));
+  return blocks(
+    `# ${t.headline}`,
+    t.intro(serviceCountriesText(locale)),
+    ctaLinks(locale),
+    `## ${t.listHeading}`,
+    bulletList(
+      list.map((c) => `${link(c.name, pageUrl(c.path, locale))} (${c.categories}): ${c.summary}`),
+    ),
+    `## ${t.catalogueHeading}`,
+    t.catalogueBody,
+    link(t.catalogueCta, `${site.groupWebsite}/`),
+    finalCta(t.finalHeading, t.finalBody, locale),
+  );
+}
+
+function collectionPage(entry: Collection, locale: Locale): string {
+  const t = collectionPageCopy[locale];
+  const collection = localize(entry, locale);
+  const rows = (items: { title: string; body: string }[]) =>
+    bulletList(items.map((row) => `**${row.title}**: ${row.body}`));
+  const related = [
+    { label: t.allCollections, href: pages.collections.path },
+    ...collection.related.map((l) => localize(l, locale)),
+    { label: t.cad, href: pages.cad.path },
+  ];
+  return blocks(
+    `# ${collection.headline}`,
+    `${collection.intro} ${t.serves(serviceCountriesText(locale))}`,
+    ctaLinks(locale),
+    `## ${t.factsHeading}`,
+    rows(collection.facts),
+    `## ${t.typesHeading(collection.name)}`,
+    rows(collection.types),
+    rangesMarkdown(
+      t.samplesHeading,
+      t.samplesIntro(collection.name),
+      collection.catalogueHref,
+      t.viewAll(collection.name),
+      collection.samples,
+      locale,
+    ),
+    `## ${t.moreHeading}`,
+    bulletList(collection.more.map((l) => localize(l, locale)).map((l) => link(l.label, l.href))),
+    `## ${t.relatedHeading}`,
+    bulletList(related.map((l) => link(l.label, pageUrl(l.href, locale)))),
+    faqMarkdown(t.faqHeading(collection.name), collection.faq),
+    finalCta(t.finalHeading(collection.name), t.finalBody, locale, [
+      link(t.estimate, pageUrl(pages.estimator.path, locale)),
+    ]),
+  );
+}
+
 function insightsHub(locale: Locale): string {
   const t = insightsCopy[locale];
   const list = articles.map((article) => localize(article, locale));
@@ -384,11 +442,13 @@ const builders: Record<string, (locale: Locale) => string | undefined> = {
   [pages.home.path]: home,
   [pages.commercialFurniture.path]: commercialFurniture,
   [pages.materials.path]: materials,
+  [pages.collections.path]: collectionsHub,
   [pages.cad.path]: cad,
   [pages.insights.path]: insightsHub,
   [pages.estimator.path]: estimator,
   [pages.contact.path]: contactPage,
   ...Object.fromEntries(sectors.map((s) => [s.path, (l: Locale) => sectorPage(s, l)])),
+  ...Object.fromEntries(collections.map((c) => [c.path, (l: Locale) => collectionPage(c, l)])),
   ...Object.fromEntries(articles.map((a) => [a.path, (l: Locale) => articlePage(a, l)])),
 };
 

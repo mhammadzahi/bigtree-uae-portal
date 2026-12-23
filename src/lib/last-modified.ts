@@ -34,6 +34,15 @@ export function pageSources(path: string, locale: Locale = "en"): string[] {
   if (locale === "ar") own.push(path === "/" ? "src/app/ar/page.tsx" : `src/app/ar${path}`);
   // Insights titles, summaries and dates live in the shared config.
   if (path.startsWith("/insights/")) own.push("src/config/insights.ts");
+  // A collection's content is its config file; the hub lists every collection.
+  if (path === "/collections/") own.push("src/config/collections/");
+  else if (path.startsWith("/collections/")) {
+    own.push(
+      `src/config/collections/${path.split("/")[2]}.ts`,
+      "src/components/collection-page.tsx",
+      "src/components/collection-copy.ts",
+    );
+  }
   return [...own, ...(extraSources[path] ?? [])];
 }
 

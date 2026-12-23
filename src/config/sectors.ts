@@ -175,6 +175,11 @@ export const sectors: Sector[] = [
     ],
     related: [
       {
+        label: "AP Selection: Corian bathroom fixtures",
+        href: "/collections/ap-selection/",
+        ar: { label: "AP Selection: تجهيزات حمّامات من Corian" },
+      },
+      {
         label: "A guide to upholstery fabric, drapery and leather types",
         href: "/insights/upholstery-fabric-and-leather-types/",
         ar: { label: "دليل أنواع أقمشة التنجيد والستائر والجلود" },

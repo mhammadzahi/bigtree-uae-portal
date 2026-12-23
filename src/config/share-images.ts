@@ -39,6 +39,16 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
       alt: "كنبة منجدة زرقاء في مساحة داخلية بألواح خشبية داكنة، من مجموعة الأقمشة لدى BigTree",
     },
   },
+  "/collections/": {
+    file: "/images/og/ap-selection.jpg",
+    alt: "Warm grey bathroom with a built-in bathtub and a wall-hung countertop, from the BigTree catalogue",
+    ar: { alt: "حمّام بلون رمادي دافئ مع حوض استحمام مدمج وسطح معلّق، من كتالوج BigTree" },
+  },
+  "/collections/ap-selection/": {
+    file: "/images/og/ap-selection.jpg",
+    alt: "Warm grey bathroom with a built-in bathtub and a wall-hung countertop, from the AP Selection",
+    ar: { alt: "حمّام بلون رمادي دافئ مع حوض استحمام مدمج وسطح معلّق، من AP Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",

@@ -138,6 +138,7 @@ export const mainNavigation = [
     ar: { label: "الأثاث التجاري" },
   },
   { label: "Materials", href: "/materials/", ar: { label: "الخامات" } },
+  { label: "Collections", href: "/collections/", ar: { label: "المجموعات" } },
   { label: "CAD & 3D", href: "/resources/cad-3d-models/", ar: { label: "ملفات CAD و3D" } },
   { label: "Insights", href: "/insights/", ar: { label: "المقالات" } },
   { label: "Estimator", href: "/project-estimator/", ar: { label: "تقدير الميزانية" } },

@@ -12,6 +12,7 @@ import {
 import { furnitureRanges } from "@/config/furniture";
 import { materialRanges } from "@/config/materials";
 import { articles } from "@/config/insights";
+import { collections } from "@/config/collections";
 
 const catalogueRanges = [...furnitureRanges, ...materialRanges];
 import {
@@ -143,6 +144,14 @@ describe("llms.txt", () => {
   it("lists every furniture and material range with its catalogue link", () => {
     for (const range of catalogueRanges) {
       expect(llmsTxt).toContain(`- [${range.title}](${range.href}): ${range.items.toLowerCase()}`);
+    }
+  });
+
+  it("lists every collection with its page and the catalogue listing of every product", () => {
+    for (const c of collections) {
+      expect(llmsTxt).toContain(
+        `- [${c.name}](${absoluteUrl(c.path)}): ${c.summary} Every product: ${c.catalogueHref}`,
+      );
     }
   });
 

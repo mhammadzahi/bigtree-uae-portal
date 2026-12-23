@@ -2,6 +2,7 @@ import { homeCopy } from "@/app/(en)/home-copy";
 import { commercialFurnitureCopy } from "@/app/(en)/commercial-furniture/copy";
 import { estimatorCopy } from "@/app/(en)/project-estimator/copy";
 import { furnitureCatalogueUrl, furnitureRanges } from "@/config/furniture";
+import { collections } from "@/config/collections";
 import { articles } from "@/config/insights";
 import { materialRanges } from "@/config/materials";
 import { indexablePages, pages, type PageEntry } from "@/config/pages";
@@ -76,6 +77,7 @@ export function agentsMarkdown(): string {
       `Helping a person prepare a project enquiry${briefGuide ? `: the guide ${link(briefGuide.headline, absoluteUrl(briefGuide.path))} explains what to include` : ""}.`,
       "Pointing a person to the right contact route, the CAD and 3D request form or the project estimator.",
       "Finding product ranges in the full BigTree catalogue on bigtree-group.com.",
+      `Reading key facts and sample products for a catalogue collection on the ${link("collection pages", absoluteUrl(pages.collections.path))}, which link to every product in the catalogue.`,
     ]),
     `## Prices`,
     "Prices are not published on this site. Quotations are given per project, after BigTree's team reviews the requirements. Never quote, estimate or imply a price, and never present an earlier quotation as current.",
@@ -216,6 +218,14 @@ export function llmsFullTxt(): string {
     `## Material ranges`,
     "BigTree's interior materials, each linked to its category in the full BigTree catalogue. Each material is listed under a product name or colour code, which can be quoted in an enquiry.",
     bulletList(materialRanges.map((r) => `${link(r.title, r.href)}: ${r.items.toLowerCase()}`)),
+    `## Collections`,
+    `Collections from the BigTree catalogue with a page on this site (${absoluteUrl(pages.collections.path)}). Each page shows key facts and a sample of products; every product is in the catalogue.`,
+    bulletList(
+      collections.map(
+        (c) =>
+          `${link(c.name, absoluteUrl(c.path))}: ${c.summary} Every product: ${c.catalogueHref}`,
+      ),
+    ),
     `## Insights guides`,
     bulletList(articles.map((a) => `${link(a.headline, absoluteUrl(a.path))}: ${a.summary}`)),
     `## Service area`,
