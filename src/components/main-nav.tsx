@@ -28,11 +28,12 @@ export function DesktopNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   return (
     <nav aria-label={ui[locale].mainNav} className="hidden lg:block">
-      <ul className="flex items-center gap-6">
+      {/* Tighter spacing below xl keeps all seven sections on one line at 1024px. */}
+      <ul className="flex items-center gap-4 xl:gap-6">
         {navItems(locale).map((item) => {
           const active = isActive(pathname, item.href);
           return (
-            <li key={item.href}>
+            <li key={item.href} className="whitespace-nowrap">
               {/* Sections without a published page stay visible but disabled. */}
               {!isLive(item.href) ? (
                 <span aria-disabled="true" className="cursor-not-allowed title-4 text-muted/50">
