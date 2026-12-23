@@ -74,6 +74,11 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Folds of dark red leather with a woven-look embossed pattern, from the STLZ Selection",
     ar: { alt: "طيّات من جلد أحمر داكن بنقشة بارزة بمظهر منسوج، من STLZ Selection" },
   },
+  "/collections/ldp-selection/": {
+    file: "/images/og/ldp-selection.jpg",
+    alt: "Lounge with dark leather sofas on a teal cherry blossom rug, from the LDP Selection",
+    ar: { alt: "صالة بكنبات جلدية داكنة على سجادة بلون أزرق مخضر بأزهار الكرز، من LDP Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",

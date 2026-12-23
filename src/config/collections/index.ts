@@ -7,6 +7,7 @@ import { ddSelection } from "./dd-selection";
 import { dkSelection } from "./dk-selection";
 import { bntSelection } from "./bnt-selection";
 import { stlzSelection } from "./stlz-selection";
+import { ldpSelection } from "./ldp-selection";
 
 /** A link with its Arabic label. Hrefs are catalogue URLs or English site paths. */
 type Link = { label: string; href: string; ar: { label: string } };
@@ -67,4 +68,5 @@ export const collections: Collection[] = [
   dkSelection,
   bntSelection,
   stlzSelection,
+  ldpSelection,
 ];

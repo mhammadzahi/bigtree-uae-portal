@@ -185,6 +185,11 @@ export const sectors: Sector[] = [
         ar: { label: "AZ Selection: أقمشة ستائر مقاومة للهب" },
       },
       {
+        label: "LDP Selection: indoor and outdoor area rugs",
+        href: "/collections/ldp-selection/",
+        ar: { label: "LDP Selection: سجاد للأماكن الداخلية والخارجية" },
+      },
+      {
         label: "A guide to upholstery fabric, drapery and leather types",
         href: "/insights/upholstery-fabric-and-leather-types/",
         ar: { label: "دليل أنواع أقمشة التنجيد والستائر والجلود" },
