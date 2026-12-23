@@ -4,6 +4,7 @@ import type { FaqItem } from "@/lib/json-ld";
 import { apSelection } from "./ap-selection";
 import { azSelection } from "./az-selection";
 import { ddSelection } from "./dd-selection";
+import { dkSelection } from "./dk-selection";
 
 /** A link with its Arabic label. Hrefs are catalogue URLs or English site paths. */
 type Link = { label: string; href: string; ar: { label: string } };
@@ -57,4 +58,4 @@ export type Collection = Omit<PageEntry, "ar"> & {
  * Each is written by hand from its products on bigtree-group.com and shows a
  * sample only. Add a collection here once its products are published there.
  */
-export const collections: Collection[] = [apSelection, azSelection, ddSelection];
+export const collections: Collection[] = [apSelection, azSelection, ddSelection, dkSelection];

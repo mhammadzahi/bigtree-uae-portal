@@ -622,6 +622,11 @@ export const sectors: Sector[] = [
     ],
     related: [
       {
+        label: "DK Selection: upholstery and curtain fabrics",
+        href: "/collections/dk-selection/",
+        ar: { label: "DK Selection: أقمشة تنجيد وستائر" },
+      },
+      {
         label: "How to brief a furniture and materials quotation",
         href: "/insights/how-to-brief-a-project-quotation/",
         ar: { label: "كيف تُعدّ طلب عرض سعر للأثاث والخامات" },
