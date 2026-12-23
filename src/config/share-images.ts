@@ -64,6 +64,16 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Living room with patterned sheer curtains and a taupe corner sofa, from the DK Selection",
     ar: { alt: "غرفة معيشة بستائر شفافة منقوشة وكنبة زاوية بلون رمادي بني، من DK Selection" },
   },
+  "/collections/bnt-selection/": {
+    file: "/images/og/bnt-selection.jpg",
+    alt: "White wall of hexagonal concrete tiles with a black chair, from the BNT Selection",
+    ar: { alt: "جدار أبيض من بلاط خرساني سداسي الشكل وكرسي أسود، من BNT Selection" },
+  },
+  "/collections/stlz-selection/": {
+    file: "/images/og/stlz-selection.jpg",
+    alt: "Folds of dark red leather with a woven-look embossed pattern, from the STLZ Selection",
+    ar: { alt: "طيّات من جلد أحمر داكن بنقشة بارزة بمظهر منسوج، من STLZ Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",

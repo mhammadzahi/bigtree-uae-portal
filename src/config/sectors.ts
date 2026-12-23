@@ -408,6 +408,11 @@ export const sectors: Sector[] = [
         ar: { label: "DD Selection: كنب وكراسٍ وأسرّة وديكور" },
       },
       {
+        label: "BNT Selection: concrete wall tiles and decor",
+        href: "/collections/bnt-selection/",
+        ar: { label: "BNT Selection: بلاط جدران وديكور من الخرسانة" },
+      },
+      {
         label: "How to brief a furniture and materials quotation",
         href: "/insights/how-to-brief-a-project-quotation/",
         ar: { label: "كيف تُعدّ طلب عرض سعر للأثاث والخامات" },
@@ -625,6 +630,11 @@ export const sectors: Sector[] = [
         label: "DK Selection: upholstery and curtain fabrics",
         href: "/collections/dk-selection/",
         ar: { label: "DK Selection: أقمشة تنجيد وستائر" },
+      },
+      {
+        label: "STLZ Selection: upholstery leathers",
+        href: "/collections/stlz-selection/",
+        ar: { label: "STLZ Selection: جلود للتنجيد" },
       },
       {
         label: "How to brief a furniture and materials quotation",

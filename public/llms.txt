@@ -17,6 +17,8 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [AZ Selection](https://bigtree.ae/collections/az-selection/): flame retardant curtain fabrics (blackout, dimout, voile, printed and jacquard) and solution-dyed acrylic outdoor fabrics, with key facts, sample products and frequently asked questions
 - [DD Selection](https://bigtree.ae/collections/dd-selection/): furniture, lighting and decorative objects (modular sofas, armchairs, bar stools, tables, boxspring beds and headboards), with key facts, sample products and frequently asked questions
 - [DK Selection](https://bigtree.ae/collections/dk-selection/): upholstery and curtain fabrics (velvet, woven, bouclé, chenille, jacquard, faux leather, sheers, dimout and blackout) and outdoor fabrics, with key facts, sample products and frequently asked questions
+- [BNT Selection](https://bigtree.ae/collections/bnt-selection/): concrete wall tiles and decor (3D wall tiles, large wall panels with recycled or leftover content, planters, candle holders, tableware and accessories), with key facts, sample products and frequently asked questions
+- [STLZ Selection](https://bigtree.ae/collections/stlz-selection/): upholstery leathers (pure aniline, semi-aniline, nubuck, pigmented and printed) for upholstery and wall panels, plus embossed and laminated designs, with key facts, sample products and frequently asked questions
 - [CAD and 3D files](https://bigtree.ae/resources/cad-3d-models/): request form for DWG drawings, SketchUp (SKP) models, Revit families (RFA) and PDF specification sheets for BigTree products; the sales team emails the files available for each product, and each request receives a reference number
 - [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
@@ -37,6 +39,8 @@ Every page is also published in Arabic under https://bigtree.ae/ar/, with the sa
 - [AZ Selection: أقمشة ستائر مقاومة للهب](https://bigtree.ae/ar/collections/az-selection/): Arabic version of AZ Selection
 - [DD Selection: كنب وكراسٍ وأسرّة وديكور](https://bigtree.ae/ar/collections/dd-selection/): Arabic version of DD Selection
 - [DK Selection: أقمشة تنجيد وستائر](https://bigtree.ae/ar/collections/dk-selection/): Arabic version of DK Selection
+- [BNT Selection: بلاط جدران وديكور من الخرسانة](https://bigtree.ae/ar/collections/bnt-selection/): Arabic version of BNT Selection
+- [STLZ Selection: جلود للتنجيد](https://bigtree.ae/ar/collections/stlz-selection/): Arabic version of STLZ Selection
 - [ملفات CAD و3D بصيغ DWG وSketchUp وRevit](https://bigtree.ae/ar/resources/cad-3d-models/): Arabic version of CAD and 3D files
 - [مقالات وأدلة للتصميم الداخلي التجاري](https://bigtree.ae/ar/insights/): Arabic version of Insights
 - [كيف تُعدّ طلب عرض سعر للأثاث](https://bigtree.ae/ar/insights/how-to-brief-a-project-quotation/): Arabic version of the quotation brief guide
@@ -83,6 +87,8 @@ Collections from the BigTree catalogue with a page on this site. Each page shows
 - [AZ Selection](https://bigtree.ae/collections/az-selection/): Flame retardant blackout, dimout, voile, printed and jacquard curtain fabrics, and solution-dyed acrylic outdoor fabrics. Every product: https://bigtree-group.com/collection/az-selection/
 - [DD Selection](https://bigtree.ae/collections/dd-selection/): Modular sofas, armchairs, bar stools, dining tables, boxspring beds, headboards, lighting and decorative objects. Every product: https://bigtree-group.com/selection/dd-selection/
 - [DK Selection](https://bigtree.ae/collections/dk-selection/): Velvet, woven, bouclé, chenille, jacquard and faux leather upholstery fabrics, sheers, dimout and blackout curtain fabrics, and outdoor fabrics. Every product: https://bigtree-group.com/selection/dk-selection/
+- [BNT Selection](https://bigtree.ae/collections/bnt-selection/): 3D concrete wall tiles, large concrete wall panels, many with recycled or leftover content, and concrete planters, candle holders, tableware and accessories. Every product: https://bigtree-group.com/selection/bnt-selection/
+- [STLZ Selection](https://bigtree.ae/collections/stlz-selection/): Pure aniline, semi-aniline, nubuck, and pigmented and printed leathers for upholstery and wall panels, listed as flame retardant, plus embossed and laminated designs. Every product: https://bigtree-group.com/selection/stlz-selection/
 
 ## Insights guides
 

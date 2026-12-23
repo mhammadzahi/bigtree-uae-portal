@@ -14,6 +14,8 @@ import { cardImage as apSelection } from "./ap-selection/view";
 import { cardImage as azSelection } from "./az-selection/view";
 import { cardImage as ddSelection } from "./dd-selection/view";
 import { cardImage as dkSelection } from "./dk-selection/view";
+import { cardImage as bntSelection } from "./bnt-selection/view";
+import { cardImage as stlzSelection } from "./stlz-selection/view";
 import { collectionsCopy } from "./copy";
 
 /** One image per collection, keyed by the collection's key in src/config/collections/. */
@@ -22,6 +24,8 @@ const cardImages: Record<string, StaticImageData> = {
   "az-selection": azSelection,
   "dd-selection": ddSelection,
   "dk-selection": dkSelection,
+  "bnt-selection": bntSelection,
+  "stlz-selection": stlzSelection,
 };
 
 const section = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
