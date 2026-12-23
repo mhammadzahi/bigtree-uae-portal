@@ -5,11 +5,15 @@ import { NotFoundView } from "@/components/not-found-view";
 import { SiteBody } from "@/components/site-body";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Not preloaded: the build adds this file's font preloads to every page on the
+// site, so English pages would download the Arabic font and vice versa. The
+// fonts still load from the stylesheet when this page is shown.
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], preload: false });
 const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
   weight: ["400", "600"],
+  preload: false,
 });
 
 export const metadata: Metadata = {

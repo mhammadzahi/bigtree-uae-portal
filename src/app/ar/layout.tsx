@@ -7,16 +7,21 @@ import { robotsDirective } from "@/lib/seo";
 import { SiteBody } from "@/components/site-body";
 import "../globals.css";
 
-// Latin text on Arabic pages (brand and product names, emails) keeps Geist.
+// Arabic pages render all text, Latin included, in IBM Plex Sans Arabic: its
+// Latin files cover spaces, digits and brand names, so every paragraph needs
+// them and they are preloaded with the Arabic ones. Geist stays as the last
+// fallback in the font stack only, so it is not preloaded here. Weights match
+// globals.css (400 body, 500 and 600 headings and labels).
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: false,
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const viewport: Viewport = {
