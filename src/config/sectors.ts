@@ -204,6 +204,11 @@ export const sectors: Sector[] = [
         href: "/insights/outdoor-furniture-and-lighting/",
         ar: { label: "تخطيط الأثاث والإضاءة الخارجية لمشاريع الضيافة" },
       },
+      {
+        label: "What FF&E means and how it is procured",
+        href: "/insights/what-is-ffe/",
+        ar: { label: "ما هو FF&E؟ المعنى وخطوات التوريد" },
+      },
     ],
     faq: [
       {
@@ -300,18 +305,28 @@ export const sectors: Sector[] = [
       "Restaurant furniture from the BigTree catalogue: dining chairs, bar stools, benches and tables for restaurants, cafés, bars and F&B outlets.",
     heroAlt:
       "Upholstered dining armchair, round café table with a dark top and a rust bouclé bar stool",
-    areasHeading: "Seating for every part of a restaurant",
+    areasHeading: "Furniture for every part of a restaurant",
     areas: [
       {
-        title: "Dining rooms",
-        body: "Dining armchairs and side chairs with round, rectangular and café tables.",
+        title: "Café chairs",
+        body: "Dining armchairs, side chairs and stackable chairs. Many are listed in several upholstery fabrics and leathers.",
       },
-      { title: "Bars and counters", body: "Bar stools and bar tables." },
+      {
+        title: "Restaurant tables",
+        body: "Round, oval, rectangular and square dining tables, café and bar tables, and separate table bases.",
+      },
+      {
+        title: "Bar and café stools",
+        body: "Low and high back bar stools and bar chairs for counters, with low stools for lower seating.",
+      },
       {
         title: "Lounges and waiting areas",
         body: "Benches, sofas, lounge chairs and low stools.",
       },
-      { title: "Terraces", body: "Outdoor dining chairs, stools, tables and parasols." },
+      {
+        title: "Outdoor café furniture",
+        body: "Outdoor dining chairs and bar stools, café and dining tables, table bases and parasols for terraces.",
+      },
       { title: "Tabletop", body: "Restaurant and bar accessories, dinnerware and drinkware." },
     ],
     ranges: [
@@ -432,6 +447,11 @@ export const sectors: Sector[] = [
         href: "/insights/outdoor-furniture-and-lighting/",
         ar: { label: "تخطيط الأثاث والإضاءة الخارجية لمشاريع الضيافة" },
       },
+      {
+        label: "What FF&E means and how it is procured",
+        href: "/insights/what-is-ffe/",
+        ar: { label: "ما هو FF&E؟ المعنى وخطوات التوريد" },
+      },
     ],
     faq: [
       {
@@ -469,18 +489,28 @@ export const sectors: Sector[] = [
         "كراسي طعام وكراسي بار ومقاعد طويلة وطاولات للمطاعم والمقاهي والبارات ومنافذ الأغذية والمشروبات، من كتالوج BigTree.",
       heroAlt:
         "كرسي طعام منجد بذراعين وطاولة مقهى دائرية بسطح داكن وكرسي بار من البوكليه بلون الصدأ",
-      areasHeading: "مقاعد لكل جزء من المطعم",
+      areasHeading: "أثاث لكل جزء من المطعم",
       areas: [
         {
-          title: "صالات الطعام",
-          body: "كراسي طعام بذراعين ومن دون ذراعين مع طاولات دائرية ومستطيلة وطاولات مقاهٍ.",
+          title: "كراسي المقاهي",
+          body: "كراسي طعام بذراعين ومن دون ذراعين وكراسي قابلة للتكديس، يتوفر كثير منها بعدة أقمشة تنجيد وجلود.",
         },
-        { title: "البارات والكاونترات", body: "كراسي بار وطاولات بار." },
+        {
+          title: "طاولات المطاعم",
+          body: "طاولات طعام دائرية وبيضاوية ومستطيلة ومربعة، وطاولات مقاهٍ وبار، وقواعد طاولات منفصلة.",
+        },
+        {
+          title: "كراسي البار ومقاعد المقاهي",
+          body: "كراسي بار بظهر منخفض وعالٍ ومقاعد بار للكاونترات، مع مقاعد منخفضة للجلسات المنخفضة.",
+        },
         {
           title: "صالات الاستراحة ومناطق الانتظار",
           body: "مقاعد طويلة وكنب وكراسي استرخاء ومقاعد منخفضة.",
         },
-        { title: "التراسات", body: "كراسي طعام خارجية ومقاعد عالية وطاولات ومظلات." },
+        {
+          title: "أثاث المقاهي الخارجي",
+          body: "كراسي طعام وكراسي بار خارجية، وطاولات مقاهٍ وطعام، وقواعد طاولات ومظلات للتراسات.",
+        },
         {
           title: "مستلزمات الطاولة",
           body: "إكسسوارات المطاعم والبارات وأدوات التقديم والمشروبات.",
@@ -660,6 +690,11 @@ export const sectors: Sector[] = [
         label: "A guide to upholstery fabric, drapery and leather types",
         href: "/insights/upholstery-fabric-and-leather-types/",
         ar: { label: "دليل أنواع أقمشة التنجيد والستائر والجلود" },
+      },
+      {
+        label: "What FF&E means and how it is procured",
+        href: "/insights/what-is-ffe/",
+        ar: { label: "ما هو FF&E؟ المعنى وخطوات التوريد" },
       },
     ],
     faq: [

@@ -22,6 +22,11 @@ const prose = [
   "[&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:ps-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:ps-6",
   "[&_li]:body-3 [&_li]:text-muted [&_li]:marker:text-brand-primary",
   "[&_dl]:mt-4 [&_dt]:mt-5 [&_dt]:title-2 [&_dt]:text-foreground [&_dd]:mt-1 [&_dd]:body-3 [&_dd]:text-muted",
+  "[&_table]:w-full [&_table]:min-w-[40rem] [&_table]:border-collapse",
+  "[&_caption]:px-4 [&_caption]:py-3 [&_caption]:text-start [&_caption]:caption-2 [&_caption]:text-muted",
+  "[&_th]:px-4 [&_th]:py-3 [&_th]:text-start [&_th]:align-top [&_th]:title-4 [&_th]:text-foreground",
+  "[&_thead_th]:bg-brand-background [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td]:body-6 [&_td]:text-muted",
+  "[&_tr]:border-t [&_tr]:border-border",
   "[&_strong]:font-medium [&_strong]:text-foreground",
   "[&_a]:text-brand-primary [&_a]:underline [&_a]:underline-offset-4",
 ].join(" ");

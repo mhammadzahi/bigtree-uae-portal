@@ -244,7 +244,7 @@ function sectorPage(entry: Sector, locale: Locale): string {
     `${sector.intro} ${t.serves(serviceCountriesText(locale))}`,
     ctaLinks(locale),
     `## ${sector.areasHeading}`,
-    bulletList(sector.areas.map((area) => `**${area.title}**: ${area.body}`)),
+    ...sector.areas.map((area) => `### ${area.title}\n\n${area.body}`),
     rangesMarkdown(
       t.rangesHeading(sector.label),
       t.rangesIntro,

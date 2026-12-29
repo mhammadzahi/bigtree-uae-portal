@@ -40,7 +40,7 @@ export function demoteHeadings(markdown: string, levels: number): string {
 
 // React elements to Markdown, for content written as JSX (the Insights article
 // bodies). Handles the plain HTML the bodies use: paragraphs, headings, lists,
-// definition lists, emphasis and links. Server components are called to get
+// definition lists, tables, emphasis and links. Server components are called to get
 // their output; next/link (a client component) is read from its props.
 
 type Props = { children?: ReactNode; href?: unknown };
@@ -102,6 +102,31 @@ function definitionList(node: ReactNode): string {
   return items.join("\n");
 }
 
+/** A table as a GFM table, its caption first; the first row is the header row. */
+function table(node: ReactNode): string {
+  let caption = "";
+  const rows: string[][] = [];
+  const walk = (children: ReactNode) => {
+    for (const part of expand(children)) {
+      if (typeof part === "string") continue;
+      if (part.type === "caption") caption = inline(part.props.children).trim();
+      else if (part.type === "tr") {
+        rows.push(
+          expand(part.props.children)
+            .filter((cell): cell is Element => typeof cell !== "string")
+            .map((cell) => inline(cell.props.children).trim().replace(/\|/g, "\\|")),
+        );
+      } else walk(part.props.children);
+    }
+  };
+  walk(node);
+  if (!rows.length) return caption;
+  const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
+  const [header, ...body] = rows;
+  const lines = [line(header), line(header.map(() => "---")), ...body.map(line)];
+  return blocks(caption, lines.join("\n"));
+}
+
 /** Converts JSX content to Markdown blocks. */
 export function jsxToMarkdown(node: ReactNode): string {
   const out: string[] = [];
@@ -136,6 +161,9 @@ export function jsxToMarkdown(node: ReactNode): string {
         break;
       case "p":
         out.push(inline(children).trim());
+        break;
+      case "table":
+        out.push(table(children));
         break;
       default:
         out.push(jsxToMarkdown(children));

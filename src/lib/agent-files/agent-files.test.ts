@@ -236,6 +236,23 @@ describe("jsxToMarkdown", () => {
       ].join("\n\n"),
     );
   });
+
+  it("converts a table to a GFM table after its caption", () => {
+    const tree = h(
+      "div",
+      { role: "region" },
+      h(
+        "table",
+        null,
+        h("caption", null, "General guidance"),
+        h("thead", null, h("tr", null, h("th", null, "Material"), h("th", null, "Use"))),
+        h("tbody", null, h("tr", null, h("th", null, "Fabric"), h("td", null, "Seats | sofas"))),
+      ),
+    );
+    expect(jsxToMarkdown(tree)).toBe(
+      "General guidance\n\n| Material | Use |\n| --- | --- |\n| Fabric | Seats \\| sofas |",
+    );
+  });
 });
 
 describe("prefersMarkdown", () => {

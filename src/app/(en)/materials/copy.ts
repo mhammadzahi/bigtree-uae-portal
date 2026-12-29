@@ -60,7 +60,7 @@ const en = {
     {
       question: "Does BigTree supply outdoor lighting?",
       answer:
-        "Yes. The lighting catalogue includes bollard, flood, wall, in ground, step and path and rechargeable lights for outdoor areas, alongside architectural planters with integrated lighting.",
+        "Yes. The lighting catalogue includes bollard, flood, wall, in ground, step and path and rechargeable lights for outdoor areas, alongside architectural planters, many with integrated lighting.",
     },
     {
       question: "Are material prices published?",
@@ -130,7 +130,7 @@ const ar: typeof en = {
     {
       question: "هل توفر BigTree إضاءة خارجية؟",
       answer:
-        "نعم. يشمل كتالوج الإضاءة أعمدة إنارة وكشافات وإضاءة جدارية ومدفونة في الأرض وإضاءة للدرج والممرات وإضاءة قابلة لإعادة الشحن للمساحات الخارجية، إلى جانب أحواض نباتات معمارية بإضاءة مدمجة.",
+        "نعم. يشمل كتالوج الإضاءة أعمدة إنارة وكشافات وإضاءة جدارية ومدفونة في الأرض وإضاءة للدرج والممرات وإضاءة قابلة لإعادة الشحن للمساحات الخارجية، إلى جانب أحواض نباتات معمارية، كثير منها بإضاءة مدمجة.",
     },
     {
       question: "هل أسعار الخامات منشورة؟",

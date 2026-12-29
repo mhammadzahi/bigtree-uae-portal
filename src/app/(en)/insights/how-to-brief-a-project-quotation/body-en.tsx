@@ -43,7 +43,8 @@ export function Body() {
         </li>
         <li>
           <strong>Product categories:</strong> for example seating, tables, drapery, upholstery
-          fabrics, leathers, lighting or rugs.
+          fabrics, leathers, lighting or rugs. If you already have an{" "}
+          <Link href="/insights/what-is-ffe/">FF&amp;E schedule</Link>, share it as it is.
         </li>
         <li>
           <strong>Product references,</strong> if you have them: product names or colour codes from

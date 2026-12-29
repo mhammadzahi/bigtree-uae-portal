@@ -125,7 +125,12 @@ export function Body() {
             Architectural planters
           </CatalogueLink>
         </dt>
-        <dd>Planters with integrated lighting, combining greenery and light in one piece.</dd>
+        <dd>
+          Planters in corten steel or powder-coated aluminium. Many models combine greenery and
+          light in one piece, with a band of light along the top edge or around the middle; some
+          have no light. Materials, light position, shapes and heights vary by model, so check each
+          product page.
+        </dd>
       </dl>
 
       <h2>What to gather before you ask for a quotation</h2>

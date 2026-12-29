@@ -99,17 +99,17 @@ export function SectorPage({
           <h2 id="areas-heading" className="heading-4 text-foreground lg:col-span-4 lg:heading-3">
             {sector.areasHeading}
           </h2>
-          <dl className="divide-y divide-border border-y border-border lg:col-span-8">
+          <div className="divide-y divide-border border-y border-border lg:col-span-8">
             {sector.areas.map((area) => (
               <div
                 key={area.title}
                 className="grid gap-2 py-5 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6"
               >
-                <dt className="title-1 text-foreground">{area.title}</dt>
-                <dd className="body-3 text-muted">{area.body}</dd>
+                <h3 className="title-1 text-foreground">{area.title}</h3>
+                <p className="body-3 text-muted">{area.body}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
