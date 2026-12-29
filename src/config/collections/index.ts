@@ -8,6 +8,7 @@ import { dkSelection } from "./dk-selection";
 import { bntSelection } from "./bnt-selection";
 import { stlzSelection } from "./stlz-selection";
 import { ldpSelection } from "./ldp-selection";
+import { kanSelection } from "./kan-selection";
 
 /** A link with its Arabic label. Hrefs are catalogue URLs or English site paths. */
 type Link = { label: string; href: string; ar: { label: string } };
@@ -64,12 +65,14 @@ export type Collection = Omit<PageEntry, "ar"> & {
 export const collections: Collection[] = [
   // Ordered the way a project is specified: furniture first, then the
   // upholstery fabrics and leathers that cover it, then curtains, rugs, wall
-  // finishes and bathroom fixtures.
+  // finishes (textile wallcoverings, then concrete panels) and bathroom
+  // fixtures.
   ddSelection,
   dkSelection,
   stlzSelection,
   azSelection,
   ldpSelection,
+  kanSelection,
   bntSelection,
   apSelection,
 ];

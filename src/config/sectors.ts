@@ -190,6 +190,11 @@ export const sectors: Sector[] = [
         ar: { label: "LDP Selection: سجاد خارجي وداخلي" },
       },
       {
+        label: "KAN Selection: fabric wallpaper and wallcoverings",
+        href: "/collections/kan-selection/",
+        ar: { label: "KAN Selection: ورق جدران قماشي وأغطية جدران" },
+      },
+      {
         label: "A guide to upholstery fabric, drapery and leather types",
         href: "/insights/upholstery-fabric-and-leather-types/",
         ar: { label: "دليل أنواع أقمشة التنجيد والستائر والجلود" },

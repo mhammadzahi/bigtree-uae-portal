@@ -79,6 +79,11 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Lounge with dark leather sofas on a teal cherry blossom rug, from the LDP Selection",
     ar: { alt: "صالة بكنبات جلدية داكنة على سجادة بلون أزرق مخضر بأزهار الكرز، من LDP Selection" },
   },
+  "/collections/kan-selection/": {
+    file: "/images/og/kan-selection.jpg",
+    alt: "Sofa against an olive fabric wallcovering with white cranes and lotus flowers, from the KAN Selection",
+    ar: { alt: "كنبة أمام غطاء جدران قماشي زيتوني بطيور كركي بيضاء وزهور لوتس، من KAN Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",
