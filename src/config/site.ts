@@ -157,12 +157,12 @@ export const sectorLinks = [
     },
   },
   {
-    label: "Restaurant seating",
+    label: "Restaurant furniture",
     href: "/commercial-furniture/restaurant-seating-uae/",
     summary:
       "Dining chairs, bar stools, benches and tables for restaurants, cafés and F&B outlets.",
     ar: {
-      label: "مقاعد المطاعم",
+      label: "أثاث المطاعم",
       summary:
         "كراسي الطعام وكراسي البار والمقاعد الطويلة والطاولات للمطاعم والمقاهي ومنافذ الأغذية والمشروبات.",
     },

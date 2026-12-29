@@ -47,11 +47,11 @@ export const pages = {
   },
   materials: {
     path: "/materials/",
-    title: "Fabrics, Leathers & Lighting in the UAE & GCC",
+    title: "Upholstery Fabric, Leather & Lighting in Dubai",
     description:
-      "Upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs and objects for hotel, restaurant and office projects in the UAE and GCC.",
+      "Upholstery fabric, curtain fabric, leather, trimmings, wallcoverings, lighting and rugs for hotel, restaurant and office projects in Dubai, the UAE and GCC.",
     ar: {
-      title: "الأقمشة والجلود والإضاءة في الإمارات والخليج",
+      title: "أقمشة التنجيد والجلود والإضاءة في دبي",
       description:
         "أقمشة تنجيد وستائر وجلود وإكسسوارات تنجيد وأغطية جدران وإضاءة وسجاد وقطع ديكور لمشاريع الفنادق والمطاعم والمكاتب في الإمارات والخليج.",
     },

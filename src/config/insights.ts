@@ -23,6 +23,25 @@ export const insightsPath = "/insights/";
  */
 export const articles: Article[] = [
   {
+    path: "/insights/what-is-ffe/",
+    title: "What Is FF&E? Meaning and Procurement Guide",
+    headline: "What is FF&E? Furniture, fixtures and equipment explained",
+    description:
+      "FF&E means furniture, fixtures and equipment: what it includes in hotels, restaurants and offices, how it differs from OS&E, and how FF&E procurement works.",
+    summary:
+      "What FF&E stands for, what an FF&E schedule covers, how it differs from OS&E and fit out, and the steps of FF&E procurement.",
+    published: "2026-12-29",
+    image: "ffe",
+    ar: {
+      title: "ما هو FF&E؟ دليل المعنى والتوريد",
+      headline: "ما هو FF&E؟ شرح الأثاث والتجهيزات والمعدات",
+      description:
+        "يعني FF&E الأثاث والتجهيزات والمعدات: ما يشمله في الفنادق والمطاعم والمكاتب، وكيف يختلف عن OS&E، وكيف يتم توريد منتجات FF&E.",
+      summary:
+        "معنى اختصار FF&E، وما يشمله جدول FF&E، وكيف يختلف عن OS&E وأعمال التجهيز الداخلي، وخطوات توريد منتجات FF&E.",
+    },
+  },
+  {
     path: "/insights/how-to-brief-a-project-quotation/",
     title: "How to Brief a Furniture Quotation",
     headline: "How to brief a furniture and materials quotation",

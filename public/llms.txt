@@ -9,7 +9,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [Homepage](https://bigtree.ae/): product ranges, project types, how project enquiries work and frequently asked questions
 - [Commercial furniture](https://bigtree.ae/commercial-furniture/): furniture ranges for hotel, restaurant and office projects (sofas, chairs and stools, tables, outdoor furniture, storage, bedrooms, desks, games tables and bathroom fixtures), with links to the full BigTree catalogue
 - [Hotel furniture](https://bigtree.ae/commercial-furniture/hotel-furniture-uae/): beds and headboards, lobby sofas, lounge and accent chairs, coffee and side tables, drapery fabrics and bathroom fixtures for hotels and serviced apartments, by area (guest rooms, lobbies, all day dining, pool decks, bathrooms)
-- [Restaurant seating](https://bigtree.ae/commercial-furniture/restaurant-seating-uae/): dining chairs, bar stools, benches, dining and café tables, outdoor furniture and restaurant and bar accessories for restaurants, cafés and bars
+- [Restaurant furniture](https://bigtree.ae/commercial-furniture/restaurant-seating-uae/): dining chairs, bar stools, benches, dining and café tables, outdoor furniture and restaurant and bar accessories for restaurants, cafés and bars
 - [Office furniture](https://bigtree.ae/commercial-furniture/office-furniture-uae/): work and executive desks, reception sofas, lounge and swivel chairs, coffee and side tables, storage and games tables for offices and fit outs
 - [Materials](https://bigtree.ae/materials/): upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs, decorative objects and hospitality accessories, with links to the full BigTree catalogue
 - [Collections](https://bigtree.ae/collections/): collections from the BigTree catalogue, each with key facts, sample products and a link to every product
@@ -31,20 +31,21 @@ Every page is also published in Arabic under https://bigtree.ae/ar/, with the sa
 
 - [أثاث تجاري ومنتجات داخلية في الإمارات](https://bigtree.ae/ar/): Arabic homepage
 - [الأثاث التجاري في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/): Arabic version of Commercial furniture
-- [مورد أثاث الفنادق في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/hotel-furniture-uae/): Arabic version of Hotel furniture
-- [مقاعد المطاعم والمقاهي في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/restaurant-seating-uae/): Arabic version of Restaurant seating
-- [أثاث المكاتب في الإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/office-furniture-uae/): Arabic version of Office furniture
-- [الأقمشة والجلود والإضاءة في الإمارات والخليج](https://bigtree.ae/ar/materials/): Arabic version of Materials
+- [مورد أثاث الفنادق في دبي والإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/hotel-furniture-uae/): Arabic version of Hotel furniture
+- [أثاث المطاعم والمقاهي في دبي والإمارات](https://bigtree.ae/ar/commercial-furniture/restaurant-seating-uae/): Arabic version of Restaurant furniture
+- [أثاث المكاتب في دبي والإمارات والخليج](https://bigtree.ae/ar/commercial-furniture/office-furniture-uae/): Arabic version of Office furniture
+- [أقمشة التنجيد والجلود والإضاءة في دبي](https://bigtree.ae/ar/materials/): Arabic version of Materials
 - [مجموعات من كتالوج BigTree](https://bigtree.ae/ar/collections/): Arabic version of Collections
 - [DD Selection: كنب وكراسٍ وأسرّة وديكور](https://bigtree.ae/ar/collections/dd-selection/): Arabic version of DD Selection
 - [DK Selection: أقمشة تنجيد وستائر](https://bigtree.ae/ar/collections/dk-selection/): Arabic version of DK Selection
 - [STLZ Selection: جلود للتنجيد](https://bigtree.ae/ar/collections/stlz-selection/): Arabic version of STLZ Selection
 - [AZ Selection: أقمشة ستائر مقاومة للهب](https://bigtree.ae/ar/collections/az-selection/): Arabic version of AZ Selection
-- [LDP Selection: سجاد للأماكن الداخلية والخارجية](https://bigtree.ae/ar/collections/ldp-selection/): Arabic version of LDP Selection
-- [BNT Selection: بلاط جدران وديكور من الخرسانة](https://bigtree.ae/ar/collections/bnt-selection/): Arabic version of BNT Selection
+- [LDP Selection: سجاد خارجي وداخلي](https://bigtree.ae/ar/collections/ldp-selection/): Arabic version of LDP Selection
+- [BNT Selection: ألواح جدران 3D وديكور خرساني](https://bigtree.ae/ar/collections/bnt-selection/): Arabic version of BNT Selection
 - [AP Selection: تجهيزات حمّامات من Corian](https://bigtree.ae/ar/collections/ap-selection/): Arabic version of AP Selection
 - [ملفات CAD و3D بصيغ DWG وSketchUp وRevit](https://bigtree.ae/ar/resources/cad-3d-models/): Arabic version of CAD and 3D files
 - [مقالات وأدلة للتصميم الداخلي التجاري](https://bigtree.ae/ar/insights/): Arabic version of Insights
+- [ما هو FF&E؟ دليل المعنى والتوريد](https://bigtree.ae/ar/insights/what-is-ffe/): Arabic version of the FF&E guide
 - [كيف تُعدّ طلب عرض سعر للأثاث](https://bigtree.ae/ar/insights/how-to-brief-a-project-quotation/): Arabic version of the quotation brief guide
 - [دليل أنواع أقمشة التنجيد والجلود](https://bigtree.ae/ar/insights/upholstery-fabric-and-leather-types/): Arabic version of the upholstery fabric and leather guide
 - [الأثاث والإضاءة الخارجية للفنادق](https://bigtree.ae/ar/insights/outdoor-furniture-and-lighting/): Arabic version of the outdoor furniture and lighting guide
@@ -95,6 +96,7 @@ Collections from the BigTree catalogue with a page on this site. Each page shows
 
 ## Insights guides
 
+- [What is FF&E? Furniture, fixtures and equipment explained](https://bigtree.ae/insights/what-is-ffe/): what FF&E stands for, what an FF&E schedule covers in hotels, restaurants and offices, how it differs from OS&E and fit out, and the steps of FF&E procurement
 - [How to brief a furniture and materials quotation](https://bigtree.ae/insights/how-to-brief-a-project-quotation/): what to include in a quotation request (project type, product categories and references, quantities, location, requirements and delivery date), how to send it and what happens next
 - [A guide to upholstery fabric, drapery and leather types](https://bigtree.ae/insights/upholstery-fabric-and-leather-types/): plain definitions of velvet, bouclé, chenille, jacquard, mélange and other weaves, blackout and dimout drapery, voiles, and aniline, semi aniline, pigmented and embossed leathers
 - [Planning outdoor furniture and lighting for hospitality projects](https://bigtree.ae/insights/outdoor-furniture-and-lighting/): outdoor seating, tables, parasols and fabrics, bollard, flood, wall, in ground, step and rechargeable lights, and what to gather for terraces, pool decks and gardens

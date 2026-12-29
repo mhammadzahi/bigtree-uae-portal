@@ -11,7 +11,7 @@ type Facts = { area: string; catalogueUrl: string };
 const en = {
   breadcrumb: "Materials",
   eyebrow: "Materials",
-  headline: "Fabrics, leathers, lighting and interior materials",
+  headline: "Upholstery fabrics, leathers, lighting and interior materials",
   /** The intro sentence around the link to the BigTree Group website. */
   introBefore:
     "Upholstery and drapery fabrics, leathers, trimmings, wallcoverings, lighting, rugs and decorative objects from the",
@@ -83,7 +83,7 @@ const en = {
 const ar: typeof en = {
   breadcrumb: "الخامات",
   eyebrow: "الخامات",
-  headline: "الأقمشة والجلود والإضاءة وخامات التصميم الداخلي",
+  headline: "أقمشة التنجيد والجلود والإضاءة وخامات التصميم الداخلي",
   introBefore:
     "أقمشة التنجيد والستائر والجلود وإكسسوارات التنجيد وأغطية الجدران والإضاءة والسجاد وقطع الديكور من كتالوج",
   introLink: "BigTree Group",

@@ -89,6 +89,11 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Fanned upholstery fabric swatches from the BigTree catalogue",
     ar: { alt: "عينات أقمشة تنجيد مفرودة من كتالوج BigTree" },
   },
+  "/insights/what-is-ffe/": {
+    file: "/images/og/what-is-ffe.jpg",
+    alt: "Lounge with a cream modular sofa and a round wooden coffee table, from the BigTree catalogue",
+    ar: { alt: "صالة بكنبة معيارية كريمية وطاولة قهوة خشبية دائرية، من كتالوج BigTree" },
+  },
   "/insights/how-to-brief-a-project-quotation/": {
     file: "/images/og/how-to-brief-a-project-quotation.jpg",
     alt: "Modular sofa with ribbed cushions in yellow, green and grey, from the BigTree furniture collection",

@@ -1,0 +1,50 @@
+keyword,volume_ae,kd,intent_code,target_page,source
+hotel furniture dubai,30,0,,/commercial-furniture/hotel-furniture-uae/,phrase_these
+hotel furniture uae,30,0,,/commercial-furniture/hotel-furniture-uae/,phrase_these
+hotel furniture suppliers in dubai,30,0,,/commercial-furniture/hotel-furniture-uae/,phrase_these
+hotel furniture suppliers in uae,30,12,0,/commercial-furniture/hotel-furniture-uae/,phrase_related
+hotel furniture supplier,20,0,,/commercial-furniture/hotel-furniture-uae/,phrase_these
+hotel furniture manufacturers,50,5,0,/commercial-furniture/hotel-furniture-uae/ (BigTree is a supplier; do not claim manufacturing),phrase_related
+furniture hotel,50,8,3,/commercial-furniture/hotel-furniture-uae/,phrase_related
+hotel furniture for sale dubai,30,12,0,/commercial-furniture/hotel-furniture-uae/,phrase_related
+restaurant furniture dubai,110,5,0,/commercial-furniture/restaurant-seating-uae/,phrase_these
+restaurant furniture,110,9,0,/commercial-furniture/restaurant-seating-uae/,phrase_these
+restaurant tables,140,12,0,/commercial-furniture/restaurant-seating-uae/,phrase_related
+cafe tables,140,15,1,/commercial-furniture/restaurant-seating-uae/,phrase_these
+restaurant chairs,110,19,3,/commercial-furniture/restaurant-seating-uae/,phrase_these
+cafe chairs,90,11,1,/commercial-furniture/restaurant-seating-uae/,phrase_these
+banquette seating,170,17,1,/commercial-furniture/restaurant-seating-uae/,phrase_these
+bar stools dubai,590,12,0,/commercial-furniture/restaurant-seating-uae/ (SERP mostly retail),phrase_these
+office furniture dubai,3600,52,3,/commercial-furniture/office-furniture-uae/,phrase_these
+office furniture uae,210,52,0,/commercial-furniture/office-furniture-uae/,phrase_these
+office chairs dubai,1000,30,0,/commercial-furniture/office-furniture-uae/,phrase_these
+office desks dubai,260,14,,/commercial-furniture/office-furniture-uae/,phrase_these
+upholstery fabric,260,13,1,/materials/,phrase_these
+upholstery fabric dubai,70,8,0,/materials/,phrase_these
+curtain fabric dubai,30,28,0,/materials/,phrase_these
+leather for furniture,30,13,0,/insights/upholstery-fabric-and-leather-types/,phrase_these
+fabric and leather,50,17,1,/insights/upholstery-fabric-and-leather-types/ (ranks 19),resource_organic
+jacquard fabric,480,12,1,/insights/upholstery-fabric-and-leather-types/,phrase_these
+velvet fabric,390,16,1,/insights/upholstery-fabric-and-leather-types/,phrase_these
+boucle fabric,320,13,1,/insights/upholstery-fabric-and-leather-types/,phrase_these
+nubuck leather,260,19,1,/insights/upholstery-fabric-and-leather-types/,phrase_these
+chenille fabric,170,16,1,/insights/upholstery-fabric-and-leather-types/,phrase_these
+ff&e,590,9,1,/insights/what-is-ffe/,phrase_these
+ff&e meaning,480,25,1,/insights/what-is-ffe/,phrase_these
+ffe,140,26,1,/insights/what-is-ffe/,phrase_these
+what is ff&e procurement,20,0,,/insights/what-is-ffe/,phrase_questions
+outdoor rugs,720,9,0,/collections/ldp-selection/,phrase_these
+outdoor rugs dubai,90,9,0,/collections/ldp-selection/,phrase_these
+rugs dubai,880,35,0,/collections/ldp-selection/,phrase_these
+3d wall panels,210,11,1,/collections/bnt-selection/,phrase_these
+3d wall panels dubai,20,0,,/collections/bnt-selection/,phrase_these
+blackout curtains dubai,1900,26,0,/collections/az-selection/ (SERP likely curtain installers),phrase_these
+outdoor fabric,50,9,1,/collections/az-selection/,phrase_these
+solid surface,210,15,1,/collections/ap-selection/,phrase_these
+corian,590,43,2,/collections/ap-selection/ (brand navigational),phrase_these
+boxspring bed,30,16,1,/collections/dd-selection/,phrase_these
+outdoor furniture dubai,2900,12,0,/insights/outdoor-furniture-and-lighting/ (SERP is home retail: IKEA; HomeCentre),phrase_these
+furniture suppliers in dubai,170,52,1,/,phrase_these
+furniture company dubai,260,23,0,/,phrase_these
+commercial furniture,30,47,1,/commercial-furniture/,phrase_these
+contract furniture,30,16,0,/commercial-furniture/,phrase_these

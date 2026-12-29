@@ -22,13 +22,13 @@ export const ldpSelection: Collection = {
   key: "ldp-selection",
   name: "LDP Selection",
   path: "/collections/ldp-selection/",
-  title: "LDP Selection: Indoor and Outdoor Area Rugs",
+  title: "LDP Selection: Outdoor and Indoor Rugs",
   description:
     "Sample jacquard flatweave rugs from the LDP Selection, from vintage medallions to modern graphics, listed for indoor and outdoor use, for UAE and GCC projects.",
   summary:
     "Jacquard flatweave area rugs in rectangular, runner and round formats, from distressed vintage and traditional designs to graphic, nature and city designs, listed for indoor and outdoor use.",
   categories: "Area rugs",
-  headline: "LDP Selection: indoor and outdoor area rugs",
+  headline: "LDP Selection: outdoor and indoor rugs",
   intro:
     "Jacquard flatweave area rugs in rectangular, runner and round formats from the BigTree catalogue, from distressed vintage and traditional designs to graphic, nature and city designs, listed for indoor and outdoor use in hotel, office and residential projects.",
   heroAlt: "Lounge with a brick wall, dark leather sofas and a teal rug with white cherry blossoms",
@@ -197,9 +197,9 @@ export const ldpSelection: Collection = {
       ar: { label: "أثاث الفنادق" },
     },
     {
-      label: "Restaurant seating",
+      label: "Restaurant furniture",
       href: "/commercial-furniture/restaurant-seating-uae/",
-      ar: { label: "مقاعد المطاعم" },
+      ar: { label: "أثاث المطاعم" },
     },
     {
       label: "Office furniture",
@@ -240,13 +240,13 @@ export const ldpSelection: Collection = {
     },
   ],
   ar: {
-    title: "LDP Selection: سجاد للأماكن الداخلية والخارجية",
+    title: "LDP Selection: سجاد خارجي وداخلي",
     description:
       "نماذج من سجاد الجاكار المسطّح ضمن LDP Selection، من الميداليات العتيقة إلى التصاميم الجرافيكية، مُدرج للاستخدام الداخلي والخارجي، لمشاريع الإمارات والخليج.",
     summary:
       "سجاد جاكار مسطّح بأشكال مستطيلة وممرات ودائرية، من التصاميم العتيقة الباهتة والتقليدية إلى التصاميم الجرافيكية والمستوحاة من الطبيعة والمدن، مُدرج للاستخدام الداخلي والخارجي.",
     categories: "السجاد",
-    headline: "LDP Selection: سجاد للأماكن الداخلية والخارجية",
+    headline: "LDP Selection: سجاد خارجي وداخلي",
     intro:
       "سجاد جاكار مسطّح بأشكال مستطيلة وممرات ودائرية من كتالوج BigTree، من التصاميم العتيقة الباهتة والتقليدية إلى التصاميم الجرافيكية والمستوحاة من الطبيعة والمدن، مُدرج للاستخدام الداخلي والخارجي في مشاريع الفنادق والمكاتب والمنازل.",
     heroAlt: "صالة بجدار من الطوب وكنبات جلدية داكنة وسجادة بلون أزرق مخضر بأزهار كرز بيضاء",

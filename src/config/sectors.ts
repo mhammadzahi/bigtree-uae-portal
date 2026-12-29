@@ -50,10 +50,10 @@ export const sectors: Sector[] = [
     key: "hotel",
     label: linkFor(0).label,
     path: linkFor(0).href,
-    title: "Hotel Furniture Supplier in the UAE & GCC",
+    title: "Hotel Furniture Supplier in Dubai, UAE & GCC",
     description:
-      "Beds, lobby sofas, lounge chairs, tables, drapery and bathroom fixtures for hotels and serviced apartments in the UAE and GCC. Request a quotation.",
-    headline: "Hotel furniture for UAE and GCC projects",
+      "Hotel furniture supplier for Dubai, the UAE and GCC: beds, lobby sofas, lounge chairs, tables, drapery and bathroom fixtures for hotels. Request a quotation.",
+    headline: "Hotel furniture supplier for Dubai, UAE and GCC projects",
     intro:
       "Furniture, fabrics and fixtures for guest rooms, lobbies, all day dining and public areas in hotels and serviced apartments, from the BigTree catalogue.",
     heroAlt: "Blue upholstered sofa with pink and blue cushions in a dark panelled interior",
@@ -185,9 +185,9 @@ export const sectors: Sector[] = [
         ar: { label: "AZ Selection: أقمشة ستائر مقاومة للهب" },
       },
       {
-        label: "LDP Selection: indoor and outdoor area rugs",
+        label: "LDP Selection: outdoor and indoor rugs",
         href: "/collections/ldp-selection/",
-        ar: { label: "LDP Selection: سجاد للأماكن الداخلية والخارجية" },
+        ar: { label: "LDP Selection: سجاد خارجي وداخلي" },
       },
       {
         label: "A guide to upholstery fabric, drapery and leather types",
@@ -227,10 +227,10 @@ export const sectors: Sector[] = [
     ],
     ar: {
       label: linkFor(0).ar.label,
-      title: "مورد أثاث الفنادق في الإمارات والخليج",
+      title: "مورد أثاث الفنادق في دبي والإمارات والخليج",
       description:
         "أسرّة وكنب للردهات وكراسي استرخاء وطاولات وأقمشة ستائر وتجهيزات حمّامات للفنادق والشقق الفندقية في الإمارات والخليج. اطلب عرض سعر.",
-      headline: "أثاث الفنادق لمشاريع الإمارات ودول الخليج",
+      headline: "مورد أثاث الفنادق لمشاريع دبي والإمارات ودول الخليج",
       intro:
         "أثاث وأقمشة وتجهيزات لغرف النزلاء والردهات والمطاعم والمساحات العامة في الفنادق والشقق الفندقية، من كتالوج BigTree.",
       heroAlt: "كنبة منجدة زرقاء بوسائد وردية وزرقاء في مساحة داخلية بألواح خشبية داكنة",
@@ -287,12 +287,12 @@ export const sectors: Sector[] = [
     key: "restaurant",
     label: linkFor(1).label,
     path: linkFor(1).href,
-    title: "Restaurant & Café Seating in the UAE & GCC",
+    title: "Restaurant & Café Furniture in Dubai & UAE",
     description:
-      "Dining chairs, bar stools, benches, café and dining tables for restaurants, cafés and bars in the UAE and GCC. Browse the ranges and request a quotation.",
-    headline: "Restaurant and café seating for UAE and GCC projects",
+      "Restaurant furniture for Dubai, the UAE and GCC: dining chairs, bar stools, benches, restaurant and café tables for restaurants, cafés and bars. Get a quote.",
+    headline: "Restaurant and café furniture for UAE and GCC projects",
     intro:
-      "Dining chairs, bar stools, benches and tables for restaurants, cafés, bars and F&B outlets, from the BigTree catalogue.",
+      "Restaurant furniture from the BigTree catalogue: dining chairs, bar stools, benches and tables for restaurants, cafés, bars and F&B outlets.",
     heroAlt:
       "Upholstered dining armchair, round café table with a dark top and a rust bouclé bar stool",
     areasHeading: "Seating for every part of a restaurant",
@@ -413,9 +413,9 @@ export const sectors: Sector[] = [
         ar: { label: "DD Selection: كنب وكراسٍ وأسرّة وديكور" },
       },
       {
-        label: "BNT Selection: concrete wall tiles and decor",
+        label: "BNT Selection: 3D concrete wall panels and decor",
         href: "/collections/bnt-selection/",
-        ar: { label: "BNT Selection: بلاط جدران وديكور من الخرسانة" },
+        ar: { label: "BNT Selection: ألواح جدران 3D وديكور خرساني" },
       },
       {
         label: "How to brief a furniture and materials quotation",
@@ -456,10 +456,10 @@ export const sectors: Sector[] = [
     ],
     ar: {
       label: linkFor(1).ar.label,
-      title: "مقاعد المطاعم والمقاهي في الإمارات والخليج",
+      title: "أثاث المطاعم والمقاهي في دبي والإمارات",
       description:
-        "كراسي طعام وكراسي بار ومقاعد طويلة وطاولات مقاهٍ وطعام للمطاعم والمقاهي والبارات في الإمارات والخليج. تصفح التشكيلات واطلب عرض سعر.",
-      headline: "مقاعد المطاعم والمقاهي لمشاريع الإمارات ودول الخليج",
+        "أثاث مطاعم لدبي والإمارات والخليج: كراسي طعام وكراسي بار ومقاعد طويلة وطاولات مطاعم ومقاهٍ للمطاعم والمقاهي والبارات. اطلب عرض سعر.",
+      headline: "أثاث المطاعم والمقاهي لمشاريع الإمارات ودول الخليج",
       intro:
         "كراسي طعام وكراسي بار ومقاعد طويلة وطاولات للمطاعم والمقاهي والبارات ومنافذ الأغذية والمشروبات، من كتالوج BigTree.",
       heroAlt:
@@ -513,10 +513,10 @@ export const sectors: Sector[] = [
     key: "office",
     label: linkFor(2).label,
     path: linkFor(2).href,
-    title: "Office Furniture in the UAE & GCC",
+    title: "Office Furniture in Dubai, UAE & GCC",
     description:
-      "Desks, reception sofas, lounge and swivel chairs, tables, storage and games tables for offices and fit outs in the UAE and GCC. Request a quotation.",
-    headline: "Office furniture for UAE and GCC projects",
+      "Office furniture for Dubai, the UAE and GCC: desks, office and lounge chairs, reception sofas, tables, storage and games tables. Request a quotation.",
+    headline: "Office furniture for Dubai, UAE and GCC projects",
     intro:
       "Desks, reception and breakout seating, tables and storage for offices and corporate fit outs, from the BigTree catalogue.",
     heroAlt: "Desk with a dark top on slim black legs against a concrete wall",
@@ -680,10 +680,10 @@ export const sectors: Sector[] = [
     ],
     ar: {
       label: linkFor(2).ar.label,
-      title: "أثاث المكاتب في الإمارات والخليج",
+      title: "أثاث المكاتب في دبي والإمارات والخليج",
       description:
         "مكاتب وكنب استقبال وكراسي استرخاء ودوّارة وطاولات ووحدات تخزين وطاولات ألعاب للمكاتب وأعمال التجهيز في الإمارات والخليج. اطلب عرض سعر.",
-      headline: "أثاث المكاتب لمشاريع الإمارات ودول الخليج",
+      headline: "أثاث المكاتب لمشاريع دبي والإمارات ودول الخليج",
       intro:
         "مكاتب ومقاعد للاستقبال ومناطق الاستراحة وطاولات ووحدات تخزين للمكاتب وأعمال تجهيز الشركات، من كتالوج BigTree.",
       heroAlt: "مكتب بسطح داكن على أرجل سوداء رفيعة أمام جدار خرساني",

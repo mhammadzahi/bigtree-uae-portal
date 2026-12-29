@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import briefImage from "@/assets/catalogue/modular-sofa-seating.webp";
 import fabricsImage from "@/assets/catalogue/upholstery-fabric-swatches.webp";
 import outdoorImage from "@/assets/catalogue/outdoor-lighting-olive-tree-planter.webp";
+import ffeImage from "@/assets/catalogue/collections/dd-selection/modular-sofa-lounge.webp";
 
 /** Image and alt text (English and Arabic) for each Insights article, keyed by the article's `image`. */
 export const insightImages: Record<
@@ -19,6 +20,11 @@ export const insightImages: Record<
     src: fabricsImage,
     alt: "Fanned upholstery fabric swatches in neutral, red, purple and navy tones",
     ar: { alt: "عينات أقمشة تنجيد مفرودة بدرجات محايدة وبالأحمر والبنفسجي والكحلي" },
+  },
+  ffe: {
+    src: ffeImage,
+    alt: "Lounge with a cream modular sofa, a round wooden coffee table and sheer curtains",
+    ar: { alt: "صالة بكنبة معيارية كريمية وطاولة قهوة خشبية دائرية وستائر شفافة" },
   },
   outdoor: {
     src: outdoorImage,

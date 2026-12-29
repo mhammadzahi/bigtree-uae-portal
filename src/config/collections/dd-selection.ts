@@ -191,9 +191,9 @@ export const ddSelection: Collection = {
       ar: { label: "أثاث الفنادق" },
     },
     {
-      label: "Restaurant seating",
+      label: "Restaurant furniture",
       href: "/commercial-furniture/restaurant-seating-uae/",
-      ar: { label: "مقاعد المطاعم" },
+      ar: { label: "أثاث المطاعم" },
     },
     {
       label: "Commercial furniture",

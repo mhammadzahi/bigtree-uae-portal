@@ -19,13 +19,13 @@ export const bntSelection: Collection = {
   key: "bnt-selection",
   name: "BNT Selection",
   path: "/collections/bnt-selection/",
-  title: "BNT Selection: Concrete Wall Tiles and Decor",
+  title: "BNT Selection: 3D Concrete Wall Panels & Decor",
   description:
     "Sample 3D concrete wall tiles, recycled-content wall panels and concrete decor from the BNT Selection, for hotel, office and home interiors in the UAE and GCC.",
   summary:
     "3D concrete wall tiles, large concrete wall panels, many with recycled or leftover content, and concrete planters, candle holders, tableware and accessories.",
   categories: "Concrete wall tiles, wall panels and decor",
-  headline: "BNT Selection: concrete wall tiles and decor",
+  headline: "BNT Selection: 3D concrete wall panels, tiles and decor",
   intro:
     "3D concrete wall tiles, large concrete wall panels, many with recycled or leftover content, and concrete planters, candle holders, tableware and accessories from the BigTree catalogue, for hotel, office and residential interiors.",
   heroAlt:
@@ -196,9 +196,9 @@ export const bntSelection: Collection = {
       ar: { label: "أثاث الفنادق" },
     },
     {
-      label: "Restaurant seating",
+      label: "Restaurant furniture",
       href: "/commercial-furniture/restaurant-seating-uae/",
-      ar: { label: "مقاعد المطاعم" },
+      ar: { label: "أثاث المطاعم" },
     },
     {
       label: "Office furniture",
@@ -239,13 +239,13 @@ export const bntSelection: Collection = {
     },
   ],
   ar: {
-    title: "BNT Selection: بلاط جدران وديكور من الخرسانة",
+    title: "BNT Selection: ألواح جدران 3D وديكور خرساني",
     description:
       "نماذج من بلاط الجدران الخرساني ثلاثي الأبعاد وألواح الجدران بمحتوى معاد تدويره وديكور خرساني ضمن BNT Selection، للفنادق والمكاتب والمنازل في الإمارات والخليج.",
     summary:
       "بلاط جدران خرساني ثلاثي الأبعاد، وألواح جدران خرسانية كبيرة يحتوي كثير منها على مواد معاد تدويرها أو بقايا مواد، وأصص نباتات وحاملات شموع وأدوات مائدة وإكسسوارات من الخرسانة.",
     categories: "بلاط وألواح جدران وديكور من الخرسانة",
-    headline: "BNT Selection: بلاط جدران وديكور من الخرسانة",
+    headline: "BNT Selection: ألواح جدران 3D وبلاط وديكور خرساني",
     intro:
       "بلاط جدران خرساني ثلاثي الأبعاد، وألواح جدران خرسانية كبيرة يحتوي كثير منها على مواد معاد تدويرها أو بقايا مواد، وأصص نباتات وحاملات شموع وأدوات مائدة وإكسسوارات من الخرسانة من كتالوج BigTree، للمساحات الداخلية في الفنادق والمكاتب والمنازل.",
     heroAlt: "جدار أبيض من بلاط خرساني سداسي الشكل بنقوش بارزة ومخططة، وكرسي أسود يلقي ظله",

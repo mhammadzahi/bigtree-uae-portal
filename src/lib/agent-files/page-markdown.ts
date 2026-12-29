@@ -13,6 +13,8 @@ import * as fabricsEn from "@/app/(en)/insights/upholstery-fabric-and-leather-ty
 import * as fabricsAr from "@/app/(en)/insights/upholstery-fabric-and-leather-types/body-ar";
 import * as outdoorEn from "@/app/(en)/insights/outdoor-furniture-and-lighting/body-en";
 import * as outdoorAr from "@/app/(en)/insights/outdoor-furniture-and-lighting/body-ar";
+import * as ffeEn from "@/app/(en)/insights/what-is-ffe/body-en";
+import * as ffeAr from "@/app/(en)/insights/what-is-ffe/body-ar";
 import type { CatalogueRange } from "@/config/catalogue";
 import { collections, type Collection } from "@/config/collections";
 import { furnitureCatalogueUrl, furnitureRanges } from "@/config/furniture";
@@ -335,6 +337,7 @@ const articleBodies: Record<string, Record<Locale, ArticleBody>> = {
   "/insights/how-to-brief-a-project-quotation/": { en: briefEn, ar: briefAr },
   "/insights/upholstery-fabric-and-leather-types/": { en: fabricsEn, ar: fabricsAr },
   "/insights/outdoor-furniture-and-lighting/": { en: outdoorEn, ar: outdoorAr },
+  "/insights/what-is-ffe/": { en: ffeEn, ar: ffeAr },
 };
 
 function articlePage(entry: Article, locale: Locale): string | undefined {
