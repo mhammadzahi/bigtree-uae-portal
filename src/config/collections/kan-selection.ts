@@ -224,7 +224,7 @@ export const kanSelection: Collection = {
     {
       question: "Where can I see every KAN Selection design?",
       answer:
-        "This page shows a sample. Every KAN Selection wallcovering is in the BigTree catalogue on bigtree-group.com. Products are named by colourway within each design, such as Crane C1v5: note the design and colourway for your enquiry.",
+        "This page shows a sample. Every KAN Selection wallcovering is in the BigTree catalogue on bigtree-group.com. Products are named by colourway within each design, such as Monstera C1v5: note the design and colourway for your enquiry.",
     },
     {
       question: "How do I get a price?",
@@ -316,7 +316,7 @@ export const kanSelection: Collection = {
       {
         question: "أين أجد جميع تصاميم KAN Selection؟",
         answer:
-          "تعرض هذه الصفحة نماذج فقط. وتجد جميع أغطية جدران KAN Selection في كتالوج BigTree على bigtree-group.com. وتُسمّى المنتجات برمز اللون ضمن كل تصميم، مثل Crane C1v5، فدوّن التصميم واللون لإرفاقهما بطلبك.",
+          "تعرض هذه الصفحة نماذج فقط. وتجد جميع أغطية جدران KAN Selection في كتالوج BigTree على bigtree-group.com. وتُسمّى المنتجات برمز اللون ضمن كل تصميم، مثل Monstera C1v5، فدوّن التصميم واللون لإرفاقهما بطلبك.",
       },
       {
         question: "كيف أحصل على السعر؟",

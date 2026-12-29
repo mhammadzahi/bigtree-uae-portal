@@ -190,9 +190,9 @@ export const sectors: Sector[] = [
         ar: { label: "LDP Selection: سجاد خارجي وداخلي" },
       },
       {
-        label: "KAN Selection: fabric wallpaper and wallcoverings",
+        label: "KAN Selection: fabric wallcoverings and wallpaper",
         href: "/collections/kan-selection/",
-        ar: { label: "KAN Selection: ورق جدران قماشي وأغطية جدران" },
+        ar: { label: "KAN Selection: أغطية جدران قماشية وورق جدران" },
       },
       {
         label: "A guide to upholstery fabric, drapery and leather types",
@@ -645,6 +645,11 @@ export const sectors: Sector[] = [
         label: "STLZ Selection: upholstery leathers",
         href: "/collections/stlz-selection/",
         ar: { label: "STLZ Selection: جلود للتنجيد" },
+      },
+      {
+        label: "KAN Selection: fabric wallcoverings and wallpaper",
+        href: "/collections/kan-selection/",
+        ar: { label: "KAN Selection: أغطية جدران قماشية وورق جدران" },
       },
       {
         label: "How to brief a furniture and materials quotation",

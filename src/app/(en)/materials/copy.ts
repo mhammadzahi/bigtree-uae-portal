@@ -24,6 +24,8 @@ const en = {
   rangesIntro:
     "Each range opens in the full BigTree catalogue, where you can browse every material and note its name or colour code for your enquiry.",
   browseAll: "Browse the full catalogue",
+  collectionsHeading: "Material collections on this site",
+  collectionsIntro: "Key facts and sample products from collections in the BigTree catalogue.",
   specHeading: "Specifying materials",
   furnitureHeading: "Fabrics and leathers on BigTree furniture",
   furnitureBody:
@@ -94,6 +96,8 @@ const ar: typeof en = {
   rangesIntro:
     "تفتح كل تشكيلة في كتالوج BigTree الكامل، حيث يمكنك تصفّح جميع الخامات وتدوين اسم كل خامة أو رمز لونها لطلبك.",
   browseAll: "تصفّح الكتالوج الكامل",
+  collectionsHeading: "مجموعات الخامات على هذا الموقع",
+  collectionsIntro: "معلومات أساسية ونماذج منتجات من مجموعات كتالوج BigTree.",
   specHeading: "تحديد مواصفات الخامات",
   furnitureHeading: "الأقمشة والجلود على أثاث BigTree",
   furnitureBody: "تتوفر كثير من قطع الجلوس وغرف النوم في تشكيلة الأثاث بعدة أقمشة تنجيد وجلود.",

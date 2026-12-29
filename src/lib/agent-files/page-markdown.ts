@@ -19,7 +19,7 @@ import type { CatalogueRange } from "@/config/catalogue";
 import { collections, type Collection } from "@/config/collections";
 import { furnitureCatalogueUrl, furnitureRanges } from "@/config/furniture";
 import { articles, type Article } from "@/config/insights";
-import { materialRanges } from "@/config/materials";
+import { materialCollections, materialRanges } from "@/config/materials";
 import { isLive, pages, type PageEntry } from "@/config/pages";
 import { sectors, type Sector } from "@/config/sectors";
 import {
@@ -207,6 +207,13 @@ function materials(locale: Locale): string {
       t.browseAll,
       materialRanges,
       locale,
+    ),
+    `## ${t.collectionsHeading}`,
+    t.collectionsIntro,
+    bulletList(
+      materialCollections
+        .map((l) => localize(l, locale))
+        .map((l) => link(l.label, pageUrl(l.href, locale))),
     ),
     `## ${t.specHeading}`,
     `### ${t.furnitureHeading}`,

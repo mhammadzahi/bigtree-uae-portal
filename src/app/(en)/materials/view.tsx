@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { materialRanges } from "@/config/materials";
+import { materialCollections, materialRanges } from "@/config/materials";
 import { pages } from "@/config/pages";
 import { serviceAreaText, serviceCountriesText, site } from "@/config/site";
 import { localize, localizePath, type Locale } from "@/i18n/config";
@@ -110,6 +110,28 @@ export function MaterialsView({ locale }: { locale: Locale }) {
         images={rangeImages}
         locale={locale}
       />
+
+      {/* Collection pages on this site */}
+      <section aria-labelledby="collections-heading" className={`${section} pt-4 pb-6`}>
+        <div className="rounded-3xl border border-border bg-surface p-6 sm:p-10">
+          <h2 id="collections-heading" className="heading-5 text-foreground">
+            {t.collectionsHeading}
+          </h2>
+          <p className="mt-3 max-w-xl body-3 text-muted">{t.collectionsIntro}</p>
+          <ul className="mt-5 grid gap-x-6 gap-y-3 md:grid-cols-2">
+            {materialCollections
+              .map((link) => localize(link, locale))
+              .map((link) => (
+                <li key={link.href}>
+                  <Link href={localizePath(link.href, locale)} className={textLinkClasses}>
+                    {link.label}
+                    <ArrowRight />
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Specification support */}
       <section aria-labelledby="spec-heading" className={`${section} pt-4 pb-6`}>

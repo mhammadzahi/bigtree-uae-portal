@@ -123,3 +123,40 @@ export const materialRanges: CatalogueRange[] = [
     },
   },
 ];
+
+/**
+ * Material collections with a page on this site, linked from /materials/ with
+ * descriptive labels. Same order as `collections` in src/config/collections/.
+ */
+export const materialCollections: { label: string; href: string; ar: { label: string } }[] = [
+  {
+    label: "DK Selection: upholstery and curtain fabrics",
+    href: "/collections/dk-selection/",
+    ar: { label: "DK Selection: أقمشة تنجيد وستائر" },
+  },
+  {
+    label: "STLZ Selection: upholstery leathers",
+    href: "/collections/stlz-selection/",
+    ar: { label: "STLZ Selection: جلود للتنجيد" },
+  },
+  {
+    label: "AZ Selection: flame retardant curtain fabrics",
+    href: "/collections/az-selection/",
+    ar: { label: "AZ Selection: أقمشة ستائر مقاومة للهب" },
+  },
+  {
+    label: "LDP Selection: outdoor and indoor rugs",
+    href: "/collections/ldp-selection/",
+    ar: { label: "LDP Selection: سجاد خارجي وداخلي" },
+  },
+  {
+    label: "KAN Selection: fabric wallcoverings and wallpaper",
+    href: "/collections/kan-selection/",
+    ar: { label: "KAN Selection: أغطية جدران قماشية وورق جدران" },
+  },
+  {
+    label: "BNT Selection: 3D concrete wall panels and decor",
+    href: "/collections/bnt-selection/",
+    ar: { label: "BNT Selection: ألواح جدران 3D وديكور خرساني" },
+  },
+];
