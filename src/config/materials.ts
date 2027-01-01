@@ -159,4 +159,9 @@ export const materialCollections: { label: string; href: string; ar: { label: st
     href: "/collections/bnt-selection/",
     ar: { label: "BNT Selection: ألواح جدران 3D وديكور خرساني" },
   },
+  {
+    label: "VC Selection: bollard and outdoor wall lights",
+    href: "/collections/vc-selection/",
+    ar: { label: "VC Selection: أعمدة إنارة وإضاءة جدارية خارجية" },
+  },
 ];

@@ -15,6 +15,8 @@ import * as outdoorEn from "@/app/(en)/insights/outdoor-furniture-and-lighting/b
 import * as outdoorAr from "@/app/(en)/insights/outdoor-furniture-and-lighting/body-ar";
 import * as ffeEn from "@/app/(en)/insights/what-is-ffe/body-en";
 import * as ffeAr from "@/app/(en)/insights/what-is-ffe/body-ar";
+import * as materialsEn from "@/app/(en)/insights/outdoor-furniture-materials/body-en";
+import * as materialsAr from "@/app/(en)/insights/outdoor-furniture-materials/body-ar";
 import type { CatalogueRange } from "@/config/catalogue";
 import { collections, type Collection } from "@/config/collections";
 import { furnitureCatalogueUrl, furnitureRanges } from "@/config/furniture";
@@ -300,6 +302,15 @@ function collectionPage(entry: Collection, locale: Locale): string {
     rows(collection.facts),
     `## ${t.typesHeading(collection.name)}`,
     rows(collection.types),
+    collection.projects && blocks(`## ${t.projectsHeading}`, rows(collection.projects)),
+    collection.specify &&
+      blocks(
+        `## ${t.specifyHeading(collection.name)}`,
+        rows(collection.specify.steps),
+        `### ${t.confirmHeading}`,
+        collection.specify.confirmIntro,
+        bulletList(collection.specify.confirm),
+      ),
     rangesMarkdown(
       t.samplesHeading,
       t.samplesIntro(collection.name),
@@ -345,6 +356,7 @@ const articleBodies: Record<string, Record<Locale, ArticleBody>> = {
   "/insights/upholstery-fabric-and-leather-types/": { en: fabricsEn, ar: fabricsAr },
   "/insights/outdoor-furniture-and-lighting/": { en: outdoorEn, ar: outdoorAr },
   "/insights/what-is-ffe/": { en: ffeEn, ar: ffeAr },
+  "/insights/outdoor-furniture-materials/": { en: materialsEn, ar: materialsAr },
 };
 
 function articlePage(entry: Article, locale: Locale): string | undefined {

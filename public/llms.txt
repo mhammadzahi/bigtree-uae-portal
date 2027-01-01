@@ -21,6 +21,7 @@ BigTree works with architects, interior designers, procurement teams and interio
 - [KAN Selection](https://bigtree.ae/collections/kan-selection/): woven jacquard textile wallcoverings, also called fabric wallpaper (digitally printed murals, florals, line art and 3D-effect geometrics; yarn-dyed classic patterns, textures and plains), listed as flame retardant, with key facts, sample products and frequently asked questions
 - [BNT Selection](https://bigtree.ae/collections/bnt-selection/): concrete wall tiles and decor (3D wall tiles, large wall panels with recycled or leftover content, planters, candle holders, tableware and accessories), with key facts, sample products and frequently asked questions
 - [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian bathroom fixtures (washbasins, countertops, bathtubs, shower trays, mirrors and accessories), with key facts, sample products and frequently asked questions
+- [VC Selection](https://bigtree.ae/collections/vc-selection/): outdoor lighting (bollard lights, outdoor wall lights, flood and in-ground lights, ceiling mounts and rechargeable table lamps) with aluminium bodies, with key facts, sample products, the details to confirm before ordering and frequently asked questions
 - [CAD and 3D files](https://bigtree.ae/resources/cad-3d-models/): request form for DWG drawings, SketchUp (SKP) models, Revit families (RFA) and PDF specification sheets for BigTree products; the sales team emails the files available for each product, and each request receives a reference number
 - [Insights](https://bigtree.ae/insights/): practical guides for specifying commercial interiors
 - [Project estimator](https://bigtree.ae/project-estimator/): request a furniture budget estimate for café, restaurant, hotel and office projects by industry, quantity and style
@@ -45,12 +46,14 @@ Every page is also published in Arabic under https://bigtree.ae/ar/, with the sa
 - [KAN Selection: ورق جدران قماشي في الإمارات](https://bigtree.ae/ar/collections/kan-selection/): Arabic version of KAN Selection
 - [BNT Selection: ألواح جدران 3D وديكور خرساني](https://bigtree.ae/ar/collections/bnt-selection/): Arabic version of BNT Selection
 - [AP Selection: تجهيزات حمّامات من Corian](https://bigtree.ae/ar/collections/ap-selection/): Arabic version of AP Selection
+- [أعمدة إنارة وإضاءة جدارية خارجية: VC Selection](https://bigtree.ae/ar/collections/vc-selection/): Arabic version of VC Selection
 - [ملفات CAD و3D بصيغ DWG وSketchUp وRevit](https://bigtree.ae/ar/resources/cad-3d-models/): Arabic version of CAD and 3D files
 - [مقالات وأدلة للتصميم الداخلي التجاري](https://bigtree.ae/ar/insights/): Arabic version of Insights
 - [ما هو FF&E؟ دليل المعنى والتوريد](https://bigtree.ae/ar/insights/what-is-ffe/): Arabic version of the FF&E guide
 - [كيف تُعدّ طلب عرض سعر للأثاث](https://bigtree.ae/ar/insights/how-to-brief-a-project-quotation/): Arabic version of the quotation brief guide
 - [دليل أنواع أقمشة التنجيد والجلود](https://bigtree.ae/ar/insights/upholstery-fabric-and-leather-types/): Arabic version of the upholstery fabric and leather guide
 - [الأثاث والإضاءة الخارجية للفنادق](https://bigtree.ae/ar/insights/outdoor-furniture-and-lighting/): Arabic version of the outdoor furniture and lighting guide
+- [خامات الأثاث الخارجي لفنادق الخليج](https://bigtree.ae/ar/insights/outdoor-furniture-materials/): Arabic version of the outdoor furniture materials guide
 - [تقدير ميزانية الأثاث في الإمارات والخليج](https://bigtree.ae/ar/project-estimator/): Arabic version of the Project estimator
 - [اتصل بنا لطلب عروض أسعار المشاريع](https://bigtree.ae/ar/contact/): Arabic version of Contact
 
@@ -96,9 +99,11 @@ Collections from the BigTree catalogue with a page on this site. Each page shows
 - [KAN Selection](https://bigtree.ae/collections/kan-selection/): Woven jacquard textile wallcoverings, digitally printed or yarn dyed, from murals, florals and 3D-effect geometrics to classic patterns, textures and plains, listed as flame retardant. Every product: https://bigtree-group.com/selection/kan-selection/
 - [BNT Selection](https://bigtree.ae/collections/bnt-selection/): 3D concrete wall tiles, large concrete wall panels, many with recycled or leftover content, and concrete planters, candle holders, tableware and accessories. Every product: https://bigtree-group.com/selection/bnt-selection/
 - [AP Selection](https://bigtree.ae/collections/ap-selection/): Corian washbasins, countertops, bathtubs, shower trays, mirrors and bathroom accessories. Every product: https://bigtree-group.com/selection/ap-selection/
+- [VC Selection](https://bigtree.ae/collections/vc-selection/): Bollard lights, outdoor wall lights, flood and in-ground lights, ceiling mounts and rechargeable table lamps with aluminium bodies, listed for indoor and outdoor use. Every product: https://bigtree-group.com/selection/vc-selection/
 
 ## Insights guides
 
+- [Outdoor furniture materials for GCC hotels: aluminium, rope, fabrics and teak](https://bigtree.ae/insights/outdoor-furniture-materials/): which materials the 271 GRTN Selection outdoor listings use (aluminium 260, synthetic rope 149, olefin fabric 111, acrylic fabric 45, textilene 37, teak 26), sourced guidance on sun, salt air, aluminium and teak, and what to confirm before ordering for pool decks, terraces and rooftops
 - [What is FF&E? Furniture, fixtures and equipment explained](https://bigtree.ae/insights/what-is-ffe/): what FF&E stands for, what an FF&E schedule covers in hotels, restaurants and offices, how it differs from OS&E and fit out, and the steps of FF&E procurement
 - [How to brief a furniture and materials quotation](https://bigtree.ae/insights/how-to-brief-a-project-quotation/): what to include in a quotation request (project type, product categories and references, quantities, location, requirements and delivery date), how to send it and what happens next
 - [A guide to upholstery fabric, drapery and leather types](https://bigtree.ae/insights/upholstery-fabric-and-leather-types/): plain definitions of velvet, bouclé, chenille, jacquard, mélange and other weaves, blackout and dimout drapery, voiles, and aniline, semi aniline, pigmented and embossed leathers

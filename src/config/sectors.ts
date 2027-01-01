@@ -195,6 +195,11 @@ export const sectors: Sector[] = [
         ar: { label: "KAN Selection: أغطية جدران قماشية وورق جدران" },
       },
       {
+        label: "VC Selection: bollard and outdoor wall lights",
+        href: "/collections/vc-selection/",
+        ar: { label: "VC Selection: أعمدة إنارة وإضاءة جدارية خارجية" },
+      },
+      {
         label: "A guide to upholstery fabric, drapery and leather types",
         href: "/insights/upholstery-fabric-and-leather-types/",
         ar: { label: "دليل أنواع أقمشة التنجيد والستائر والجلود" },
@@ -208,6 +213,11 @@ export const sectors: Sector[] = [
         label: "What FF&E means and how it is procured",
         href: "/insights/what-is-ffe/",
         ar: { label: "ما هو FF&E؟ المعنى وخطوات التوريد" },
+      },
+      {
+        label: "Outdoor furniture materials for GCC hotels",
+        href: "/insights/outdoor-furniture-materials/",
+        ar: { label: "خامات الأثاث الخارجي لفنادق الخليج" },
       },
     ],
     faq: [
@@ -438,6 +448,11 @@ export const sectors: Sector[] = [
         ar: { label: "BNT Selection: ألواح جدران 3D وديكور خرساني" },
       },
       {
+        label: "VC Selection: bollard and outdoor wall lights",
+        href: "/collections/vc-selection/",
+        ar: { label: "VC Selection: أعمدة إنارة وإضاءة جدارية خارجية" },
+      },
+      {
         label: "How to brief a furniture and materials quotation",
         href: "/insights/how-to-brief-a-project-quotation/",
         ar: { label: "كيف تُعدّ طلب عرض سعر للأثاث والخامات" },
@@ -451,6 +466,11 @@ export const sectors: Sector[] = [
         label: "What FF&E means and how it is procured",
         href: "/insights/what-is-ffe/",
         ar: { label: "ما هو FF&E؟ المعنى وخطوات التوريد" },
+      },
+      {
+        label: "Outdoor furniture materials for GCC hotels",
+        href: "/insights/outdoor-furniture-materials/",
+        ar: { label: "خامات الأثاث الخارجي لفنادق الخليج" },
       },
     ],
     faq: [

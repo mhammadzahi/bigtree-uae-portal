@@ -18,6 +18,7 @@ import { cardImage as bntSelection } from "./bnt-selection/view";
 import { cardImage as stlzSelection } from "./stlz-selection/view";
 import { cardImage as ldpSelection } from "./ldp-selection/view";
 import { cardImage as kanSelection } from "./kan-selection/view";
+import { cardImage as vcSelection } from "./vc-selection/view";
 import { collectionsCopy } from "./copy";
 
 /** One image per collection, keyed by the collection's key in src/config/collections/. */
@@ -30,6 +31,7 @@ const cardImages: Record<string, StaticImageData> = {
   "stlz-selection": stlzSelection,
   "ldp-selection": ldpSelection,
   "kan-selection": kanSelection,
+  "vc-selection": vcSelection,
 };
 
 const section = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -74,7 +76,7 @@ export function CollectionsView({ locale }: { locale: Locale }) {
           {t.listHeading}
         </h2>
         <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((collection) => (
+          {list.map((collection, index) => (
             <li key={collection.key}>
               <Link
                 href={localizePath(collection.path, locale)}
@@ -84,6 +86,9 @@ export function CollectionsView({ locale }: { locale: Locale }) {
                   <Image
                     src={cardImages[collection.key]}
                     alt={collection.heroAlt}
+                    // The first card is the largest image in the first screen on mobile.
+                    preload={index === 0}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     placeholder="blur"
                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     className="aspect-4/3 w-full object-cover transition-transform duration-500 ease-brand group-hover:scale-102 motion-reduce:group-hover:scale-100"

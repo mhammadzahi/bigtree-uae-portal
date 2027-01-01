@@ -9,11 +9,15 @@ import { bntSelection } from "./bnt-selection";
 import { stlzSelection } from "./stlz-selection";
 import { ldpSelection } from "./ldp-selection";
 import { kanSelection } from "./kan-selection";
+import { vcSelection } from "./vc-selection";
 
 /** A link with its Arabic label. Hrefs are catalogue URLs or English site paths. */
 type Link = { label: string; href: string; ar: { label: string } };
 
 type Row = { title: string; body: string };
+
+/** How to specify a collection, and the details to confirm before ordering. */
+type Specify = { steps: Row[]; confirmIntro: string; confirm: string[] };
 
 /** The collection's text in Arabic, overriding the English fields of the same name. */
 type CollectionArabic = {
@@ -26,6 +30,8 @@ type CollectionArabic = {
   heroAlt: string;
   facts: Row[];
   types: Row[];
+  projects?: Row[];
+  specify?: Specify;
   faq: FaqItem[];
 };
 
@@ -45,6 +51,10 @@ export type Collection = Omit<PageEntry, "ar"> & {
   facts: Row[];
   /** Product types in the collection. */
   types: Row[];
+  /** Optional: the projects the collection suits. */
+  projects?: Row[];
+  /** Optional: how to specify it, with the details the catalogue doesn't list. */
+  specify?: Specify;
   /** A few sample products, each opening its page in the catalogue. Never the full list. */
   samples: CatalogueRange[];
   /** Catalogue page that lists every product in the collection. */
@@ -65,8 +75,8 @@ export type Collection = Omit<PageEntry, "ar"> & {
 export const collections: Collection[] = [
   // Ordered the way a project is specified: furniture first, then the
   // upholstery fabrics and leathers that cover it, then curtains, rugs, wall
-  // finishes (textile wallcoverings, then concrete panels) and bathroom
-  // fixtures.
+  // finishes (textile wallcoverings, then concrete panels), bathroom fixtures
+  // and outdoor lighting.
   ddSelection,
   dkSelection,
   stlzSelection,
@@ -75,4 +85,5 @@ export const collections: Collection[] = [
   kanSelection,
   bntSelection,
   apSelection,
+  vcSelection,
 ];

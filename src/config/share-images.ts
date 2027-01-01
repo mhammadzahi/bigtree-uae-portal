@@ -84,6 +84,11 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     alt: "Sofa against an olive fabric wallcovering with white cranes and lotus flowers, from the KAN Selection",
     ar: { alt: "كنبة أمام غطاء جدران قماشي زيتوني بطيور كركي بيضاء وزهور لوتس، من KAN Selection" },
   },
+  "/collections/vc-selection/": {
+    file: "/images/og/vc-selection.jpg",
+    alt: "Two slim grey bollard lights in front of a timber-clad entrance, from the VC Selection",
+    ar: { alt: "عمودا إنارة رماديان نحيفان أمام مدخل مكسو بالخشب، من VC Selection" },
+  },
   "/resources/cad-3d-models/": {
     file: "/images/og/cad-3d-models.jpg",
     alt: "Desk with a grey top on black steel legs, from the BigTree furniture catalogue",
@@ -115,5 +120,12 @@ export const shareImages: Record<string, { file: string; alt: string; ar: { alt:
     file: "/images/og/outdoor-furniture-and-lighting.jpg",
     alt: "Olive tree in a concrete planter with an integrated light ring, from the BigTree lighting collection",
     ar: { alt: "شجرة زيتون في حوض خرساني بحلقة إضاءة مدمجة، من مجموعة الإضاءة لدى BigTree" },
+  },
+  "/insights/outdoor-furniture-materials/": {
+    file: "/images/og/outdoor-furniture-materials.jpg",
+    alt: "Rope-weave armchair with grey cushions on a timber deck, from the BigTree outdoor furniture collection",
+    ar: {
+      alt: "كرسي بذراعين منسوج بالحبال بوسائد رمادية على أرضية خشبية، من مجموعة الأثاث الخارجي لدى BigTree",
+    },
   },
 };

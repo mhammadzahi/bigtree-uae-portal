@@ -23,6 +23,25 @@ export const insightsPath = "/insights/";
  */
 export const articles: Article[] = [
   {
+    path: "/insights/outdoor-furniture-materials/",
+    title: "Outdoor Furniture Materials for GCC Hotels",
+    headline: "Outdoor furniture materials for GCC hotels: aluminium, rope, fabrics and teak",
+    description:
+      "Aluminium frames, synthetic rope, textilene, olefin and acrylic fabrics, and teak: where each is used in outdoor furniture, and what to ask for GCC hotels.",
+    summary:
+      "The materials in BigTree's outdoor furniture, where each is used, and what to ask before you specify them for a hotel pool deck, restaurant terrace or rooftop in the GCC.",
+    published: "2027-01-01",
+    image: "materials",
+    ar: {
+      title: "خامات الأثاث الخارجي لفنادق الخليج",
+      headline: "خامات الأثاث الخارجي لفنادق الخليج: الألومنيوم والحبال والأقمشة وخشب الساج",
+      description:
+        "هياكل الألومنيوم والحبال الصناعية وأقمشة التكستلين والأوليفين والأكريليك وخشب الساج: أين يُستخدم كل منها في الأثاث الخارجي، وما الذي تسأل عنه لفنادق الخليج.",
+      summary:
+        "الخامات المستخدمة في الأثاث الخارجي لدى BigTree، وأين يُستخدم كل منها، وما الذي تسأل عنه قبل تحديد مواصفاتها لسطح مسبح فندقي أو تراس مطعم أو سطح مبنى في دول الخليج.",
+    },
+  },
+  {
     path: "/insights/what-is-ffe/",
     title: "What Is FF&E? Meaning and Procurement Guide",
     headline: "What is FF&E? Furniture, fixtures and equipment explained",

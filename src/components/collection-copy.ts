@@ -8,6 +8,9 @@ const en = {
   heroCaption: "From the BigTree catalogue",
   factsHeading: "At a glance",
   typesHeading: (name: string) => `Product types in the ${name}`,
+  projectsHeading: "Projects it suits",
+  specifyHeading: (name: string) => `How to specify the ${name}`,
+  confirmHeading: "Confirm before ordering",
   samplesHeading: "Sample products",
   samplesIntro: (name: string) =>
     `A sample from the ${name}. Each product opens in the BigTree catalogue with its full details; note the product names for your enquiry.`,
@@ -30,6 +33,9 @@ const ar: typeof en = {
   heroCaption: "من كتالوج BigTree",
   factsHeading: "لمحة سريعة",
   typesHeading: (name) => `أنواع المنتجات في ${name}`,
+  projectsHeading: "المشاريع المناسبة",
+  specifyHeading: (name) => `كيف تحدد مواصفات ${name}`,
+  confirmHeading: "تأكد من هذه التفاصيل قبل الطلب",
   samplesHeading: "نماذج من المنتجات",
   samplesIntro: (name) =>
     `نماذج مختارة من ${name}. يفتح كل منتج في كتالوج BigTree بتفاصيله الكاملة، فدوّن أسماء المنتجات لإرفاقها بطلبك.`,

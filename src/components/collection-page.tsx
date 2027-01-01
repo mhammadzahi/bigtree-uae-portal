@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Collection } from "@/config/collections";
 import { pages } from "@/config/pages";
 import { serviceCountriesText } from "@/config/site";
@@ -16,24 +17,38 @@ import { RangeSection } from "@/components/range-grid";
 const section = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
 /** Two column rows of a title and its text, used for the key facts and the product types. */
-function Rows({ id, heading, rows }: { id: string; heading: string; rows: Collection["facts"] }) {
+function Rows({
+  id,
+  heading,
+  rows,
+  children,
+}: {
+  id: string;
+  heading: string;
+  rows: Collection["facts"];
+  /** Optional content under the rows. */
+  children?: ReactNode;
+}) {
   return (
     <section aria-labelledby={id} className={`${section} pt-8 pb-12`}>
       <div className="grid gap-8 lg:grid-cols-12">
         <h2 id={id} className="heading-4 text-foreground lg:col-span-4 lg:heading-3">
           {heading}
         </h2>
-        <dl className="divide-y divide-border border-y border-border lg:col-span-8">
-          {rows.map((row) => (
-            <div
-              key={row.title}
-              className="grid gap-2 py-5 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6"
-            >
-              <dt className="title-1 text-foreground">{row.title}</dt>
-              <dd className="body-3 text-muted">{row.body}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="lg:col-span-8">
+          <dl className="divide-y divide-border border-y border-border">
+            {rows.map((row) => (
+              <div
+                key={row.title}
+                className="grid gap-2 py-5 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6"
+              >
+                <dt className="title-1 text-foreground">{row.title}</dt>
+                <dd className="body-3 text-muted">{row.body}</dd>
+              </div>
+            ))}
+          </dl>
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -114,6 +129,26 @@ export function CollectionPage({
 
       <Rows id="facts-heading" heading={t.factsHeading} rows={collection.facts} />
       <Rows id="types-heading" heading={t.typesHeading(collection.name)} rows={collection.types} />
+      {collection.projects && (
+        <Rows id="projects-heading" heading={t.projectsHeading} rows={collection.projects} />
+      )}
+      {collection.specify && (
+        <Rows
+          id="specify-heading"
+          heading={t.specifyHeading(collection.name)}
+          rows={collection.specify.steps}
+        >
+          <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <h3 className="title-1 text-foreground">{t.confirmHeading}</h3>
+            <p className="mt-2 body-3 text-muted">{collection.specify.confirmIntro}</p>
+            <ul className="mt-4 list-disc space-y-2 ps-6 body-3 text-muted marker:text-brand-primary">
+              {collection.specify.confirm.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </Rows>
+      )}
 
       <RangeSection
         heading={t.samplesHeading}

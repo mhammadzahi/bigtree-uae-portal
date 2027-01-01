@@ -2,8 +2,9 @@
 //
 // Starts `next start --hostname 127.0.0.1` (as deploy_bt_portal.sh does) on a
 // free port and sends nginx's proxy headers, then checks the Markdown versions
-// of the pages, Accept negotiation, the internal /md/ route and the IndexNow
-// key file. Needs a
+// of the pages, Accept negotiation, the internal /md/ route, the IndexNow key
+// file, and that X-Robots-Tag is sent on .md URLs only (not on HTML pages,
+// sitemap.xml, robots.txt or llms.txt). Needs a
 // production build first: `npm run build && npm run smoke:prod`.
 //
 // It reads the page list from the server's own /sitemap.xml, which is built
@@ -101,6 +102,12 @@ try {
       `${md}: canonical Link header`,
     );
     check(res.headers.get("x-robots-tag") === "noindex, follow", `${md}: X-Robots-Tag`);
+    // Only the .md versions carry X-Robots-Tag: the HTML page stays indexable.
+    const html = await get(pagePath, { Accept: browserAccept });
+    check(
+      isHtml(html) && !html.headers.has("x-robots-tag"),
+      `${pagePath}: HTML should have no X-Robots-Tag, got ${describe(html)} ${html.headers.get("x-robots-tag")}`,
+    );
     const spoofed = await get(md, { "x-bt-markdown-target": "contact" });
     check(spoofed.body === res.body, `${md}: a client-sent hand-off header changes the response`);
   }
@@ -137,6 +144,7 @@ try {
         res.status === 404 && res.headers.get("content-type") === "text/markdown; charset=utf-8",
         `${path}${headers === spoof ? " (spoofed header)" : ""}: expected 404 Markdown, got ${describe(res)}`,
       );
+      check(res.headers.get("x-robots-tag") === "noindex, follow", `${path}: X-Robots-Tag`);
     }
   }
 
@@ -146,6 +154,15 @@ try {
     check(
       res.status === 200 && res.body === (await get(path)).body && res.body.startsWith("# "),
       `${path} (spoofed header): got ${describe(res)}`,
+    );
+    check(res.headers.get("x-robots-tag") === "noindex, follow", `${path}: X-Robots-Tag`);
+  }
+  // Files search engines and agents must read stay free of X-Robots-Tag.
+  for (const path of ["/sitemap.xml", "/robots.txt", "/llms.txt"]) {
+    const res = await get(path);
+    check(
+      res.status === 200 && !res.headers.has("x-robots-tag"),
+      `${path}: expected 200 with no X-Robots-Tag, got ${res.status} ${res.headers.get("x-robots-tag")}`,
     );
   }
   for (const path of ["/llms.txt", "/llms-full.txt", "/ai.txt", "/.well-known/security.txt"]) {
