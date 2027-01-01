@@ -19,6 +19,7 @@ import { fileFormats } from "@/lib/cad/options";
 import type { CadRequestField } from "@/lib/cad/schema";
 import type { Country } from "@/lib/enquiry/countries";
 import { optionLabel, roles } from "@/lib/enquiry/options";
+import { LeadEvent } from "@/components/lead-event";
 import { submitCadRequest, type CadFormState } from "./actions";
 
 /** Form text in English and Arabic. */
@@ -136,7 +137,12 @@ export function CadForm({
 
   if (state.reference && state.reference !== dismissed) {
     const reference = state.reference;
-    return <Confirmation reference={reference} onReset={() => setDismissed(reference)} t={t} />;
+    return (
+      <>
+        <LeadEvent formName="cad" locale={locale} reference={reference} />
+        <Confirmation reference={reference} onReset={() => setDismissed(reference)} t={t} />
+      </>
+    );
   }
 
   return (

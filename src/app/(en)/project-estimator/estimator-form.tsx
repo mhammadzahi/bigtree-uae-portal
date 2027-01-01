@@ -18,6 +18,7 @@ import type { Locale } from "@/i18n/config";
 import type { Country } from "@/lib/enquiry/countries";
 import { formatAED } from "@/lib/estimate/estimate";
 import type { EstimateField } from "@/lib/estimate/schema";
+import { LeadEvent } from "@/components/lead-event";
 import { submitEstimate, type EstimateFormState, type EstimateResult } from "./actions";
 
 /** Form and result text in English and Arabic. `unit` is the industry's unit word. */
@@ -146,6 +147,8 @@ function Result({
   return (
     <div
       role="status"
+      // Masked in Microsoft Clarity recordings: the result repeats the visitor's project.
+      data-clarity-mask="true"
       className="rounded-3xl border border-border bg-surface p-6 shadow-soft sm:p-8"
     >
       <p className="caption-1 text-brand-primary">{t.resultEyebrow}</p>
@@ -251,16 +254,22 @@ export function EstimatorForm({
   if (state.result && state.result !== dismissed) {
     const result = state.result;
     return (
-      <Result
-        t={t}
-        rtl={rtl}
-        result={result}
-        onRestart={() => {
-          setDismissed(result);
-          setIndustry("");
-          setUnits("");
-        }}
-      />
+      <>
+        {/* A null reference means the lead email failed: not a confirmed lead. */}
+        {result.reference && (
+          <LeadEvent formName="estimator" locale={locale} reference={result.reference} />
+        )}
+        <Result
+          t={t}
+          rtl={rtl}
+          result={result}
+          onRestart={() => {
+            setDismissed(result);
+            setIndustry("");
+            setUnits("");
+          }}
+        />
+      </>
     );
   }
 

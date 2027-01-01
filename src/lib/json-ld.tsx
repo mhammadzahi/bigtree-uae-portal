@@ -16,57 +16,55 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
-const organizationId = `${site.url}/#organization`;
+/**
+ * BigTree Group as bigtree-group.com publishes it (checked 2027-01-01): the same
+ * @id, name, url, logo and alternateName, so both sites describe one company.
+ * The description is left out rather than contradicted. The service area is
+ * bigtree.ae's: the six GCC countries (confirmed by BigTree, 2027-01-01).
+ */
+export const groupOrganization = {
+  id: "https://bigtree-group.com/#organization",
+  url: "https://bigtree-group.com/",
+  logo: "https://bigtree-group.com/wp-content/uploads/2025/10/alt-logo-1.png",
+  alternateName: "BigTree",
+} as const;
+
+const organizationId = groupOrganization.id;
+const websiteId = `${site.url}/#website`;
 const { contact } = site;
 
 /**
- * Organization entity with consistent name, address and phone (NAP). Every
- * value comes from site config; only confirmed fields are emitted.
+ * The Organization entity: identity and contact facts only, confirmed by
+ * BigTree. sameAs lists the profiles linked in the site footer.
  */
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": organizationId,
   name: site.organizationName,
-  alternateName: site.name,
-  url: site.url,
-  logo: `${site.url}/images/bigtree-logo.png`,
-  description: site.description,
-  sameAs: [site.groupWebsite, ...site.social.map((s) => s.href)],
-  // Every GCC country, plus its named cities linked to their country.
-  areaServed: serviceArea.flatMap((area) => [
-    { "@type": "Country", name: area.country },
-    ...area.cities.map((city) => ({
-      "@type": "City",
-      name: city,
-      containedInPlace: { "@type": "Country", name: area.country },
-    })),
-  ]),
+  alternateName: groupOrganization.alternateName,
+  legalName: site.legalName,
+  url: groupOrganization.url,
+  logo: { "@type": "ImageObject", url: groupOrganization.logo },
   ...(contact.phone && { telephone: contact.phone }),
   ...(contact.email && { email: contact.email }),
-  ...(contact.address && {
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: contact.address.street,
-      addressLocality: contact.address.locality,
-      addressCountry: contact.address.countryCode,
-    },
-  }),
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    areaServed: serviceArea.map((area) => area.code),
-    ...(contact.phone && { telephone: contact.phone }),
-    ...(contact.email && { email: contact.email }),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Office 2703A, Floor 27, Single Business Tower, Business Bay",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
   },
+  areaServed: serviceArea.map((area) => ({ "@type": "Country", name: area.country })),
+  sameAs: site.social.map((s) => s.href),
 };
 
+/** One WebSite node, identical on every page of either language. */
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": `${site.url}/#website`,
+  "@id": websiteId,
   name: site.name,
-  url: site.url,
+  url: `${site.url}/`,
   inLanguage: locales.map((l) => localeInfo[l].hreflang),
   publisher: { "@id": organizationId },
 };
@@ -110,7 +108,7 @@ export function collectionPageJsonLd(page: {
     name: page.title,
     description: page.description,
     inLanguage: localeInfo[locale].hreflang,
-    isPartOf: { "@id": `${site.url}/#website` },
+    isPartOf: { "@id": websiteId },
     publisher: { "@id": organizationId },
     mainEntity: {
       "@type": "ItemList",
@@ -137,8 +135,8 @@ export function articleJsonLd(article: {
   description: string;
   published: string;
   modified?: string;
-  /** Absolute image URL. */
-  image: string;
+  /** Absolute URLs: the article's hero image, then its 1200×630 share image. */
+  images: string[];
   locale?: Locale;
 }) {
   const locale = article.locale ?? "en";
@@ -150,12 +148,12 @@ export function articleJsonLd(article: {
     mainEntityOfPage: url,
     headline: article.headline,
     description: article.description,
-    image: [article.image],
+    image: article.images,
     datePublished: article.published,
     dateModified: article.modified ?? article.published,
     inLanguage: localeInfo[locale].hreflang,
     author: { "@id": organizationId },
     publisher: { "@id": organizationId },
-    isPartOf: { "@id": `${site.url}/#website` },
+    isPartOf: { "@id": websiteId },
   };
 }

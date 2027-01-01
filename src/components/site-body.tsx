@@ -5,6 +5,7 @@ import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Analytics, AnalyticsNoScript } from "@/components/analytics";
+import { LeadTracking } from "@/components/lead-tracking";
 import { BrandCursor } from "@/components/brand-cursor";
 
 /**
@@ -30,6 +31,7 @@ export function SiteBody({ locale, children }: { locale: Locale; children: React
       <SiteFooter locale={locale} />
       <BrandCursor />
       <Analytics />
+      <LeadTracking />
     </>
   );
 }

@@ -3,14 +3,15 @@
 import "server-only";
 import { pricePerUnitAED } from "@/config/estimator-prices";
 import { whatsappHref } from "@/config/site";
-import { localizePath, type Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/config";
 import { clientIp } from "@/lib/client-ip";
 import { fieldErrors, formLocale, formMessages } from "@/lib/form-messages";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { estimateEmail } from "@/lib/estimate/email";
 import { estimateRange, estimateSummary, type EstimateRange } from "@/lib/estimate/estimate";
-import { estimateSchema, type EstimateField, type EstimateRequest } from "@/lib/estimate/schema";
+import { estimateWhatsappMessage } from "@/lib/estimate/whatsapp";
+import { estimateSchema, type EstimateField } from "@/lib/estimate/schema";
 import { generateReference } from "@/lib/enquiry/reference";
 import { isHoneypotFilled } from "@/lib/honeypot";
 import { sendLeadEmail } from "@/lib/mail";
@@ -30,34 +31,6 @@ export type EstimateFormState = {
 };
 
 const allow = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
-
-/**
- * Prefilled WhatsApp message carrying the whole brief, so the lead reaches
- * BigTree either way. In the language of the page the form was sent from.
- */
-function whatsappMessage(
-  request: EstimateRequest,
-  reference: string | null,
-  locale: Locale,
-): string {
-  const lines =
-    locale === "ar"
-      ? [
-          "مرحباً BigTree، أود الحصول على تقدير لمشروع.",
-          reference && `الرقم المرجعي: ${reference}`,
-          `المشروع: ${estimateSummary(request, "ar")}`,
-          `الشركة: ${request.company}`,
-          `البريد الإلكتروني: ${request.email}`,
-        ]
-      : [
-          "Hello BigTree, I would like a project estimate.",
-          reference && `Reference: ${reference}`,
-          `Project: ${estimateSummary(request)}`,
-          `Company: ${request.company}`,
-          `Email: ${request.email}`,
-        ];
-  return lines.filter(Boolean).join("\n");
-}
 
 export async function submitEstimate(
   _prev: EstimateFormState,
@@ -110,7 +83,7 @@ export async function submitEstimate(
       range,
       summary: estimateSummary(request, locale),
       whatsappHref:
-        whatsappHref(whatsappMessage(request, reference, locale)) ??
+        whatsappHref(estimateWhatsappMessage(request, reference, locale)) ??
         localizePath("/contact/", locale),
     },
   };

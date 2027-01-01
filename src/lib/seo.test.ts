@@ -8,6 +8,7 @@ import {
   faqPageJsonLd,
   organizationJsonLd,
   serializeJsonLd,
+  websiteJsonLd,
 } from "@/lib/json-ld";
 import { furnitureRanges } from "@/config/furniture";
 import { materialRanges } from "@/config/materials";
@@ -204,11 +205,14 @@ describe("structured data", () => {
       headline: "H",
       description: "D",
       published: "2026-12-08",
-      image: "https://bigtree.ae/i.webp",
+      images: ["https://bigtree.ae/i.webp", "https://bigtree.ae/images/og/x.jpg"],
     });
     expect(data.mainEntityOfPage).toBe("https://bigtree.ae/insights/x/");
     expect(data.dateModified).toBe("2026-12-08");
-    expect(data.author).toEqual({ "@id": "https://bigtree.ae/#organization" });
+    expect(data.image).toEqual(["https://bigtree.ae/i.webp", "https://bigtree.ae/images/og/x.jpg"]);
+    expect(data.author).toEqual({ "@id": "https://bigtree-group.com/#organization" });
+    expect(data.publisher).toEqual({ "@id": "https://bigtree-group.com/#organization" });
+    expect(data.isPartOf).toEqual({ "@id": "https://bigtree.ae/#website" });
   });
 
   it("links every furniture and material range to the BigTree catalogue", () => {
@@ -228,20 +232,53 @@ describe("structured data", () => {
     });
   });
 
-  it("declares every GCC country and city as served", () => {
-    const served = organizationJsonLd.areaServed.map((place) => place.name);
-    for (const area of serviceArea) {
-      expect(served).toContain(area.country);
-      for (const city of area.cities) expect(served).toContain(city);
-    }
-    expect(organizationJsonLd.contactPoint.areaServed).toEqual([
-      "AE",
-      "SA",
-      "QA",
-      "KW",
-      "BH",
-      "OM",
-    ]);
+  it("shares bigtree-group.com's Organization @id, name, url and logo", () => {
+    expect(organizationJsonLd).toMatchObject({
+      "@id": "https://bigtree-group.com/#organization",
+      name: "BigTree Group",
+      alternateName: "BigTree",
+      legalName: "BigTree Furniture LLC",
+      url: "https://bigtree-group.com/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://bigtree-group.com/wp-content/uploads/2025/10/alt-logo-1.png",
+      },
+      telephone: "+971 4 341 3334",
+      email: "info@bigtree-group.com",
+    });
+  });
+
+  it("serves exactly the six GCC countries", () => {
+    expect(organizationJsonLd.areaServed).toEqual(
+      ["United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain", "Oman"].map(
+        (name) => ({ "@type": "Country", name }),
+      ),
+    );
+    expect(organizationJsonLd.areaServed.map((a) => a.name)).toEqual(
+      serviceArea.map((area) => area.country),
+    );
+  });
+
+  it("leaves out facts that would contradict bigtree-group.com's entity", () => {
+    expect(organizationJsonLd).not.toHaveProperty("description");
+    expect(organizationJsonLd).not.toHaveProperty("contactPoint");
+  });
+
+  it("lists only the social profiles linked in the footer as sameAs", () => {
+    expect(organizationJsonLd.sameAs).toEqual(site.social.map((s) => s.href));
+    expect(organizationJsonLd.sameAs).not.toContain(site.groupWebsite);
+  });
+
+  it("describes one WebSite, published by the shared Organization, in both languages", () => {
+    expect(websiteJsonLd).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://bigtree.ae/#website",
+      name: "BigTree UAE",
+      url: "https://bigtree.ae/",
+      inLanguage: ["en-AE", "ar-AE"],
+      publisher: { "@id": "https://bigtree-group.com/#organization" },
+    });
   });
 
   it("writes the service area as a readable sentence", () => {
@@ -257,7 +294,12 @@ describe("structured data", () => {
     expect(organizationJsonLd).toMatchObject({
       "@type": "Organization",
       telephone: site.contact.phone,
-      address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Office 2703A, Floor 27, Single Business Tower, Business Bay",
+        addressLocality: "Dubai",
+        addressCountry: "AE",
+      },
     });
   });
 

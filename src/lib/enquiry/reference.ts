@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 // No 0/O, 1/I/L: references are read out over the phone.
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-export const REFERENCE_PATTERN = /^BT-\d{6}-[A-HJ-KM-NP-Z2-9]{6}$/;
+export { REFERENCE_PATTERN } from "./reference-pattern";
 
 /** Enquiry reference like BT-261205-K7Q2XM: date in Dubai time plus a random suffix. */
 export function generateReference(now = new Date()): string {

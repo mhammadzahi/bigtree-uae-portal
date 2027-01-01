@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { articles, insightsPath, type Article } from "@/config/insights";
 import { pages } from "@/config/pages";
+import { shareImages } from "@/config/share-images";
 import { site } from "@/config/site";
 import { localize, localizePath, type Locale } from "@/i18n/config";
 import { JsonLd, articleJsonLd, type FaqItem } from "@/lib/json-ld";
@@ -59,7 +60,10 @@ export function ArticleLayout({
           ...article,
           locale,
           modified: updated,
-          image: new URL(image.src.src, site.url).toString(),
+          images: [
+            new URL(image.src.src, site.url).toString(),
+            new URL((shareImages[article.path] ?? shareImages["/"]).file, site.url).toString(),
+          ],
         })}
       />
       <article>

@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { site } from "@/config/site";
 import { localizePath, type Locale } from "@/i18n/config";
 import { buttonClasses, textLinkClasses } from "@/components/button";
-import { REFERENCE_PATTERN } from "@/lib/enquiry/reference";
+import { LeadEvent } from "@/components/lead-event";
+import { REFERENCE_PATTERN } from "@/lib/enquiry/reference-pattern";
 
 /** Thank-you page text in English and Arabic. */
 const en = {
@@ -38,12 +39,22 @@ export function thankYouMetadata(locale: Locale): Metadata {
   return { title: text[locale].title, robots: { index: false, follow: false } };
 }
 
-async function Reference({ searchParams, label }: { searchParams: SearchParams; label: string }) {
+async function Reference({
+  searchParams,
+  label,
+  locale,
+}: {
+  searchParams: SearchParams;
+  label: string;
+  locale: Locale;
+}) {
   const { ref } = await searchParams;
   // Only show values in the expected format, so a crafted URL can't display arbitrary text.
+  // The same check gates the lead event: a direct visit (no ref) never counts.
   if (typeof ref !== "string" || !REFERENCE_PATTERN.test(ref)) return null;
   return (
     <div className="mt-8 inline-block rounded-2xl bg-brand-background px-6 py-4">
+      <LeadEvent formName="contact" locale={locale} reference={ref} />
       <p className="caption-1 text-muted">{label}</p>
       <p className="mt-1 heading-5 text-brand-primary tabular-nums">{ref}</p>
     </div>
@@ -67,7 +78,7 @@ export function ThankYouView({
       <p className="mt-6 max-w-xl body-7 text-muted">{t.body}</p>
 
       <Suspense fallback={<div className="mt-8 h-20 w-64 rounded-2xl bg-brand-background" />}>
-        <Reference searchParams={searchParams} label={t.yourReference} />
+        <Reference searchParams={searchParams} label={t.yourReference} locale={locale} />
       </Suspense>
 
       <p className="mt-8 body-3 text-muted">

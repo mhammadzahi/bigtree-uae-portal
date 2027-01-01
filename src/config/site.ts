@@ -52,6 +52,8 @@ export function formattedAddress(locale: Locale = "en"): string | null {
 export const site = {
   name: "BigTree UAE",
   organizationName: "BigTree Group",
+  /** Registered company name (confirmed by BigTree, 2027-01-01). Used in schema.org only. */
+  legalName: "BigTree Furniture LLC",
   /** Production origin. Canonical URLs always use this, on every environment. */
   url: "https://bigtree.ae",
   groupWebsite: "https://bigtree-group.com",
